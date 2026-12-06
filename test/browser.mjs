@@ -305,6 +305,42 @@ try {
     assert.equal(await phase(page),'map');
     await page.close();
   }
+  for (const [width,height] of [[1280,720],[320,568]]) {
+    const seed = 'battle-controls';
+    const model = new Game(seededRandom(seed));
+    const reachable = frontier(model.map);
+    const tile = model.map.tiles.find(entry => entry.kind === 'normal' && reachable.has(entry.id));
+    const page = await open(seed,width,height);
+    const go = (key,value) => activate(page,action(page,key,value));
+    assert.equal(await page.getByRole('group',{name:'Battle assistance'}).count(),0);
+    await go('explore',tile.id);
+    const controls = page.getByRole('group',{name:'Battle assistance'});
+    assert.deepEqual(await controls.getByRole('button').allTextContents(),['Auto turn','Auto battle','Win fight']);
+    await noHorizontalOverflow(page);
+    await capture(page,'battle-assist-' + width);
+    await go('auto-turn');
+    assert.equal(await phase(page),'battle');
+    assert.match(await page.locator('.turn-label').innerText(),/^Turn 2/);
+    await go('auto-battle');
+    assert.equal(await phase(page),'reward');
+    assert.equal(await page.locator('.gold').innerText(),'99');
+    assert.equal(await controls.count(),0);
+    assert.ok(await action(page,'open-reward-cards').isEnabled());
+    await go('open-reward-cards');
+    assert.equal(await page.getByRole('dialog',{name:'Choose a card'}).locator('[data-action="reward"]').count(),3);
+    await page.close();
+
+    const shortcut = await open(seed,width,height);
+    await activate(shortcut,action(shortcut,'explore',tile.id));
+    await activate(shortcut,action(shortcut,'win-fight'));
+    assert.equal(await phase(shortcut),'reward');
+    assert.equal(await shortcut.locator('.health b').innerText(),'48');
+    assert.ok(await action(shortcut,'open-reward-cards').isEnabled());
+    await activate(shortcut,action(shortcut,'reward-gold'));
+    assert.ok(await action(shortcut,'reward-gold').isDisabled());
+    await shortcut.close();
+  }
+
   {
     const page = await open('browser-merc-0',390,844);
     await action(page,'explore','1,-1').tap();
@@ -721,7 +757,7 @@ try {
   }
 
   assert.deepEqual(errors,[]);
-  console.log('Chromium passed combat portraits, enemy intents, combat reward claims and upgrade previews, the card gallery, desktop, 390px and 320px map and shop, keyboard and touch reset, countdown labels, Blind drag and touch, Stunned touch, card upgrade previews, both Bump versions, Sundering Strike, cross-turn locked dice, and both full campaigns.');
+  console.log('Chromium passed battle assistance, combat portraits, enemy intents, reward claims, card upgrades, desktop and mobile layouts, keyboard and touch controls, locked dice, and both full campaigns.');
 } finally {
   await browser.close();
   await new Promise(resolve => server.close(resolve));

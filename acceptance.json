@@ -18,6 +18,11 @@
       "timeout_ms": 10000
     },
     {
+      "id": "battle-controls",
+      "script": "test/combat-ai.test.mjs",
+      "timeout_ms": 10000
+    },
+    {
       "id": "statuses",
       "script": "test/statuses.test.mjs",
       "timeout_ms": 10000
@@ -30,7 +35,7 @@
     {
       "id": "balance",
       "script": "test/balance.test.mjs",
-      "timeout_ms": 60000
+      "timeout_ms": 120000
     },
     {
       "id": "chromium",

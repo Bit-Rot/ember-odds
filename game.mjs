@@ -1243,6 +1243,7 @@ export class Game {
   }
 
   clearBattleIfDone() {
+    if (this.phase !== 'battle') return true;
     const battle = this.battle;
     if (this.hp <= 0) {
       this.hp = 0;
@@ -1259,7 +1260,25 @@ export class Game {
       this.advance();
       return true;
     }
-    const {kind} = battle;
+    return this.resolveBattleVictory();
+  }
+
+  winFight() {
+    if (this.phase !== 'battle' || this.hp <= 0) return false;
+    for (const enemy of this.battle.enemies) {
+      if (enemy.hp > 0 && !enemy.escaped) this.gold += enemy.stolenGold ?? 0;
+      enemy.hp = 0;
+      enemy.revive = 0;
+      enemy.fuse = 0;
+      delete enemy.form;
+    }
+    this.battle.pending = null;
+    this.battle.notice = '';
+    return this.resolveBattleVictory();
+  }
+
+  resolveBattleVictory() {
+    const {kind} = this.battle;
     this.rewardRelic = undefined;
     this.rewardGold = 0;
     this.rewardGoldClaimed = false;

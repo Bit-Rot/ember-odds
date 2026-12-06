@@ -6,6 +6,7 @@ import {Game, canUpgrade, countdownCost, enemyIntent, reuseCount, seededRandom, 
 import {icon} from './icons.mjs';
 import {showCampaignMap} from './map-view.mjs';
 import {enemyIntentKinds,enemyPowers,obstructions,playerPowers} from './enemy-rules.mjs';
+import {autoBattle, autoTurn} from './combat-ai.mjs';
 
 const seed = new URLSearchParams(location.search).get('seed');
 const newGame = character => new Game(seed ? seededRandom(seed) : Math.random, character);
@@ -351,6 +352,8 @@ function combatView(animate) {
     (pending ? button(pending.min ? 'Discard' : 'Discard ' + pending.selected.size, 'confirm-discard','','button primary',pending.selected.size < pending.min) :
       button('End turn','end-turn','','button primary')) + '</div></div>' +
     (pending ? '<div class="pending-note">' + (pending.min ? 'Choose a card to discard' : 'Choose up to two cards to discard') + '</div>' : '') +
+    (game.phase === 'battle' ? '<div class="battle-assist" role="group" aria-label="Battle assistance">' +
+      button('Auto turn','auto-turn') + button('Auto battle','auto-battle') + button('Win fight','win-fight') + '</div>' : '') +
     '<div class="hand" aria-label="Hand">' + battle.hand.map(combatCard).join('') + '</div></div>' +
     parked.map(die => dieFace(die)).join('') + '</section>';
 }
@@ -659,6 +662,26 @@ function settleDie(target, id, point = null) {
   return true;
 }
 
+function runBattleControl(action) {
+  if (game?.phase !== 'battle') return;
+  let result = 'complete';
+  if (action === 'win-fight') {
+    if (!game.winFight()) return;
+  } else {
+    result = action === 'auto-turn' ? autoTurn(game) : autoBattle(game);
+  }
+  const message = result === 'limit' ? 'Auto battle reached its turn limit. You can take over.' :
+    result === 'stalled' ? 'The AI could not finish this turn. You can take over.' :
+    game.phase === 'defeat' ? 'Fight lost.' :
+    ['reward','victory'].includes(game.phase) ? 'Fight won.' :
+    action === 'auto-turn' ? 'Auto turn complete.' : 'Auto battle complete.';
+  if (result !== 'complete' && game.phase === 'battle') game.battle.notice = message;
+  selectedDie = null;
+  diePositions.clear();
+  render({focus:'.turn-label'});
+  say(message);
+}
+
 document.addEventListener('click', event => {
   if (suppressClick && event.detail > 0) return;
   if (runMenu.open && !runMenu.contains(event.target)) runMenu.open = false;
@@ -671,6 +694,10 @@ document.addEventListener('click', event => {
   const element = event.target.closest('[data-action]');
   if (!element || element.disabled) return;
   const {action, value} = element.dataset;
+  if (['auto-turn','auto-battle','win-fight'].includes(action)) {
+    runBattleControl(action);
+    return;
+  }
   if (action === 'reset-run' || action === 'restart') {
     runMenu.open = false;
     game = null;

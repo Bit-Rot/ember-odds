@@ -404,6 +404,8 @@ h1 { font-size: clamp(30px, 5vw, 52px); line-height: 1.05; letter-spacing: -.024
 .reroll:disabled { opacity: .43; }
 .piles { flex-wrap: wrap; }
 .combat-actions { display: flex; justify-content: flex-end; }
+.battle-assist { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 auto 9px; }
+.battle-assist .button { min-height: 34px; padding: 5px 11px; font-size: 13px; }
 .pending-note { margin: -1px 0 7px; text-align: center; font-size: 14px; color: #f3c995; }
 .hand { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); width: min(100%, 1230px); margin: 0 auto; gap: clamp(4px, 1vw, 14px); }
 .hand .card { min-height: clamp(141px, 22dvh, 199px); }
