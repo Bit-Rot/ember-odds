@@ -111,7 +111,7 @@ export const pool = rarityPool(Object.keys(cards).filter(key => !Object.hasOwn(w
 
 export const characters = {
   knight: {
-    name:'Ember Knight', icon:'flame',
+    name:'Ember Knight', icon:'flame', disabled:true,
     starters:['strike','strike','strike','strike','defend','defend','defend','defend','bash'],
     pool,
   },

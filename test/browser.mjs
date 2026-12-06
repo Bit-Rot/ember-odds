@@ -38,6 +38,15 @@ async function open(seed,width,height,character = 'knight') {
   page.on('response',response => {
     if (response.status() >= 400 && response.url().startsWith(base)) errors.push(response.status() + ' ' + response.url());
   });
+  // Keep the existing Ember Knight combat coverage in a test-only session.
+  if (character === 'knight') {
+    await page.route('**/content.mjs',async route => {
+      const response = await route.fetch();
+      assert.ok(response.ok());
+      await route.fulfill({contentType:'text/javascript',
+        body:await response.text() + '\ncharacters.knight.disabled = false;\n'});
+    });
+  }
   await page.goto(base + '?seed=' + encodeURIComponent(seed));
   await page.getByRole('heading',{name:'Choose a character'}).waitFor();
   assert.equal(await phase(page),'character-select');
@@ -281,6 +290,21 @@ async function checkGallery(width,height) {
 }
 
 try {
+  {
+    const page = await open('disabled-knight',390,844,null);
+    const knight = action(page,'character','knight');
+    assert.ok(await knight.isDisabled());
+    // Bypassing the native button guard must not start a run.
+    await knight.evaluate(button => {
+      button.disabled = false;
+      button.click();
+      button.disabled = true;
+    });
+    assert.equal(await phase(page),'character-select');
+    await activate(page,action(page,'character','warrior'));
+    assert.equal(await phase(page),'map');
+    await page.close();
+  }
   {
     const page = await open('browser-merc-0',390,844);
     await action(page,'explore','1,-1').tap();
