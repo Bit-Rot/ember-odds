@@ -308,6 +308,14 @@ export class Game {
   startTurn() {
     const battle = this.battle;
     battle.turn++;
+    battle.rerollsUsed = 0;
+    battle.countdownsCompleted = 0;
+    battle.cardBlockGained = false;
+    battle.riposteTriggered = false;
+    battle.usedSix = false;
+    battle.rerollFloor = 0;
+    battle.trayTriggered = false;
+    battle.bellTriggered = false;
     battle.reusableUses.clear();
     battle.reduce = 0;
     battle.casts = 0;
@@ -473,8 +481,32 @@ export class Game {
     const remaining = this.remaining(hand,index);
     if (!remaining) return;
     hand.progress[index] += Math.min(remaining,amount);
-    const gain = this.battle.powers.watchtower;
-    if (amount >= remaining && gain) this.block(gain);
+    if (amount < remaining) return;
+    const battle = this.battle;
+    battle.countdownsCompleted = (battle.countdownsCompleted ?? 0) + 1;
+    if (battle.powers.watchtower) this.block(battle.powers.watchtower);
+    if (battle.powers.pressureBell && !battle.bellTriggered) {
+      const target = battle.enemies.find(enemy => enemy.id === battle.target && enemy.hp > 0);
+      if (target) {
+        battle.bellTriggered = true;
+        this.debuffEnemy(target,'vulnerable',1);
+      }
+    }
+  }
+
+  closestCountdown() {
+    let closest;
+    for (const card of this.battle.hand) {
+      if (!card || card.obstruction) continue;
+      for (const [socket, rule] of slotRules(card).entries()) {
+        if (!countdownCost(rule)) continue;
+        const remaining = this.remaining(card,socket);
+        if (remaining > 0 && (!closest || remaining < closest.remaining)) {
+          closest = {card,socket,remaining};
+        }
+      }
+    }
+    return closest;
   }
 
   commitCountdownDie(hand,index,die) {
@@ -506,8 +538,15 @@ export class Game {
     battle.notice = '';
     battle.line = 'Rerolled a die';
     battle.rerolls--;
+    battle.rerollsUsed = (battle.rerollsUsed ?? 0) + 1;
     battle.tempStrength += battle.powers.calculus;
-    const replacement = this.addDie(d6(this.rng),die.statuses.filter(id => id !== 'frozen'));
+    const replacement = this.addDie(Math.max(d6(this.rng),battle.rerollFloor ?? 0),
+      die.statuses.filter(id => id !== 'frozen'));
+    battle.rerollFloor = 0;
+    if (battle.powers.catchTray && !battle.trayTriggered) {
+      battle.trayTriggered = true;
+      this.addDie(1);
+    }
     for (const copy of this.deck) {
       if (copy.key !== 'ratchet-guard') continue;
       const card = battle.hand.find(hand => hand?.id === copy.id) ?? copy;
@@ -733,6 +772,13 @@ export class Game {
     battle.block += battle.afflictions.frail ? Math.floor(amount * .75) : amount;
   }
 
+  spendCardBlock(amount) {
+    const battle = this.battle;
+    const spent = Math.min(amount,battle.block);
+    battle.block -= spent;
+    return spent;
+  }
+
   damagePlayer(amount, {piercing = false} = {}) {
     if (this.hp <= 0) return;
     const battle = this.battle;
@@ -775,10 +821,12 @@ export class Game {
       secondInput:hand.sockets[1]?.[0],
       rodCharge:battle.rodCharge.get(hand.id) ?? 0,
       currentBlock:battle.block,
+      stanceBonus:!!battle.cardBlockGained,
       whirlwindHits:hand.key === 'whirlwind' ? this.whirlwindHits(hand) : 0,
       ratchetBlock:this.ratchetBlock(hand),
     };
-    const rerolls = hand.sockets.some(socket => socket.some(die => die.value === 6)) ? battle.powers.loaded : 0;
+    const usedSix = hand.sockets.some(socket => socket.some(die => die.value === 6));
+    const rerolls = usedSix ? battle.powers.loaded : 0;
     battle.hit = [];
     battle.lost = 0;
     const spec = cards[hand.key];
@@ -786,8 +834,7 @@ export class Game {
     battle.notice = '';
     const blockCost = this.castBlockCost(hand);
     if (blockCost) {
-      battle.block -= blockCost;
-      this.advanceCountdown(hand,0,blockCost);
+      this.advanceCountdown(hand,0,this.spendCardBlock(blockCost));
     }
     const cursed = hand.statuses.includes('cursed') && this.rng() < 0.5;
     const resolved = !cursed;
@@ -799,16 +846,24 @@ export class Game {
     if (resolved && this.hp > 0) {
       const repeats = battle.fury > 0 ? 2 : 1;
       battle.fury -= repeats - 1;
-      if (hand.key === 'battering-ram') battle.block = 0;
+      if (hand.key === 'battering-ram') this.spendCardBlock(battle.block);
+      if (hand.key === 'shield-hook') activation.spentBlock = this.spendCardBlock(3);
+      if (hand.key === 'forge-tongs') activation.spentBlock = this.spendCardBlock(2);
+      if (hand.key === 'counterweight' && battle.block >= 3) {
+        activation.spentBlock = this.spendCardBlock(3);
+      }
       if (hand.key === 'lightning-rod') battle.rodCharge.delete(hand.id);
       if (hand.key === 'ratchet-guard') battle.ratchetCharge.delete(hand.id);
       battle.rerolls += rerolls;
       battle.casts++;
       if (spec.type === 'skill') battle.skills++;
       for (let cast = 0; cast < repeats && this.hp > 0; cast++) {
+        const blockBefore = battle.block;
         this.resolveCard(hand,index,activation,cast !== 0);
+        if (battle.block > blockBefore) battle.cardBlockGained = true;
         this.afterCast(spec.type);
       }
+      if (usedSix) battle.usedSix = true;
       if (spec.type === 'attack' && ++battle.attacks % 3 === 0 && this.has('ricochet')) {
         const [enemy] = this.sample(battle.enemies.filter(foe => foe.hp > 0),1);
         if (enemy) this.damageEnemy(enemy,3);
@@ -874,6 +929,17 @@ export class Game {
         else this.addDie();
         break;
       }
+      case 'workbench': {
+        this.block(3);
+        if (!repeated) {
+          const candidates = battle.hand.flatMap((card,i) =>
+            card && !card.obstruction && i !== index && !hasCommitments(card) ? [i] : []);
+          if (candidates.length) {
+            battle.pending = {kind:'workbench',candidates,selected:new Set(),min:0,max:1};
+          }
+        }
+        break;
+      }
       case 'rapid': this.hit(2 + up, 5); break;
       case 'boulder':
         this.hit(8 + 4 * up);
@@ -890,11 +956,56 @@ export class Game {
     }
   }
 
-  resolveWarriorCard(key, up, {target,input,secondInput,currentBlock,rodCharge,ratchetBlock}, repeated) {
+  resolveWarriorCard(key, up, {target,input,secondInput,currentBlock,rodCharge,ratchetBlock,spentBlock,stanceBonus}, repeated) {
     const battle = this.battle;
     const value = input?.value;
     switch (key) {
       case 'anvil-drop': this.hit(32 + 8 * up); this.block(6); break;
+      case 'forge-tongs':
+        if (spentBlock) {
+          if (!repeated) input.value += spentBlock;
+          this.returnInput(input,repeated);
+        }
+        this.block(3 + up);
+        break;
+      case 'follow-through': this.hit(4 + 4 * Number(!!battle.usedSix)); break;
+      case 'hilt-check':
+        this.hit(3 + 2 * up);
+        if (target) this.debuffEnemy(target,'weak',1);
+        break;
+      case 'safe-roll':
+        this.hit(4);
+        battle.rerollFloor = Math.max(battle.rerollFloor ?? 0,3 + up);
+        break;
+      case 'counterweight':
+        if (spentBlock) battle.strength++;
+        this.block(5 + 2 * up);
+        break;
+      case 'pressure-bell': battle.powers.pressureBell = true; break;
+      case 'catch-tray': battle.powers.catchTray = true; break;
+      case 'riposte': battle.powers.riposte = Math.max(battle.powers.riposte ?? 0,6 + 2 * up); break;
+      case 'hot-rivet':
+        this.block(2 + 2 * up);
+        input.value = 6;
+        this.returnInput(input,repeated);
+        break;
+      case 'fuse-strike': this.hit(6 + 2 * up); break;
+      case 'shield-hook': this.hit(value + 2 * spentBlock); break;
+      case 'salvage-guard': this.block(4 + 2 * Number(battle.rerollsUsed > 0)); break;
+      case 'wide-arc': this.hit(4 + up,1,true); break;
+      case 'tempered-edge':
+        this.hit(6 + 2 * up);
+        if (value === 6 && target) this.debuffEnemy(target,'weak',1);
+        break;
+      case 'signal-hammer': this.hit(4 + 2 * up + 5 * Number(battle.countdownsCompleted > 0)); break;
+      case 'set-stance': this.block(4 + 2 * up + 4 * Number(stanceBonus)); break;
+      case 'second-spark': this.hit(4 + 2 * up + 2 * Math.min(2,battle.rerollsUsed ?? 0)); break;
+      case 'clockwork-clamp': {
+        this.hit(3 + 2 * up);
+        const project = battle.rerollsUsed > 0 ? this.closestCountdown() : undefined;
+        if (project) this.advanceCountdown(project.card,project.socket,3);
+        break;
+      }
       case 'brace': battle.block *= 2; break;
       case 'echo-gear': battle.powers.echo++; break;
       case 'flint-wheel': battle.powers.flint += 2 + up; break;
@@ -1000,20 +1111,23 @@ export class Game {
     return true;
   }
 
-  confirmDiscard() {
+  confirmDiscard(skip = false) {
     const battle = this.battle;
     const pending = battle?.pending;
-    if (!pending || pending.selected.size < pending.min) return false;
+    if (!pending) return false;
+    const workbench = pending.kind === 'workbench';
+    if (skip ? !workbench : pending.selected.size < (workbench ? 1 : pending.min)) return false;
+    const selected = skip ? [] : pending.selected;
     const discarded = [];
-    for (const index of pending.selected) {
+    for (const index of selected) {
       const hand = battle.hand[index];
       discarded.push(this.deck.find(card => card.id === hand.id));
       this.fill(index);
     }
     battle.discard.push(...discarded);
-    for (const index of pending.selected) if (!battle.hand[index]) this.fill(index);
+    for (const index of selected) if (!battle.hand[index]) this.fill(index);
     battle.pending = null;
-    this.addDie();
+    if (!workbench) this.addDie();
     return true;
   }
 
@@ -1101,6 +1215,13 @@ export class Game {
     }
   }
 
+  riposte(enemy) {
+    const {battle} = this;
+    battle.riposteTriggered = true;
+    battle.notice = 'Riposte';
+    this.damageEnemy(enemy,battle.powers.riposte);
+  }
+
   enemyTurn(enemy) {
     const {battle} = this;
     if (enemy.form) {
@@ -1144,9 +1265,12 @@ export class Game {
       enemy.vulnerable = Math.max(0,enemy.vulnerable - 1);
       return;
     }
+    const hits = move.times ?? 1;
+    const canRiposte = battle.powers.riposte && !battle.riposteTriggered &&
+      move.damage > 0 && hits > 0 && battle.block >= move.damage * hits;
     if (move.damage !== undefined) {
       let connected = false;
-      for (let i = 0; i < (move.times ?? 1) && this.hp > 0 && enemy.hp > 0; i++) {
+      for (let i = 0; i < hits && this.hp > 0 && enemy.hp > 0; i++) {
         const hp = this.hp;
         this.damagePlayer(move.damage);
         if (this.hp < hp) {
@@ -1183,6 +1307,10 @@ export class Game {
     if (powers.sandpit && --powers.sandpit === 0) this.damagePlayer(this.hp,{piercing:true});
     for (const effect of move.effects ?? []) this.applyEnemyEffect(enemy,effect);
     if (!enemy.hp) return;
+    if (canRiposte && this.hp > 0 && !enemy.changed) {
+      this.riposte(enemy);
+      if (!enemy.hp || enemy.changed) return;
+    }
     enemy.strength += ritual;
     if (powers.plating) enemy.block += powers.plating--;
     if (powers.countdown) powers.countdown--;

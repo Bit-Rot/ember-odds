@@ -8,6 +8,11 @@
       "timeout_ms": 10000
     },
     {
+      "id": "warrior-wave",
+      "script": "test/warrior-wave.test.mjs",
+      "timeout_ms": 10000
+    },
+    {
       "id": "campaign-rules",
       "script": "test/campaign.test.mjs",
       "timeout_ms": 10000
@@ -31,6 +36,11 @@
       "id": "relics",
       "script": "test/relics.test.mjs",
       "timeout_ms": 10000
+    },
+    {
+      "id": "playtest-cli",
+      "script": "test/playtest.test.mjs",
+      "timeout_ms": 30000
     },
     {
       "id": "balance",

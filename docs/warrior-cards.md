@@ -1,6 +1,46 @@
 # Warrior card record
 
-The Warrior has 30 cards in the offer pool.
+The Warrior has 49 cards in the offer pool, with 14 commons, 20 uncommons, and 15 rares.
+
+## Block and retaliation
+
+Riposte is a rare that accepts one even die and Exhausts. For the rest of combat, the first enemy attack you fully block each round deals 6 damage to the attacker, or 8 when upgraded. The whole attack must be blocked, including every hit of a multi-hit move. The strongest copy applies once per round.
+
+Set Stance gains 4 extra Block after an earlier card play grants Block that turn. Carried Block, start-of-turn Plating, and spending Block alone do not qualify.
+
+## Second expansion
+
+| Card | Rarity | Base | Upgrade |
+| --- | --- | --- | --- |
+| Workbench | Uncommon | 2 or lower. Gain 3 Block. Optionally discard one other uncommitted card and refill its slot. Exert. | Accept 3 or lower. |
+| Forge Tongs | Uncommon | 3 or lower. Spend up to 2 Block. If any was spent, return the die with that many additional pips. Then gain 3 Block. Exert. | Gain 4 Block. |
+| Follow Through | Uncommon | 2 or lower. Deal 4 damage, plus 4 if you played another card using a six this turn. | Accept 3 or lower. |
+| Hilt Check | Uncommon | Even. Deal 3 damage and apply 1 Weak. | Deal 5 damage. |
+| Safe Roll | Uncommon | Odd. Deal 4 damage. Raise the next reroll's minimum face this turn to 3. | Raise the minimum to 4. |
+| Counterweight | Rare | Even. If you have at least 3 Block, spend 3 to gain 1 Strength. Then gain 5 Block. Exert. | Gain 7 Block. |
+| Pressure Bell | Rare | Countdown 8. Exhaust. Once installed, the first Countdown completion each turn applies 1 Vulnerable to your current target. | Countdown 6. |
+| Catch Tray | Rare | One even and one odd. Exhaust. Once installed, the first reroll each turn also gives you a die showing 1. | One even. |
+
+Workbench offers a discard choice or **Skip**, with its Block applied either way. Committed dice and Countdown progress protect a card from selection. Safe Roll uses the strongest pending minimum when played multiple times before a reroll. Pressure Bell and Catch Tray each trigger once per turn across copies.
+
+## First expansion
+
+| Card | Rarity | Base | Upgrade |
+| --- | --- | --- | --- |
+| Hot Rivet | Common | Exact 5. Gain 2 Block and return the die as a 6. Exert. | Gain 4 Block. |
+| Fuse Strike | Common | Countdown 4. Deal 6 damage. | Deal 8 damage. |
+| Shield Hook | Common | 3 or lower. Spend up to 3 Block. Deal damage equal to the die's value plus twice the Block spent. | Accept 4 or lower. |
+| Salvage Guard | Common | 2 or lower. Gain 4 Block, plus 2 more if you rerolled this turn. | Accept 3 or lower. |
+| Wide Arc | Common | Even. Deal 4 damage to all enemies. | Deal 5 damage to all enemies. |
+| Tempered Edge | Uncommon | 4 or higher. Deal 6 damage. On a 6, apply 1 Weak. | Deal 8 damage. |
+| Signal Hammer | Uncommon | Odd. Deal 4 damage, plus 5 if you completed a Countdown this turn. | Deal 6 base damage. |
+| Set Stance | Uncommon | Odd. Gain 4 Block, plus 4 if you gained Block from an earlier card play this turn. | Gain 6 base Block. |
+| Second Spark | Uncommon | 3 or higher. Deal 4 damage plus 2 per reroll used this turn, up to 4 bonus damage. | Deal 6 base damage. |
+| Clockwork Clamp | Uncommon | 2 or lower. Deal 3 damage. If you rerolled this turn, advance the closest unfinished Countdown by 3. | Deal 5 damage. |
+
+Shield Hook spends 3 Block when available and spends the remaining Block otherwise. An upgraded card retains its other effects. Clockwork Clamp selects the socket with the fewest pips remaining, breaking ties from left to right by card and socket. It can trigger Watchtower and count toward Signal Hammer because those effects check completion. Echo Gear and Spillover trigger on dice committed into Countdown sockets.
+
+The playtest metrics track Set Stance's bonus and its Block sources, Riposte triggers, Wide Arc's target count, and sixes converted by Hot Rivet that go into a payoff.
 
 ## Starting deck
 
@@ -8,7 +48,7 @@ Four Strikes, four Defends, Bump, and Sundering Strike.
 
 | Card | Base | Upgrade |
 | --- | --- | --- |
-| Bump | Accepts 5 or less. Increase the die by 1. | Accepts 5 or higher. Increase the die by 2, up to 6. **Reusable 1.** |
+| Bump | Accepts 5 or less. Increase the die by 1. | Accepts 5 or less. Increase the die by 2, up to 6. **Reusable 1.** |
 | Sundering Strike | Any die. Deal damage equal to its value. On a 6, apply 1 Vulnerable. | Apply 2 Vulnerable on a 6. |
 
 ## Equipment adaptations
@@ -25,7 +65,7 @@ The **Before** entry records the source description and its upgrade. The **After
 
 - **Before** `[4-]` Deal damage equal to twice the die's value. **Upgrade** Uses one equipment space instead of two.
 - **After** `[4-]` Deal damage equal to twice the die’s value.
-- **Upgrade placeholder** `[4-]` **Same as base.**
+- **After upgrade** `[5-]` Deal damage equal to twice the die’s value.
 
 ### Blight
 

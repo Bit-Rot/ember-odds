@@ -180,22 +180,29 @@ function forecastDamage(game) {
   const {battle} = game;
   let damage = 0;
   let piercing = 0;
+  let retaliation = 0;
   for (const hand of battle.hand) {
     if (hand?.obstruction === 'infection') damage++;
     if (hand?.obstruction === 'cinders') damage += 1 + (battle.scorch ?? 0);
     if (hand?.key === 'nail-bat') piercing += 2;
   }
   for (const enemy of battle.enemies) {
+    if (enemy.hp > 0) damage += enemy.constrict ?? 0;
+  }
+  for (const enemy of battle.enemies) {
     if (enemy.fuse && !enemy.fuseWait) damage += enemy.fuse;
     if (enemy.hp <= 0) continue;
-    damage += enemy.constrict ?? 0;
     // Poison resolves before the enemy's attack. These foes can cap that damage or transform.
     if (enemy.poison >= enemy.hp && !enemy.powers.intangible && !enemy.powers.hardened &&
         !enemy.powers.capHit && !enemy.powers.slippery && !enemy.powers.stock && !foes[enemy.key].phase) continue;
     const intent = enemyIntent(enemy,battle);
     damage += (intent.damage ?? 0) * (intent.times ?? 1);
+    if (battle.powers.riposte && !battle.riposteTriggered && !retaliation &&
+        intent.damage > 0 && damage <= battle.block) {
+      retaliation = Math.min(battle.powers.riposte,enemy.hp);
+    }
   }
-  return {taken:Math.max(0,damage - battle.block) + piercing, blockLeft:Math.max(0,battle.block - damage)};
+  return {taken:Math.max(0,damage - battle.block) + piercing, blockLeft:Math.max(0,battle.block - damage),retaliation};
 }
 
 const fullHealth = Object.fromEntries(Object.entries(foes).map(([key,foe]) => [key,Math.round(foe.hp[1] * 1.3)]));
@@ -221,7 +228,7 @@ function score(game, {healthWeight,offenseWeight,focusWeight}) {
   if (game.phase === 'reward' || game.phase === 'victory') return WIN_SCORE + game.hp;
   if (game.phase === 'map') return EXIT_SCORE + game.hp;
   const {battle} = game;
-  const {taken:damage, blockLeft} = forecastDamage(game);
+  const {taken:damage, blockLeft, retaliation} = forecastDamage(game);
   const lethal = damage >= game.hp && !battle.survive ? 180 : 0;
   let result = (game.hp - damage) * healthWeight - lethal;
   for (const enemy of battle.enemies) {
@@ -240,6 +247,10 @@ function score(game, {healthWeight,offenseWeight,focusWeight}) {
   result += angry * 3.5 + calculus * 2.6 + echo * 2.5 + flint * 3.5 +
     loaded * 3 + spillover * 3.5 + watchtower * 2.5 + battle.fury * 2.1;
   if (shields) result += 2 + Math.min(25,blockLeft) * .45;
+  if (battle.powers.pressureBell) result += 3.5;
+  if (battle.powers.catchTray) result += 4.5;
+  if (battle.powers.riposte) result += 3.5 + retaliation * offenseWeight;
+  if (battle.rerolls && battle.rerollFloor) result += (battle.rerollFloor - 1) * .65;
   if (battle.survive && damage < game.hp) result += 1.8;
   if (battle.pending) result += .5;
   for (const hand of battle.hand) {

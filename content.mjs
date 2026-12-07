@@ -16,7 +16,41 @@ function warriorCard(name, rarity, type, slots, text, icon, options = {}) {
 }
 
 const warriorCards = {
-  bump: warriorCard('Bump','basic',skill,['5-'],'Increase the die by 1.','die', {upgrade:'Increase the die by 2, up to 6.',upgradedSlots:['5+'],upgradedReusable:1}),
+  workbench: warriorCard('Workbench','uncommon',skill,['2-'],'Gain 3 Block. You may discard one other uncommitted card.','hammer', {
+    upgradedSlots:['3-'],exert:true,detail:'Cards with committed dice or Countdown progress cannot be discarded.',
+  }),
+  'forge-tongs': warriorCard('Forge Tongs','uncommon',skill,['3-'],'Spend up to 2 Block. If you spent any, increase the die by that amount and return it. Then gain 3 Block.','hammer', {
+    upgrade:'Spend up to 2 Block. If you spent any, increase the die by that amount and return it. Then gain 4 Block.',exert:true,
+  }),
+  'follow-through': warriorCard('Follow Through','uncommon',attack,['2-'],'Deal 4 damage. Deal 4 more if you played another card using a six this turn.','blade', {upgradedSlots:['3-']}),
+  'hilt-check': warriorCard('Hilt Check','uncommon',attack,[even],'Deal 3 damage. Apply 1 Weak.','brokenSword', {upgrade:'Deal 5 damage. Apply 1 Weak.'}),
+  'safe-roll': warriorCard('Safe Roll','uncommon',attack,[odd],'Deal 4 damage. Your next reroll this turn has a minimum result of 3.','die', {upgrade:'Deal 4 damage. Your next reroll this turn has a minimum result of 4.'}),
+  counterweight: warriorCard('Counterweight','rare',skill,[even],'If you have at least 3 Block, spend 3 to gain 1 Strength. Then gain 5 Block.','shield', {
+    upgrade:'If you have at least 3 Block, spend 3 to gain 1 Strength. Then gain 7 Block.',exert:true,
+  }),
+  'pressure-bell': warriorCard('Pressure Bell','rare',skill,['(8)'],'For the rest of combat, your first Countdown completion each turn applies 1 Vulnerable to your current target. Exhaust.','flame', {
+    upgradedSlots:['(6)'],oncePerBattle:true,
+  }),
+  'catch-tray': warriorCard('Catch Tray','rare',skill,[even,odd],'For the rest of combat, your first reroll each turn also gives you a die showing 1. Exhaust.','die', {
+    upgradedSlots:[even],oncePerBattle:true,
+  }),
+  'hot-rivet': warriorCard('Hot Rivet','common',skill,['5'],'Gain 2 Block. Return the die as a 6.','spark', {upgrade:'Gain 4 Block. Return the die as a 6.',exert:true}),
+  'fuse-strike': warriorCard('Fuse Strike','common',attack,['(4)'],'Deal 6 damage.','flame', {upgrade:'Deal 8 damage.'}),
+  'shield-hook': warriorCard('Shield Hook','common',attack,['3-'],'Spend up to 3 Block. Deal damage equal to the die’s value plus twice the Block spent.','shield', {upgradedSlots:['4-']}),
+  'salvage-guard': warriorCard('Salvage Guard','common',skill,['2-'],'Gain 4 Block. Gain 2 more if you rerolled this turn.','shield', {upgradedSlots:['3-']}),
+  'wide-arc': warriorCard('Wide Arc','common',attack,[even],'Deal 4 damage to all enemies.','wind', {upgrade:'Deal 5 damage to all enemies.'}),
+  'tempered-edge': warriorCard('Tempered Edge','uncommon',attack,['4+'],'Deal 6 damage. On a 6, apply 1 Weak.','blade', {upgrade:'Deal 8 damage. On a 6, apply 1 Weak.'}),
+  'signal-hammer': warriorCard('Signal Hammer','uncommon',attack,[odd],'Deal 4 damage. Deal 5 more if you completed a Countdown this turn.','hammer', {upgrade:'Deal 6 damage. Deal 5 more if you completed a Countdown this turn.'}),
+  'set-stance': warriorCard('Set Stance','uncommon',skill,[odd],'Gain 4 Block. Gain 4 more if you gained Block from an earlier card play this turn.','shield', {upgrade:'Gain 6 Block. Gain 4 more if you gained Block from an earlier card play this turn.'}),
+  riposte: warriorCard('Riposte','rare',skill,[even],'For the rest of combat, the first time each round you fully block an enemy attack, deal 6 damage to the attacker. Exhaust.','shield', {
+    upgrade:'For the rest of combat, the first time each round you fully block an enemy attack, deal 8 damage to the attacker. Exhaust.', oncePerBattle:true,
+  }),
+  'second-spark': warriorCard('Second Spark','uncommon',attack,['3+'],'Deal 4 damage plus 2 per reroll used this turn, up to 4 bonus damage.','spark', {upgrade:'Deal 6 damage plus 2 per reroll used this turn, up to 4 bonus damage.'}),
+  'clockwork-clamp': warriorCard('Clockwork Clamp','uncommon',attack,['2-'],'Deal 3 damage. If you rerolled this turn, advance your closest unfinished Countdown by 3.','split', {
+    upgrade:'Deal 5 damage. If you rerolled this turn, advance your closest unfinished Countdown by 3.',
+    detail:'Targets the socket with the fewest pips remaining, breaking ties from left to right.',
+  }),
+  bump: warriorCard('Bump','basic',skill,['5-'],'Increase the die by 1.','die', {upgrade:'Increase the die by 2, up to 6.',upgradedReusable:1}),
   'sundering-strike': warriorCard('Sundering Strike','basic',attack,[any],'Deal damage equal to the die’s value. On a 6, apply 1 Vulnerable.','blade', {upgrade:'Deal damage equal to the die’s value. On a 6, apply 2 Vulnerable.'}),
   'anvil-drop': warriorCard('Anvil Drop','rare',attack,['6','6'],'Deal 32 damage. Gain 6 Block.','hammer', {upgrade:'Deal 40 damage. Gain 6 Block.'}),
   brace: warriorCard('Brace','uncommon',skill,[even,even],'Double your current Block. Exhaust.','shield', {upgradedSlots:[even],oncePerBattle:true}),
@@ -33,7 +67,7 @@ const warriorCards = {
   spillover: warriorCard('Spillover','rare',skill,['(10)'],'For the rest of combat, when a die overspends a countdown, deal damage to ALL enemies equal to the excess. Exhaust.','flame', {upgradedSlots:['(6)'],oncePerBattle:true}),
   watchtower: warriorCard('Watchtower','uncommon',skill,['(10)'],'For the rest of combat, gain 3 Block whenever you complete a countdown. Exhaust.','shield', {upgrade:'For the rest of combat, gain 4 Block whenever you complete a countdown. Exhaust.',oncePerBattle:true}),
   'battering-ram': warriorCard('Battering Ram', 'uncommon', attack, ['**'], 'Deal damage equal to twice your Block. Spend all your Block.', 'hammer', {upgradedSlots:[even]}),
-  'battle-axe': warriorCard('Battle Axe', 'common', attack, ['4-'], 'Deal damage equal to twice the die’s value.', 'blade'),
+  'battle-axe': warriorCard('Battle Axe', 'common', attack, ['4-'], 'Deal damage equal to twice the die’s value.', 'blade', {upgradedSlots:['5-']}),
   broadsword: warriorCard('Broadsword', 'common', attack, [any], 'Deal damage equal to the die’s value plus 2.', 'blade', {upgrade:'Deal damage equal to the die’s value plus 3.'}),
   buckler: warriorCard('Buckler','common',skill,['(4)'],'Gain 6 Block.','shield', {upgrade:'Gain 8 Block.'}),
   blight: warriorCard('Blight', 'rare', skill, ['(24)'], 'Double the enemy’s Poison.', 'sap', {upgradedSlots:['(18)']}),

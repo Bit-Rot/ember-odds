@@ -52,6 +52,9 @@ Select or drag a loose die to commit it to a socket. Committed dice stay in the 
 
 ## Validate
 
+The [agent playtesting CLI](docs/playtest.md) supports interactive play, seeded
+batches, single-fight scenarios, and replay through Chromium.
+
 Run `node --test test/*.test.mjs` for rules, encounter coverage, relic effects,
 and a 96-run seeded balance panel.
 The browser check in `test/browser.mjs` uses Node 18 or newer, `playwright-core@1.56.1`,

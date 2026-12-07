@@ -303,6 +303,9 @@ function enemyUnit(enemy, animate) {
 }
 
 const archetypePowers = {
+  riposte:['Riposte','The first time you fully block an enemy attack each round, deal damage to the attacker.'],
+  pressureBell:['Pressure Bell','Apply 1 Vulnerable to the target on the first Countdown completion each turn.'],
+  catchTray:['Catch Tray','The first reroll each turn also gives you a die showing 1.'],
   flint:['Flint Wheel','Deal damage to the targeted enemy on each reroll.'],
   loaded:['Loaded Forge','Gain rerolls when casting with one or more sixes.'],
   echo:['Echo Gear','Dice committed to countdowns also advance another countdown.'],
@@ -334,6 +337,7 @@ function playerUnit(animate) {
 function combatView(animate) {
   const battle = game.battle;
   const pending = battle.pending;
+  const workbench = pending?.kind === 'workbench';
   const reroll = '<button class="reroll' + (selectedDie !== null && battle.rerolls ? ' available' : '') +
     '" data-action="reroll" data-value="" data-drop="reroll" title="Reroll" aria-label="Reroll, ' + battle.rerolls +
     ' remaining"' + disabled(!battle.rerolls || !!pending) + '>' + icon('reroll') + '<b>' + battle.rerolls + '</b></button>';
@@ -349,9 +353,12 @@ function combatView(animate) {
     stat('Draw pile',battle.draw.length,'deck') + stat('Discard pile',battle.discard.length,'discard') +
     (battle.exhaust.length ? stat('Exhaust and powers',battle.exhaust.length,'flame') : '') + '</div>' +
     '<div class="roll-zone">' + dice + reroll + '</div><div class="combat-actions">' +
-    (pending ? button(pending.min ? 'Discard' : 'Discard ' + pending.selected.size, 'confirm-discard','','button primary',pending.selected.size < pending.min) :
+    (pending ? button(workbench || pending.min ? 'Discard' : 'Discard ' + pending.selected.size,
+      'confirm-discard','','button primary',pending.selected.size < (workbench ? 1 : pending.min)) :
       button('End turn','end-turn','','button primary')) + '</div></div>' +
-    (pending ? '<div class="pending-note">' + (pending.min ? 'Choose a card to discard' : 'Choose up to two cards to discard') + '</div>' : '') +
+    (pending ? '<div class="pending-note">' + (workbench ? 'Choose one card to discard or skip.' :
+      pending.min ? 'Choose a card to discard' : 'Choose up to two cards to discard') +
+      (workbench ? ' ' + button('Skip','skip-discard') : '') + '</div>' : '') +
     (game.phase === 'battle' ? '<div class="battle-assist" role="group" aria-label="Battle assistance">' +
       button('Auto turn','auto-turn') + button('Auto battle','auto-battle') + button('Win fight','win-fight') + '</div>' : '') +
     '<div class="hand" aria-label="Hand">' + battle.hand.map(combatCard).join('') + '</div></div>' +
@@ -609,6 +616,7 @@ function handleAction(action, value) {
     case 'end-turn': return game.endTurn();
     case 'discard': return game.toggleDiscard(Number(value));
     case 'confirm-discard': return game.confirmDiscard();
+    case 'skip-discard': return game.confirmDiscard(true);
     case 'reward-gold': return game.takeRewardGold();
     case 'reward-relic': return game.takeRewardRelic();
     case 'reward': return game.takeReward(value);

@@ -10,6 +10,10 @@ const priorities = {
   'anvil-drop':14, 'flint-wheel':15, 'furnace-guard':13,
   'loaded-forge':16, 'ratchet-guard':15, 'siege-engine':13, 'iron-charge':15,
   'guarded-cut':15, watchtower:15, 'echo-gear':13, spillover:13, shieldbreaker:15,
+  'hot-rivet':13, 'fuse-strike':14, 'shield-hook':13, 'salvage-guard':12, 'wide-arc':14,
+  'tempered-edge':15, 'signal-hammer':12, 'set-stance':12, 'second-spark':14, 'clockwork-clamp':11,
+  workbench:11, 'forge-tongs':13, 'follow-through':13, 'hilt-check':13, 'safe-roll':12,
+  counterweight:16, 'pressure-bell':15, 'catch-tray':16, riposte:16,
   brace:15, 'layered-plate':19, quarterstaff:15,'iron-shield':9,claw:16,'toxic-ooze':17,'nail-bat':0,
 };
 
@@ -28,6 +32,18 @@ function finishTurn(game, report) {
 
 function chooseDiscard(game, report) {
   const {pending, hand} = game.battle;
+  if (pending.kind === 'workbench' && !pending.selected.size) {
+    const {draw, discard} = game.battle;
+    const byPriority = (a,b) => cardPriority(hand[a].key) - cardPriority(hand[b].key);
+    const index = pending.candidates.filter(i => hand[i]).sort(byPriority)[0];
+    if (!draw.length && !discard.length || index === undefined) {
+      if (!game.confirmDiscard(true)) return false;
+      report?.('skip-discard');
+      return true;
+    }
+    if (!game.toggleDiscard(index)) return false;
+    report?.('discard',index);
+  }
   if (pending.selected.size < Math.max(1,pending.min)) {
     const available = pending.candidates.filter(index => hand[index] && !pending.selected.has(index));
     const index = available.find(i => hand[i].key === 'defend') ?? available[0];
