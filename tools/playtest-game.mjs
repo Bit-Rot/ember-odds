@@ -1,17 +1,15 @@
 import {createHash} from 'node:crypto';
-import {autoBattle, autoTurn} from '../combat-ai.mjs';
 import {BOSS_TURNS, actAt, frontier, visibleTile} from '../campaign-map.mjs';
 import {cards, characters} from '../content.mjs';
 import {encounters} from '../encounters.mjs';
 import {enemyIntentKinds} from '../enemy-rules.mjs';
 import {Game, canUpgrade, countdownCost, enemyIntent, seededRandom, slotRules} from '../game.mjs';
 import {relics} from '../relics.mjs';
-import {campaignMove} from './playtest-policy.mjs';
 import {OfferMetrics, metricsRecord} from './playtest-metrics.mjs';
 import {startingStats, variant} from './playtest-variant.mjs';
 
-export const schema = 1;
-export const isTerminal = game => ['victory', 'defeat'].includes(game.phase);
+export const schema = 2;
+export const playDriver = 'direct-cli';
 export const actionId = move => move.join(':');
 const combatPhase = game => game.phase === 'battle' || game.phase === 'reward';
 const visibleEnemies = battle => battle.enemies.filter(enemy =>
@@ -403,23 +401,13 @@ function setFixture(game, fixture) {
 
 const digest = game => createHash('sha256').update(JSON.stringify(observe(game))).digest('hex');
 
-function greedyMove(game) {
-  const moves = legalMoves(game);
-  const find = name => moves.find(move => move[0] === name);
-  const attack = id => cards[game.battle.hand[handIndex(game, id)].key].type === 'attack';
-  if (game.battle.pending) return find('confirm-discard') ?? find('discard') ?? find('skip-discard');
-  return moves.find(([name, id]) => name === 'play' && attack(id)) ?? find('play') ??
-    moves.find(([name, , cardId]) => name === 'place' && attack(cardId)) ??
-    find('place') ?? find('reroll') ?? find('end-turn');
-}
-
 export class PlaySession {
   constructor(spec, revision, collectMetrics = false) {
     if (!Object.hasOwn(characters, spec.character) || characters[spec.character].disabled) {
       throw new Error('This character is unavailable for new runs');
     }
     this.game = new RecordedGame(seededRandom(spec.seed), spec.character, spec.stats);
-    this.trace = {schema, variant, revision, spec, steps:[]};
+    this.trace = {schema, driver:playDriver, variant, revision, spec, steps:[]};
     this.metrics = {fights:[], cards:{}, hpLost:0, hpRecovered:0};
     this.offerMetrics = collectMetrics ? new OfferMetrics() : null;
     this.offers = new WeakSet();
@@ -430,7 +418,6 @@ export class PlaySession {
     if (spec.fixture) setFixture(this.game, spec.fixture);
     this.updateMetrics();
     this.offerMetrics?.observe(this.game, 0);
-    this.sync();
     this.trace.initial = {visible:checkpoint(this.game), digest:digest(this.game)};
   }
 
@@ -489,13 +476,8 @@ export class PlaySession {
     if (game.phase === 'choice' && game.choice.mode === 'new') this.countOffers(game.choice.options);
   }
 
-  sync() {
-    this.handIds = this.game.battle?.hand.map(card => card?.id);
-  }
-
   state() {
     const actions = legalMoves(this.game).map(actionId);
-    if (this.game.phase === 'battle') actions.push('auto-turn', 'auto-battle');
     return {seq:this.serial, state:observe(this.game), actions};
   }
 
@@ -525,15 +507,10 @@ export class PlaySession {
   record(move, inputs) {
     const {game} = this;
     this.updateMetrics();
-    this.sync();
     this.serial++;
     this.offerMetrics?.observe(game, this.serial);
     this.trace.steps.push({move, inputs, visible:checkpoint(game), digest:digest(game)});
     this.attempt = null;
-    if (this.limit && !isTerminal(game) && this.serial >= this.limit &&
-        (!this.trace.spec.fixture || game.phase === 'battle')) {
-      throw new Error('Action limit reached (' + this.limit + ')');
-    }
   }
 
   execute(move) {
@@ -551,52 +528,12 @@ export class PlaySession {
     this.record(move, inputs);
   }
 
-  delegate(action) {
-    this.attempt = [action];
-    const report = (name, value, index, socket) => {
-      let move = value === undefined ? [name] : [name, value];
-      let inputs = [move];
-      if (name === 'place') {
-        move = [name, value, this.handIds[index], socket];
-        inputs = [['die', value], ['slot', index + ',' + socket]];
-      } else if (name === 'play' || name === 'discard') {
-        move = [name, this.handIds[value]];
-      } else if (name === 'reroll') {
-        inputs = [['die', value], ['reroll']];
-      }
-      this.record(move, inputs);
-      this.attempt = [action];
-    };
-    const result = (action === 'auto-turn' ? autoTurn : autoBattle)(this.game, report);
-    if (result !== 'complete') throw new Error(action + ' ' + result);
-    this.attempt = null;
-  }
-
   act(id, seq) {
     if (seq !== this.serial) return {error:'stale-state', seq:this.serial};
-    if (this.game.phase === 'battle' && ['auto-turn', 'auto-battle'].includes(id)) {
-      this.delegate(id);
-      return this.state();
-    }
     const move = legalMoves(this.game).find(candidate => actionId(candidate) === id);
     if (!move) return {error:'invalid-action', seq:this.serial};
     this.execute(move);
     return this.state();
-  }
-
-  run(policy, limit, combat = 'auto') {
-    const {game} = this;
-    this.limit = limit;
-    while (!isTerminal(game) && (!this.trace.spec.fixture || game.phase === 'battle')) {
-      if (game.phase === 'battle' && combat === 'auto') this.delegate('auto-battle');
-      else {
-        const move = game.phase === 'battle' ? greedyMove(game) : campaignMove(game, policy === 'aggressive');
-        if (!move || !legalMoves(game).some(legal => actionId(legal) === actionId(move))) {
-          throw new Error('Policy stalled in ' + game.phase + ' at ' + JSON.stringify(move));
-        }
-        this.execute(move);
-      }
-    }
   }
 
   result(failure = null) {
@@ -607,8 +544,8 @@ export class PlaySession {
       relics:game.relics, ...metrics, failure};
   }
 
-  metricsRecord({label, policy, combat}, result) {
-    return metricsRecord({spec:this.trace.spec, revision:this.trace.revision, label, policy, combat,
+  metricsRecord(result) {
+    return metricsRecord({spec:this.trace.spec, revision:this.trace.revision,
       result, detail:this.offerMetrics});
   }
 }
