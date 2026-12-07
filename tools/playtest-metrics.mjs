@@ -4,7 +4,8 @@ import {variant} from './playtest-variant.mjs';
 
 export const metricsSchema = 1;
 const cardSnapshot = ({id, key, up}) => ({id, key, up});
-const sixPayoffs = new Set(['anvil-drop','furnace-guard','hammer','layered-plate',
+const expansionCards = new Set(['bellows-guard','furnace-pin','raking-cut']);
+const sixPayoffs = new Set(['furnace-pin','anvil-drop','furnace-guard','hammer','layered-plate',
   'loaded-forge','scissors','sundering-strike','tempered-edge','whirlwind']);
 const snapshot = game => ({
   act:game.act, mapTurn:game.map.turn, hp:game.hp, maxHp:game.maxHp, gold:game.gold,
@@ -58,13 +59,22 @@ export class OfferMetrics {
     } else if (['shield-hook','forge-tongs','counterweight'].includes(key)) record.blockSpent = activation.spentBlock ?? 0;
     else if (key === 'follow-through') record.bonus = !!battle.usedSix;
     else if (!['fuse-strike','workbench','hilt-check','safe-roll','pressure-bell','catch-tray','riposte'].includes(key) &&
-        !sixPayoffs.has(key)) return;
+        !sixPayoffs.has(key) && !expansionCards.has(key)) return;
     if (sixPayoffs.has(key)) {
       const sixes = hand.sockets.flat().filter(die => die.value === 6);
       record.sixes = sixes.length;
       record.fromHotRivet = sixes.some(die => effects.convertedDice.has(die.id));
     }
     this.cardEffects.push(record);
+    if (expansionCards.has(key) || key === 'whirlwind') {
+      record.faces = hand.sockets.flat().map(die => die.value);
+      record.blockSpent = activation.spentBlock ?? 0;
+      record.tempStrengthGranted = 0;
+      record.strengthGranted = 0;
+      record.hits = 0;
+      record.targetHpLost = 0;
+      return record;
+    }
   }
 
   workbenchChoice(game,discarded,drawn,step) {

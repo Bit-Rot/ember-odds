@@ -250,10 +250,38 @@ class RecordedGame extends Game {
 
   resolveCard(hand, index, activation, repeated) {
     const run = tracking.get(this);
-    if (!repeated) run?.offerMetrics?.resolvedCard(this,hand,activation,run.activeFight,run.serial + 1);
-    const blockBefore = this.battle.block;
-    super.resolveCard(hand,index,activation,repeated);
-    if (this.battle.block > blockBefore) run?.offerMetrics?.gainedBlock(this,hand.key);
+    if (run && !repeated) {
+      run.castEffect = run.offerMetrics?.resolvedCard(this,hand,activation,run.activeFight,run.serial + 1);
+    }
+    const battle = this.battle;
+    const blockBefore = battle.block;
+    const tempStrengthBefore = battle.tempStrength;
+    const strengthBefore = battle.strength;
+    const effect = run?.castEffect;
+    if (effect) run.resolvingEffect = effect;
+    try {
+      super.resolveCard(hand,index,activation,repeated);
+    } finally {
+      if (effect) delete run.resolvingEffect;
+    }
+    if (effect) {
+      effect.tempStrengthGranted += Math.max(0,battle.tempStrength - tempStrengthBefore);
+      effect.strengthGranted += Math.max(0,battle.strength - strengthBefore);
+    }
+    if (battle.block > blockBefore) run?.offerMetrics?.gainedBlock(this,hand.key);
+  }
+
+  damageEnemy(enemy, damage, attack = false) {
+    const effect = tracking.get(this)?.resolvingEffect;
+    if (effect && attack && enemy?.hp > 0) effect.hits++;
+    return super.damageEnemy(enemy,damage,attack);
+  }
+
+  loseEnemyHp(enemy, amount) {
+    const lost = super.loseEnemyHp(enemy,amount);
+    const effect = tracking.get(this)?.resolvingEffect;
+    if (effect) effect.targetHpLost += lost;
+    return lost;
   }
 
   riposte(enemy) {

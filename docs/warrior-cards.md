@@ -1,6 +1,14 @@
 # Warrior card record
 
-The Warrior has 49 cards in the offer pool, with 14 commons, 20 uncommons, and 15 rares.
+The Warrior has 52 cards in the offer pool, with 16 commons, 21 uncommons, and 15 rares.
+
+## Strength and early Sixes
+
+| Card | Rarity | Base | Upgrade |
+| --- | --- | --- | --- |
+| Bellows Guard | common | 1–2. Gain 3 Block and 1 Strength this turn. | Gain 5 Block and 1 Strength this turn. |
+| Furnace Pin | common | 4+. Deal 5 damage. On a 6, gain 5 Block. | Deal 7 damage. On a 6, gain 5 Block. |
+| Raking Cut | uncommon | Even. Deal 2 damage twice. On a 2, gain 2 Block. | Deal 3 damage twice. On a 2, gain 2 Block. |
 
 ## Block and retaliation
 

@@ -203,8 +203,8 @@ test('Warrior starters, rewards, shops, events and transforms use their own pool
   assert.deepEqual(game.deck.map(card => card.key),[
     ...Array(4).fill('strike'),...Array(4).fill('defend'),'bump','sundering-strike',
   ]);
-  assert.deepEqual(Object.values(game.pool).map(tier => tier.length),[14,20,15]);
-  assert.equal(new Set(warriorKeys).size,49);
+  assert.deepEqual(Object.values(game.pool).map(tier => tier.length),[16,21,15]);
+  assert.equal(new Set(warriorKeys).size,52);
   for (const key of ['small-shield','spiked-shield']) assert.equal(cards[key],undefined);
   const knightOffers = Object.values(characters.knight.pool).flat();
   const retired = [

@@ -960,6 +960,18 @@ export class Game {
     const battle = this.battle;
     const value = input?.value;
     switch (key) {
+      case 'bellows-guard':
+        this.block(3 + 2 * up);
+        battle.tempStrength++;
+        break;
+      case 'furnace-pin':
+        this.hit(5 + 2 * up);
+        if (value === 6) this.block(5);
+        break;
+      case 'raking-cut':
+        this.hit(2 + up,2);
+        if (value === 2) this.block(2);
+        break;
       case 'anvil-drop': this.hit(32 + 8 * up); this.block(6); break;
       case 'forge-tongs':
         if (spentBlock) {

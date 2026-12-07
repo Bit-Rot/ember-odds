@@ -16,6 +16,15 @@ function warriorCard(name, rarity, type, slots, text, icon, options = {}) {
 }
 
 const warriorCards = {
+  'bellows-guard': warriorCard('Bellows Guard','common',skill,['2-'],'Gain 3 Block and 1 Strength this turn.','shield', {
+    upgrade:'Gain 5 Block and 1 Strength this turn.',
+  }),
+  'furnace-pin': warriorCard('Furnace Pin','common',attack,['4+'],'Deal 5 damage. On a 6, gain 5 Block.','blade', {
+    upgrade:'Deal 7 damage. On a 6, gain 5 Block.',
+  }),
+  'raking-cut': warriorCard('Raking Cut','uncommon',attack,[even],'Deal 2 damage twice. On a 2, gain 2 Block.','blade', {
+    upgrade:'Deal 3 damage twice. On a 2, gain 2 Block.',
+  }),
   workbench: warriorCard('Workbench','uncommon',skill,['2-'],'Gain 3 Block. You may discard one other uncommitted card.','hammer', {
     upgradedSlots:['3-'],exert:true,detail:'Cards with committed dice or Countdown progress cannot be discarded.',
   }),

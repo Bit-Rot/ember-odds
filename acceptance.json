@@ -13,6 +13,11 @@
       "timeout_ms": 10000
     },
     {
+      "id": "warrior-expansion",
+      "script": "test/warrior-expansion.test.mjs",
+      "timeout_ms": 10000
+    },
+    {
       "id": "campaign-rules",
       "script": "test/campaign.test.mjs",
       "timeout_ms": 10000
