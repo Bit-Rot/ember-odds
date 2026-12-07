@@ -249,6 +249,12 @@ function score(game, {healthWeight,offenseWeight,focusWeight}) {
   if (shields) result += 2 + Math.min(25,blockLeft) * .45;
   if (battle.powers.pressureBell) result += 3.5;
   if (battle.powers.catchTray) result += 4.5;
+  if (battle.powers.furnaceRelay) result += 3;
+  if ((battle.powers.calibrationPress || battle.powers.pistonEngine) &&
+      game.deck.some(card => slotRules(card).some(countdownCost))) {
+    result += (battle.powers.calibrationPress ?? 0) * 1.2 + (battle.powers.pistonEngine ?? 0) * 1.8;
+  }
+  if (battle.rerolls && battle.rerollStrength) result += battle.rerollStrength * .65;
   if (battle.powers.riposte) result += 3.5 + retaliation * offenseWeight;
   if (battle.rerolls && battle.rerollFloor) result += (battle.rerollFloor - 1) * .65;
   if (battle.survive && damage < game.hp) result += 1.8;

@@ -50,7 +50,7 @@ async function buyCard(page,opening,shop,key) {
   await activate(page,action(page,'leave-shop'));
 }
 
-function warriorShopFight(key, matches) {
+function warriorShopFight(key, matches, preferredSeed) {
   function reachableTiles(game, kind) {
     const reach = frontier(game.map);
     return game.map.tiles.filter(tile => reach.has(tile.id) && tile.kind === kind);
@@ -65,8 +65,9 @@ function warriorShopFight(key, matches) {
     }
     return game;
   }
-  for (let i = 0; i < 4000; i++) {
-    const seed = 'browser-warrior-shop-' + i;
+  const seeds = Array.from({length:4000},(_,i) => 'browser-warrior-shop-' + i);
+  if (preferredSeed) seeds.unshift(preferredSeed);
+  for (const seed of seeds) {
     for (const event of reachableTiles(start(seed),'event')) {
       const beforeShop = visit(seed,event.id);
       if (!beforeShop) continue;
@@ -91,7 +92,7 @@ const warriorAnvilFight = () => warriorShopFight('anvil-drop',(game,index) => {
   game.endTurn();
   return game.phase === 'battle' && game.battle.hand[index]?.sockets[0].some(item => item.id === die.id) &&
     game.battle.dice.some(item => item.value === 6);
-});
+},'browser-warrior-shop-1776');
 
 function fightFixture(label, matches) {
   for (let i = 0; i < 200; i++) {
