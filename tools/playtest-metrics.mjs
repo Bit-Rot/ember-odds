@@ -4,8 +4,12 @@ import {variant} from './playtest-variant.mjs';
 
 export const metricsSchema = 1;
 const cardSnapshot = ({id, key, up}) => ({id, key, up});
-const expansionCards = new Set(['bellows-guard','furnace-pin','raking-cut']);
-const sixPayoffs = new Set(['furnace-pin','anvil-drop','furnace-guard','hammer','layered-plate',
+const expansionCards = new Set([
+  'bellows-guard','furnace-pin','raking-cut','sure-footing','close-the-gap','true-edge','coil-clamp','quench-plate',
+  'crimp-and-draw','calibrated-grip','temper-cycle','ground-lance','calibration-press','guardbreak-forge',
+  'iron-shelter','furnace-relay',
+]);
+const sixPayoffs = new Set(['furnace-pin','temper-cycle','anvil-drop','furnace-guard','hammer','layered-plate',
   'loaded-forge','scissors','sundering-strike','tempered-edge','whirlwind']);
 const snapshot = game => ({
   act:game.act, mapTurn:game.map.turn, hp:game.hp, maxHp:game.maxHp, gold:game.gold,

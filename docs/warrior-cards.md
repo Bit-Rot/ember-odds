@@ -1,6 +1,24 @@
 # Warrior card record
 
-The Warrior has 52 cards in the offer pool, with 16 commons, 21 uncommons, and 15 rares.
+The Warrior has 65 cards in the offer pool, with 18 commons, 28 uncommons, and 19 rares.
+
+## Cross-archetype expansion
+
+| Card | Rarity | Base | Upgrade |
+| --- | --- | --- | --- |
+| Sure Footing | common | 1–3. Gain 4 Block. Your next reroll this turn has a minimum result of 2. | Gain 6 Block. Your next reroll this turn has a minimum result of 2. |
+| Close the Gap | common | 1–5. Deal damage equal to the die’s value plus 1. Apply 1 Weak if you spent Block on a card earlier this turn. | Deal damage equal to the die’s value plus 3. Apply 1 Weak if you spent Block on a card earlier this turn. |
+| True Edge | uncommon | Odd. Deal 5 damage. On a 3, apply 1 Vulnerable. | Deal 7 damage. On a 3, apply 1 Vulnerable. |
+| Coil Clamp | uncommon | 1–2. Gain 3 Block. If an earlier card granted Block this turn, advance your closest unfinished Countdown by the die’s value. | Gain 3 Block. If an earlier card granted Block this turn, advance your closest unfinished Countdown by the die’s value plus 1. |
+| Quench Plate | uncommon | 4+. Gain 6 Block, plus 2 if you spent Block on a card earlier this turn. | Gain 8 Block, plus 2 if you spent Block on a card earlier this turn. |
+| Crimp and Draw | uncommon | Countdown 6. Deal 5 damage. Gain 1 reroll. | Countdown 5. Same effect. |
+| Calibrated Grip | uncommon | 1–2. Gain 2 Block. Your next reroll this turn also grants 1 Strength this turn. | Gain 2 Block. Your next reroll this turn also grants 2 Strength this turn. |
+| Temper Cycle | uncommon | 6. Gain 4 Block and 1 reroll. Advance your closest unfinished Countdown by 2. | Gain 4 Block and 1 reroll. Advance your closest unfinished Countdown by 3. |
+| Ground Lance | uncommon | 4+. Deal 7 damage. If you have Strength this turn, gain 3 Block. | Deal 9 damage. If you have Strength this turn, gain 3 Block. |
+| Calibration Press | rare | Even + Odd. For the rest of combat, if your first reroll each turn changes the face, advance your closest unfinished Countdown by 2. Exhaust. | For the rest of combat, if your first reroll each turn changes the face, advance your closest unfinished Countdown by 3. Exhaust. |
+| Guardbreak Forge | rare | Even + Even. Spend up to 4 Block. Deal 9 damage plus the Block spent. If you spent 4 Block, apply 2 Vulnerable. | Spend up to 4 Block. Deal 12 damage plus the Block spent. If you spent 4 Block, apply 2 Vulnerable. |
+| Iron Shelter | rare | 5+. Gain 14 Block. If you have Strength this turn, gain 1 Reduce. Exhaust. | Gain 17 Block. If you have Strength this turn, gain 1 Reduce. Exhaust. |
+| Furnace Relay | rare | Countdown 10. For the rest of combat, after your first cast each turn that spends a six, gain 2 Block and 1 Strength this turn. Exhaust. | Countdown 8. Same effect. |
 
 ## Strength and early Sixes
 

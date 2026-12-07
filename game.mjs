@@ -311,6 +311,10 @@ export class Game {
     battle.rerollsUsed = 0;
     battle.countdownsCompleted = 0;
     battle.cardBlockGained = false;
+    battle.cardBlockSpent = false;
+    battle.rerollStrength = 0;
+    battle.pressTriggered = false;
+    battle.relayTriggered = false;
     battle.riposteTriggered = false;
     battle.usedSix = false;
     battle.rerollFloor = 0;
@@ -509,6 +513,11 @@ export class Game {
     return closest;
   }
 
+  advanceClosestCountdown(amount) {
+    const project = this.closestCountdown();
+    if (project) this.advanceCountdown(project.card,project.socket,amount);
+  }
+
   commitCountdownDie(hand,index,die) {
     const battle = this.battle;
     const charge = this.chargeOf(die);
@@ -543,6 +552,12 @@ export class Game {
     const replacement = this.addDie(Math.max(d6(this.rng),battle.rerollFloor ?? 0),
       die.statuses.filter(id => id !== 'frozen'));
     battle.rerollFloor = 0;
+    battle.tempStrength += battle.rerollStrength ?? 0;
+    battle.rerollStrength = 0;
+    if (battle.powers.calibrationPress && !battle.pressTriggered) {
+      battle.pressTriggered = true;
+      if (replacement.value !== die.value) this.advanceClosestCountdown(battle.powers.calibrationPress);
+    }
     if (battle.powers.catchTray && !battle.trayTriggered) {
       battle.trayTriggered = true;
       this.addDie(1);
@@ -776,6 +791,7 @@ export class Game {
     const battle = this.battle;
     const spent = Math.min(amount,battle.block);
     battle.block -= spent;
+    if (spent) battle.cardBlockSpent = true;
     return spent;
   }
 
@@ -822,11 +838,13 @@ export class Game {
       rodCharge:battle.rodCharge.get(hand.id) ?? 0,
       currentBlock:battle.block,
       stanceBonus:!!battle.cardBlockGained,
+      spentBlockEarlier:!!battle.cardBlockSpent,
       whirlwindHits:hand.key === 'whirlwind' ? this.whirlwindHits(hand) : 0,
       ratchetBlock:this.ratchetBlock(hand),
     };
     const usedSix = hand.sockets.some(socket => socket.some(die => die.value === 6));
     const rerolls = usedSix ? battle.powers.loaded : 0;
+    const relay = usedSix && battle.powers.furnaceRelay && !battle.relayTriggered;
     battle.hit = [];
     battle.lost = 0;
     const spec = cards[hand.key];
@@ -849,6 +867,7 @@ export class Game {
       if (hand.key === 'battering-ram') this.spendCardBlock(battle.block);
       if (hand.key === 'shield-hook') activation.spentBlock = this.spendCardBlock(3);
       if (hand.key === 'forge-tongs') activation.spentBlock = this.spendCardBlock(2);
+      if (hand.key === 'guardbreak-forge') activation.spentBlock = this.spendCardBlock(4);
       if (hand.key === 'counterweight' && battle.block >= 3) {
         activation.spentBlock = this.spendCardBlock(3);
       }
@@ -862,6 +881,13 @@ export class Game {
         this.resolveCard(hand,index,activation,cast !== 0);
         if (battle.block > blockBefore) battle.cardBlockGained = true;
         this.afterCast(spec.type);
+      }
+      if (relay && this.hp > 0) {
+        battle.relayTriggered = true;
+        battle.tempStrength++;
+        const blockBefore = battle.block;
+        this.block(2);
+        if (battle.block > blockBefore) battle.cardBlockGained = true;
       }
       if (usedSix) battle.usedSix = true;
       if (spec.type === 'attack' && ++battle.attacks % 3 === 0 && this.has('ricochet')) {
@@ -956,7 +982,7 @@ export class Game {
     }
   }
 
-  resolveWarriorCard(key, up, {target,input,secondInput,currentBlock,rodCharge,ratchetBlock,spentBlock,stanceBonus}, repeated) {
+  resolveWarriorCard(key, up, {target,input,secondInput,currentBlock,rodCharge,ratchetBlock,spentBlock,stanceBonus,spentBlockEarlier}, repeated) {
     const battle = this.battle;
     const value = input?.value;
     switch (key) {
@@ -971,6 +997,56 @@ export class Game {
       case 'raking-cut':
         this.hit(2 + up,2);
         if (value === 2) this.block(2);
+        break;
+      case 'sure-footing':
+        this.block(4 + 2 * up);
+        battle.rerollFloor = Math.max(battle.rerollFloor ?? 0,2);
+        break;
+      case 'close-the-gap':
+        this.hit(value + 1 + 2 * up);
+        if (spentBlockEarlier && target) this.debuffEnemy(target,'weak',1);
+        break;
+      case 'true-edge':
+        this.hit(5 + 2 * up);
+        if (value === 3 && target) this.debuffEnemy(target,'vulnerable',1);
+        break;
+      case 'coil-clamp':
+        this.block(3);
+        if (stanceBonus) this.advanceClosestCountdown(value + up);
+        break;
+      case 'quench-plate':
+        this.block(6 + 2 * up + 2 * Number(spentBlockEarlier));
+        break;
+      case 'crimp-and-draw':
+        this.hit(5);
+        battle.rerolls++;
+        break;
+      case 'calibrated-grip':
+        this.block(2);
+        battle.rerollStrength = Math.max(battle.rerollStrength ?? 0,1 + up);
+        break;
+      case 'temper-cycle':
+        this.block(4);
+        battle.rerolls++;
+        this.advanceClosestCountdown(2 + up);
+        break;
+      case 'ground-lance':
+        this.hit(7 + 2 * up);
+        if (battle.tempStrength > 0) this.block(3);
+        break;
+      case 'calibration-press':
+        battle.powers.calibrationPress = Math.max(battle.powers.calibrationPress ?? 0,2 + up);
+        break;
+      case 'guardbreak-forge':
+        this.hit(9 + 3 * up + spentBlock);
+        if (spentBlock === 4 && target) this.debuffEnemy(target,'vulnerable',2);
+        break;
+      case 'iron-shelter':
+        this.block(14 + 3 * up);
+        if (battle.tempStrength > 0) battle.reduce++;
+        break;
+      case 'furnace-relay':
+        battle.powers.furnaceRelay = true;
         break;
       case 'anvil-drop': this.hit(32 + 8 * up); this.block(6); break;
       case 'forge-tongs':

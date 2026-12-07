@@ -150,9 +150,11 @@ function battleObservation(game) {
   return {
     encounter, kind, turn, target, block, rerolls,
     rerollFloor:battle.rerollFloor || undefined,
+    rerollStrength:battle.rerollStrength || undefined,
     usedSix:battle.hand.some(card => card?.key === 'follow-through') ? !!battle.usedSix : undefined,
     setStanceReady:battle.hand.some(card => card?.key === 'set-stance') ? !!battle.cardBlockGained : undefined,
-    player:{strength:battle.strength + battle.tempStrength, dexterity:battle.dexterity + battle.tempDexterity,
+    player:{strength:battle.strength + battle.tempStrength, tempStrength:battle.tempStrength || undefined,
+      dexterity:battle.dexterity + battle.tempDexterity,
       weak:battle.weak, thorns:battle.thorns, plating:battle.plating, fury:battle.fury,
       reduce:battle.reduce, survive:battle.survive, powers:battle.powers, afflictions:battle.afflictions},
     loose:battle.dice.map(visibleDie), drawCount:battle.draw.length, discardCount:battle.discard.length,

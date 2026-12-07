@@ -18,7 +18,9 @@ function fight(encounter, ...keys) {
 }
 
 function indexOf(game,key) {
-  const index = game.battle.hand.findIndex(card => card?.key === key);
+  const upgraded = key.endsWith('+');
+  const name = upgraded ? key.slice(0,-1) : key;
+  const index = game.battle.hand.findIndex(card => card?.key === name && (!upgraded || card.up));
   assert.ok(index >= 0, key + ' should be in hand');
   return index;
 }
@@ -110,4 +112,77 @@ test('playtest metrics report the committed face, Strength and realized multi-hi
   assert.deepEqual(payoff.faces,[2]);
   assert.equal(payoff.hits,2);
   assert.equal(payoff.targetHpLost,6);
+});
+
+test('reroll riders use strongest pending floor and Strength once', () => {
+  const game = fight('sludge','safe-roll+','sure-footing','calibrated-grip+','calibrated-grip');
+  const {battle} = game;
+  game.rng = () => 0;
+  cast(game,'safe-roll',1);
+  cast(game,'sure-footing',3);
+  cast(game,'calibrated-grip+',2);
+  cast(game,'calibrated-grip',2);
+  assert.equal(battle.rerollFloor,4);
+  assert.equal(battle.rerollStrength,2);
+  const replacement = game.reroll(game.addDie(6).id);
+  assert.equal(replacement.value,4);
+  assert.equal(battle.tempStrength,2);
+  assert.equal(battle.rerollFloor,0);
+  assert.equal(battle.rerollStrength,0);
+  assert.ok(game.endTurn());
+  assert.equal(battle.tempStrength,0);
+});
+
+test('Calibration Press uses the strongest copy and a same-face first roll uses the turn trigger', () => {
+  const game = fight('sludge','calibration-press+','calibration-press','half-moon-charm');
+  const {battle} = game;
+  const project = battle.hand[indexOf(game,'half-moon-charm')];
+  cast(game,'calibration-press',2,1);
+  cast(game,'calibration-press',2,1);
+  assert.equal(battle.powers.calibrationPress,3);
+  game.rng = () => 0;
+  battle.rerolls = 2;
+  assert.equal(game.reroll(game.addDie(1).id).value,1);
+  assert.ok(game.reroll(game.addDie(2).id));
+  assert.equal(project.progress[0],0);
+  assert.ok(game.endTurn());
+  assert.ok(game.reroll(game.addDie(2).id));
+  assert.equal(project.progress[0],3);
+});
+
+test('Furnace Relay does not trigger on its installation or more than once per turn', () => {
+  const game = fight('sludge','furnace-relay','hammer','furnace-pin','strike');
+  const {battle} = game;
+  countdown(game,'furnace-relay',6,4);
+  cast(game,'furnace-relay');
+  assert.equal(battle.tempStrength,0);
+  assert.equal(battle.block,0);
+  cast(game,'hammer',6);
+  assert.equal(battle.enemies[0].hp,88);
+  assert.equal(battle.tempStrength,1);
+  assert.equal(battle.block,2);
+  cast(game,'furnace-pin',6);
+  assert.equal(battle.enemies[0].hp,82);
+  assert.equal(battle.tempStrength,1);
+  assert.equal(battle.block,7);
+  assert.ok(game.endTurn());
+  assert.equal(battle.relayTriggered,false);
+  cast(game,'strike',6);
+  assert.equal(battle.tempStrength,1);
+  assert.equal(battle.block,2);
+});
+
+test('Guardbreak Forge pays once under Fury and signals prior Block spending', () => {
+  const game = fight('sludge','guardbreak-forge','close-the-gap','quench-plate');
+  const {battle} = game;
+  battle.block = 7;
+  battle.fury = 1;
+  cast(game,'guardbreak-forge',2,4);
+  assert.equal(battle.block,3);
+  assert.equal(battle.enemies[0].hp,68);
+  assert.equal(battle.enemies[0].vulnerable,4);
+  cast(game,'close-the-gap',3);
+  assert.equal(battle.enemies[0].weak,1);
+  cast(game,'quench-plate',4);
+  assert.equal(battle.block,11);
 });

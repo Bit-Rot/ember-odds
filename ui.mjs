@@ -303,6 +303,8 @@ function enemyUnit(enemy, animate) {
 }
 
 const archetypePowers = {
+  calibrationPress:['Calibration Press','Your first reroll each turn advances the closest Countdown if the face changes.'],
+  furnaceRelay:['Furnace Relay','After your first cast each turn that spends a six, gain 2 Block and 1 Strength this turn.'],
   riposte:['Riposte','The first time you fully block an enemy attack each round, deal damage to the attacker.'],
   pressureBell:['Pressure Bell','Apply 1 Vulnerable to the target on the first Countdown completion each turn.'],
   catchTray:['Catch Tray','The first reroll each turn also gives you a die showing 1.'],
@@ -320,8 +322,9 @@ function playerUnit(animate) {
     '"><span class="intent"></span><span class="sprite">' + portrait(game.character) + '</span>' +
     '<span class="unit-name">' + character.name + '</span>' + healthBar(game.hp,game.maxHp,'Player') +
     '<span class="unit-stats">' + (battle.block ? stat('Block',battle.block,'shield','ward') : '') +
-    (battle.strength + battle.tempStrength ? stat('Strength',battle.strength + battle.tempStrength,'fist','buff') : '') +
+    (battle.strength + battle.tempStrength ? stat('Strength',battle.strength + battle.tempStrength,'fist','buff',battle.tempStrength ? 'Strength ' + battle.strength + ' and ' + battle.tempStrength + ' this turn' : 'Strength') : '') +
     (battle.dexterity + battle.tempDexterity ? stat('Dexterity',battle.dexterity + battle.tempDexterity,'wind','buff') : '') +
+    (battle.rerollStrength ? stat('Strength on next reroll',battle.rerollStrength,'die','buff') : '') +
     (battle.weak ? stat('Weak',battle.weak,'brokenSword','hex') : '') +
     (battle.thorns ? stat('Thorns',battle.thorns,'blade','buff') : '') +
     (battle.plating ? stat('Plating',battle.plating,'shield','ward') : '') +
