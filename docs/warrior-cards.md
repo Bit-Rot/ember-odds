@@ -1,6 +1,26 @@
 # Warrior card record
 
-The Warrior has 65 cards in the offer pool, with 18 commons, 28 uncommons, and 19 rares.
+The Warrior has 80 cards in the offer pool, with 20 commons, 35 uncommons, and 25 rares.
+
+## Final expansion
+
+| Card | Rarity | Base | Upgrade |
+| --- | --- | --- | --- |
+| Sidewall | common | Odd. Gain 4 Block. On a 3, advance your closest unfinished Countdown by 2. | Gain 6 Block. On a 3, advance your closest unfinished Countdown by 2. |
+| Rivet Jab | common | 3 or higher. Deal 5 damage. Gain 2 Block if you rerolled this turn. | Deal 7 damage. Gain 2 Block if you rerolled this turn. |
+| Anvil Feint | uncommon | Odd. Deal 6 damage. Gain 3 Block if you completed a Countdown earlier this turn. | Deal 8 damage. Gain 3 Block if you completed a Countdown earlier this turn. |
+| Backstep | uncommon | 1–3. Gain 5 Block. On a 1, gain 1 reroll. | Gain 7 Block. On a 1, gain 1 reroll. |
+| Tension Bar | uncommon | 5 or higher. If you have an unfinished Countdown, spend up to 4 Block in pairs. Advance your closest unfinished Countdown by the Block spent. Then gain 6 Block. | If you have an unfinished Countdown, spend up to 4 Block in pairs. Advance your closest unfinished Countdown by the Block spent. Then gain 8 Block. |
+| Return Spring | uncommon | 4. Gain 4 Block. Return the die as a 2. Exert. | Gain 6 Block. Return the die as a 2. |
+| Heat Shield | uncommon | Even. Gain 5 Block, plus 3 if you have temporary Strength. | Gain 7 Block, plus 3 if you have temporary Strength. |
+| Chisel Burst | uncommon | 6. Deal 4 damage to ALL enemies. Gain 1 reroll. | Deal 5 damage to ALL enemies. Gain 1 reroll. |
+| Weight Shift | uncommon | Countdown 7. Gain 6 Block. Apply 1 Weak. | Countdown 6. Same effect. |
+| Sledge Barrage | rare | 5 or higher and even. Deal 5 damage three times. Exhaust. | Deal 6 damage three times. Exhaust. |
+| Forged Mantle | rare | Countdown 14. Gain 3 Plating and 5 Block. Exhaust. | Countdown 11. Same effect. |
+| Pressure Release | rare | Countdown 10. Deal 7 damage to ALL enemies. Gain 1 reroll. | Countdown 8. Deal 9 damage to ALL enemies. Gain 1 reroll. |
+| Locksmith’s Brace | rare | A 5 and a 1 or 2. Gain 9 Block. Return the lower die as a 6. Exert. | Gain 12 Block. Return the lower die as a 6. |
+| Piston Engine | rare | Two even dice. For the rest of combat, your first Countdown completion each turn grants 1 reroll and 1 Strength this turn. Exhaust. | For the rest of combat, your first Countdown completion each turn grants 1 reroll and 2 Strength this turn. Exhaust. |
+| Redline | rare | One even and one odd. Gain 6 Block and 2 Strength this turn. Exhaust. | Gain 6 Block and 3 Strength this turn. Exhaust. |
 
 ## Cross-archetype expansion
 
@@ -10,14 +30,14 @@ The Warrior has 65 cards in the offer pool, with 18 commons, 28 uncommons, and 1
 | Close the Gap | common | 1–5. Deal damage equal to the die’s value plus 1. Apply 1 Weak if you spent Block on a card earlier this turn. | Deal damage equal to the die’s value plus 3. Apply 1 Weak if you spent Block on a card earlier this turn. |
 | True Edge | uncommon | Odd. Deal 5 damage. On a 3, apply 1 Vulnerable. | Deal 7 damage. On a 3, apply 1 Vulnerable. |
 | Coil Clamp | uncommon | 1–2. Gain 3 Block. If an earlier card granted Block this turn, advance your closest unfinished Countdown by the die’s value. | Gain 3 Block. If an earlier card granted Block this turn, advance your closest unfinished Countdown by the die’s value plus 1. |
-| Quench Plate | uncommon | 4+. Gain 6 Block, plus 2 if you spent Block on a card earlier this turn. | Gain 8 Block, plus 2 if you spent Block on a card earlier this turn. |
+| Quench Plate | uncommon | 4 or higher. Gain 6 Block, plus 2 if you spent Block on a card earlier this turn. | Gain 8 Block, plus 2 if you spent Block on a card earlier this turn. |
 | Crimp and Draw | uncommon | Countdown 6. Deal 5 damage. Gain 1 reroll. | Countdown 5. Same effect. |
 | Calibrated Grip | uncommon | 1–2. Gain 2 Block. Your next reroll this turn also grants 1 Strength this turn. | Gain 2 Block. Your next reroll this turn also grants 2 Strength this turn. |
 | Temper Cycle | uncommon | 6. Gain 4 Block and 1 reroll. Advance your closest unfinished Countdown by 2. | Gain 4 Block and 1 reroll. Advance your closest unfinished Countdown by 3. |
-| Ground Lance | uncommon | 4+. Deal 7 damage. If you have Strength this turn, gain 3 Block. | Deal 9 damage. If you have Strength this turn, gain 3 Block. |
-| Calibration Press | rare | Even + Odd. For the rest of combat, if your first reroll each turn changes the face, advance your closest unfinished Countdown by 2. Exhaust. | For the rest of combat, if your first reroll each turn changes the face, advance your closest unfinished Countdown by 3. Exhaust. |
-| Guardbreak Forge | rare | Even + Even. Spend up to 4 Block. Deal 9 damage plus the Block spent. If you spent 4 Block, apply 2 Vulnerable. | Spend up to 4 Block. Deal 12 damage plus the Block spent. If you spent 4 Block, apply 2 Vulnerable. |
-| Iron Shelter | rare | 5+. Gain 14 Block. If you have Strength this turn, gain 1 Reduce. Exhaust. | Gain 17 Block. If you have Strength this turn, gain 1 Reduce. Exhaust. |
+| Ground Lance | uncommon | 4 or higher. Deal 7 damage. If you have temporary Strength, gain 3 Block. | Deal 9 damage. If you have temporary Strength, gain 3 Block. |
+| Calibration Press | rare | One even and one odd. For the rest of combat, if your first reroll each turn changes the face, advance your closest unfinished Countdown by 2. Exhaust. | For the rest of combat, if your first reroll each turn changes the face, advance your closest unfinished Countdown by 3. Exhaust. |
+| Guardbreak Forge | rare | Two even dice. Spend up to 4 Block. Deal 9 damage plus the Block spent. If you spent 4 Block, apply 2 Vulnerable. | Spend up to 4 Block. Deal 12 damage plus the Block spent. If you spent 4 Block, apply 2 Vulnerable. |
+| Iron Shelter | rare | 5 or higher. Gain 14 Block. If you have temporary Strength, gain 1 Reduce. Exhaust. | Gain 17 Block. If you have temporary Strength, gain 1 Reduce. Exhaust. |
 | Furnace Relay | rare | Countdown 10. For the rest of combat, after your first cast each turn that spends a six, gain 2 Block and 1 Strength this turn. Exhaust. | Countdown 8. Same effect. |
 
 ## Strength and early Sixes
@@ -25,8 +45,12 @@ The Warrior has 65 cards in the offer pool, with 18 commons, 28 uncommons, and 1
 | Card | Rarity | Base | Upgrade |
 | --- | --- | --- | --- |
 | Bellows Guard | common | 1–2. Gain 3 Block and 1 Strength this turn. | Gain 5 Block and 1 Strength this turn. |
-| Furnace Pin | common | 4+. Deal 5 damage. On a 6, gain 5 Block. | Deal 7 damage. On a 6, gain 5 Block. |
+| Furnace Pin | common | 4 or higher. Deal 5 damage. On a 6, gain 5 Block. | Deal 7 damage. On a 6, gain 5 Block. |
 | Raking Cut | uncommon | Even. Deal 2 damage twice. On a 2, gain 2 Block. | Deal 3 damage twice. On a 2, gain 2 Block. |
+
+Strength applies once per hit against each target. Bellows Guard, Calibrated Grip, Furnace Relay, Piston Engine, and Redline grant Strength for the current turn. Counterweight grants Strength for the rest of combat. Calibration Press, Furnace Relay, and Piston Engine pay out once per turn across copies, with the strongest copy taking precedence. A reroll that keeps the same face uses Calibration Press’s trigger.
+
+Countdown advancement selects the unfinished socket with the fewest points left and breaks ties in hand order, then socket order. Tension Bar only spends Block in pairs and requires an unfinished project. Other Block spending bonuses look for a prior card cost or effect that removed Block.
 
 ## Block and retaliation
 

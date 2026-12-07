@@ -186,3 +186,75 @@ test('Guardbreak Forge pays once under Fury and signals prior Block spending', (
   cast(game,'quench-plate',4);
   assert.equal(battle.block,11);
 });
+
+test('Piston Engine pays only the strongest copy per turn, including indirect countdown advances', () => {
+  const game = fight('sludge','piston-engine+','piston-engine','tension-bar','buckler','fuse-strike');
+  const {battle} = game;
+  cast(game,'piston-engine+',2,4);
+  cast(game,'piston-engine',2,4);
+  assert.equal(battle.rerolls,1);
+  assert.equal(battle.tempStrength,0);
+  battle.block = 5;
+  battle.fury = 1;
+  cast(game,'tension-bar',5);
+  assert.equal(battle.block,13);
+  assert.equal(battle.tempStrength,2);
+  assert.equal(battle.rerolls,2);
+  const unfinished = game.closestCountdown();
+  assert.ok(unfinished);
+  game.advanceCountdown(unfinished.card,unfinished.socket,unfinished.remaining);
+  assert.equal(battle.rerolls,2);
+  assert.equal(battle.tempStrength,2);
+  assert.ok(game.endTurn());
+  assert.equal(battle.pistonTriggered,false);
+  assert.equal(battle.tempStrength,0);
+});
+
+test('Tension Bar keeps Block without a project and cannot spend an odd remainder', () => {
+  const noProject = fight('sludge','tension-bar+');
+  noProject.battle.block = 4;
+  cast(noProject,'tension-bar',5);
+  assert.equal(noProject.battle.block,12);
+  assert.equal(noProject.battle.cardBlockSpent,false);
+  const game = fight('sludge','tension-bar','fuse-strike');
+  game.battle.block = 1;
+  const project = game.closestCountdown();
+  cast(game,'tension-bar',5);
+  assert.equal(game.battle.block,7);
+  assert.equal(project.card.progress[0],0);
+});
+
+test('Exert conversions return the right committed die and keep its identity', () => {
+  for (const [key,faces,shown, block] of [
+    ['locksmiths-brace+',[5,1],6,12],['return-spring+',[4],2,6],
+  ]) {
+    const game = fight('sludge',key,'strike');
+    const index = indexOf(game,key);
+    const dice = faces.map(face => game.addDie(face));
+    for (let socket = 0; socket < dice.length; socket++) {
+      assert.ok(game.placeDie(dice[socket].id,index,socket));
+    }
+    assert.ok(game.play(index));
+    assert.equal(game.battle.block,block);
+    assert.deepEqual(game.battle.dice,[{...dice.at(-1),value:shown}]);
+    assert.ok(game.battle.waiting.has(index));
+  }
+});
+
+test('Whirlwind uses temporary and lasting Strength on every stacked hit against every live target', () => {
+  const game = fight('shingle-pack','whirlwind','redline');
+  const {battle} = game;
+  battle.strength = 1;
+  const whirl = indexOf(game,'whirlwind');
+  assert.ok(game.placeDie(game.addDie(6).id,whirl,0));
+  assert.ok(game.endTurn());
+  for (const key of ['redline','whirlwind']) battle.hand[indexOf(game,key)].statuses = [];
+  for (const enemy of battle.enemies) enemy.block = 0;
+  battle.weak = 0;
+  cast(game,'redline',2,1);
+  assert.equal(battle.tempStrength,2);
+  assert.ok(game.placeDie(game.addDie(6).id,whirl,0));
+  const hpBefore = battle.enemies.map(enemy => enemy.hp);
+  assert.ok(game.play(whirl));
+  assert.deepEqual(battle.enemies.map((enemy,i) => hpBefore[i] - enemy.hp),[18,18,18]);
+});

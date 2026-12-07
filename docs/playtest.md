@@ -57,6 +57,12 @@ It runs the 96 discovery seeds and 64 held-out seeds using both route policies. 
 
 The runner saves every cohort and returns a nonzero exit code when a pilot hits a safety limit or throws an error. The corresponding `*-failures.json` contains the failure and partial trace for each affected seed. Win rates use completed games as the denominator.
 
+The Warrior expansion also records input faces, Block spent, hits, enemy HP lost,
+Countdown pips advanced, and Strength gained during a cast. Installations and
+their later triggers have separate entries. Each trigger lists the effect that
+resolved, such as a Countdown advanced by Calibration Press. Converted sixes
+retain their source in the log when a payoff accepts the die.
+
 ## Test one matchup
 
 Save a fixture such as this one as `out/playtest/forge-seal.json`.

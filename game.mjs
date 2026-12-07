@@ -315,6 +315,7 @@ export class Game {
     battle.rerollStrength = 0;
     battle.pressTriggered = false;
     battle.relayTriggered = false;
+    battle.pistonTriggered = false;
     battle.riposteTriggered = false;
     battle.usedSix = false;
     battle.rerollFloor = 0;
@@ -489,6 +490,11 @@ export class Game {
     const battle = this.battle;
     battle.countdownsCompleted = (battle.countdownsCompleted ?? 0) + 1;
     if (battle.powers.watchtower) this.block(battle.powers.watchtower);
+    if (battle.powers.pistonEngine && !battle.pistonTriggered) {
+      battle.pistonTriggered = true;
+      battle.rerolls++;
+      battle.tempStrength += battle.powers.pistonEngine;
+    }
     if (battle.powers.pressureBell && !battle.bellTriggered) {
       const target = battle.enemies.find(enemy => enemy.id === battle.target && enemy.hp > 0);
       if (target) {
@@ -868,6 +874,12 @@ export class Game {
       if (hand.key === 'shield-hook') activation.spentBlock = this.spendCardBlock(3);
       if (hand.key === 'forge-tongs') activation.spentBlock = this.spendCardBlock(2);
       if (hand.key === 'guardbreak-forge') activation.spentBlock = this.spendCardBlock(4);
+      if (hand.key === 'tension-bar') {
+        activation.tensionProject = this.closestCountdown();
+        if (activation.tensionProject) {
+          activation.spentBlock = this.spendCardBlock(2 * Math.min(2,Math.floor(battle.block / 2)));
+        }
+      }
       if (hand.key === 'counterweight' && battle.block >= 3) {
         activation.spentBlock = this.spendCardBlock(3);
       }
@@ -982,7 +994,7 @@ export class Game {
     }
   }
 
-  resolveWarriorCard(key, up, {target,input,secondInput,currentBlock,rodCharge,ratchetBlock,spentBlock,stanceBonus,spentBlockEarlier}, repeated) {
+  resolveWarriorCard(key, up, {target,input,secondInput,currentBlock,rodCharge,ratchetBlock,spentBlock,stanceBonus,spentBlockEarlier,tensionProject}, repeated) {
     const battle = this.battle;
     const value = input?.value;
     switch (key) {
@@ -1047,6 +1059,65 @@ export class Game {
         break;
       case 'furnace-relay':
         battle.powers.furnaceRelay = true;
+        break;
+      case 'sidewall':
+        this.block(4 + 2 * up);
+        if (value === 3) this.advanceClosestCountdown(2);
+        break;
+      case 'rivet-jab':
+        this.hit(5 + 2 * up);
+        if (battle.rerollsUsed > 0) this.block(2);
+        break;
+      case 'anvil-feint':
+        this.hit(6 + 2 * up);
+        if (battle.countdownsCompleted > 0) this.block(3);
+        break;
+      case 'backstep':
+        this.block(5 + 2 * up);
+        if (value === 1) battle.rerolls++;
+        break;
+      case 'tension-bar':
+        if (!repeated && spentBlock) this.advanceCountdown(tensionProject.card,tensionProject.socket,spentBlock);
+        this.block(6 + 2 * up);
+        break;
+      case 'return-spring':
+        this.block(4 + 2 * up);
+        if (!repeated) input.value = 2;
+        this.returnInput(input,repeated);
+        break;
+      case 'heat-shield':
+        this.block(5 + 2 * up + 3 * Number(battle.tempStrength > 0));
+        break;
+      case 'chisel-burst':
+        this.hit(4 + up,1,true);
+        battle.rerolls++;
+        break;
+      case 'weight-shift':
+        this.block(6);
+        if (target) this.debuffEnemy(target,'weak',1);
+        break;
+      case 'sledge-barrage':
+        this.hit(5 + up,3);
+        break;
+      case 'forged-mantle':
+        battle.plating += 3;
+        this.block(5);
+        break;
+      case 'pressure-release':
+        this.hit(7 + 2 * up,1,true);
+        battle.rerolls++;
+        break;
+      case 'locksmiths-brace':
+        this.block(9 + 3 * up);
+        if (!repeated) secondInput.value = 6;
+        this.returnInput(secondInput,repeated);
+        break;
+      case 'piston-engine':
+        battle.powers.pistonEngine = Math.max(battle.powers.pistonEngine ?? 0,1 + up);
+        break;
+      case 'redline':
+        this.block(6);
+        battle.tempStrength += 2 + up;
         break;
       case 'anvil-drop': this.hit(32 + 8 * up); this.block(6); break;
       case 'forge-tongs':

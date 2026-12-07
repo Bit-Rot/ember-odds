@@ -17,6 +17,9 @@ const priorities = {
   'sure-footing':11, 'close-the-gap':12, 'true-edge':13, 'coil-clamp':12,
   'quench-plate':13, 'crimp-and-draw':13, 'calibrated-grip':12, 'temper-cycle':12, 'ground-lance':13,
   'calibration-press':12, 'guardbreak-forge':15, 'iron-shelter':15, 'furnace-relay':15,
+  sidewall:12, 'rivet-jab':13, 'anvil-feint':13, backstep:14, 'tension-bar':12, 'return-spring':14,
+  'heat-shield':12, 'chisel-burst':13, 'weight-shift':12, 'sledge-barrage':16, 'forged-mantle':15,
+  'pressure-release':15, 'locksmiths-brace':15, 'piston-engine':14, redline:15,
   counterweight:16, 'pressure-bell':15, 'catch-tray':16, riposte:16,
   brace:15, 'layered-plate':19, quarterstaff:15,'iron-shield':9,claw:16,'toxic-ooze':17,'nail-bat':0,
 };

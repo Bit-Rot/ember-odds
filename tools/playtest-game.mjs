@@ -286,6 +286,44 @@ class RecordedGame extends Game {
     return lost;
   }
 
+  advanceCountdown(hand,index,amount) {
+    const battle = this.battle;
+    const before = hand.progress[index];
+    const completed = battle.countdownsCompleted ?? 0;
+    const piston = battle.pistonTriggered;
+    super.advanceCountdown(hand,index,amount);
+    const run = tracking.get(this);
+    const effect = run?.resolvingEffect;
+    if (effect) {
+      effect.countdownPips += hand.progress[index] - before;
+      effect.countdownsCompleted += (battle.countdownsCompleted ?? 0) - completed;
+    }
+    if (!piston && battle.pistonTriggered) {
+      run?.offerMetrics?.expansionTrigger(this,'piston-engine',run.serial + 1,{
+        project:hand.key,tempStrengthGranted:battle.powers.pistonEngine,rerollsGranted:1,
+      });
+    }
+  }
+
+  reroll(id) {
+    const battle = this.battle;
+    const run = tracking.get(this);
+    if (!battle || !run?.offerMetrics) return super.reroll(id);
+    const face = battle.dice.find(die => die.id === id)?.value;
+    const tempStrengthGranted = battle.rerollStrength;
+    const project = battle.powers.calibrationPress && !battle.pressTriggered && this.closestCountdown();
+    const replacement = super.reroll(id);
+    if (replacement && tempStrengthGranted) {
+      run.offerMetrics.expansionTrigger(this,'calibrated-grip',run.serial + 1,{tempStrengthGranted});
+    }
+    if (replacement && project && replacement.value !== face) {
+      run.offerMetrics.expansionTrigger(this,'calibration-press',run.serial + 1,{
+        project:project.card.key,countdownPips:Math.min(project.remaining,battle.powers.calibrationPress),
+      });
+    }
+    return replacement;
+  }
+
   riposte(enemy) {
     const attacker = enemy.key;
     super.riposte(enemy);
@@ -317,9 +355,17 @@ class RecordedGame extends Game {
   play(index) {
     const card = this.battle?.hand[index];
     const turn = this.battle?.turn;
+    const relay = this.battle?.relayTriggered;
     const played = super.play(index);
     const run = tracking.get(this);
-    if (played && run) run.cardPlayed(card, turn);
+    if (played && run) {
+      run.cardPlayed(card, turn);
+      if (!relay && this.battle.relayTriggered) {
+        run.offerMetrics?.expansionTrigger(this,'furnace-relay',run.serial + 1,{
+          cast:card.key,tempStrengthGranted:1,
+        });
+      }
+    }
     return played;
   }
 }

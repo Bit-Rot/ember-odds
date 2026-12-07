@@ -303,6 +303,7 @@ function enemyUnit(enemy, animate) {
 }
 
 const archetypePowers = {
+  pistonEngine:['Piston Engine','After the first Countdown completion each turn, gain a reroll and Strength this turn.'],
   calibrationPress:['Calibration Press','Your first reroll each turn advances the closest Countdown if the face changes.'],
   furnaceRelay:['Furnace Relay','After your first cast each turn that spends a six, gain 2 Block and 1 Strength this turn.'],
   riposte:['Riposte','The first time you fully block an enemy attack each round, deal damage to the attacker.'],

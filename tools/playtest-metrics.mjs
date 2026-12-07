@@ -7,9 +7,11 @@ const cardSnapshot = ({id, key, up}) => ({id, key, up});
 const expansionCards = new Set([
   'bellows-guard','furnace-pin','raking-cut','sure-footing','close-the-gap','true-edge','coil-clamp','quench-plate',
   'crimp-and-draw','calibrated-grip','temper-cycle','ground-lance','calibration-press','guardbreak-forge',
-  'iron-shelter','furnace-relay',
+  'iron-shelter','furnace-relay','sidewall','rivet-jab','anvil-feint','backstep','tension-bar','return-spring',
+  'heat-shield','chisel-burst','weight-shift','sledge-barrage','forged-mantle','pressure-release',
+  'locksmiths-brace','piston-engine','redline',
 ]);
-const sixPayoffs = new Set(['furnace-pin','temper-cycle','anvil-drop','furnace-guard','hammer','layered-plate',
+const sixPayoffs = new Set(['furnace-pin','temper-cycle','chisel-burst','anvil-drop','furnace-guard','hammer','layered-plate',
   'loaded-forge','scissors','sundering-strike','tempered-edge','whirlwind']);
 const snapshot = game => ({
   act:game.act, mapTurn:game.map.turn, hp:game.hp, maxHp:game.maxHp, gold:game.gold,
@@ -30,7 +32,7 @@ export class OfferMetrics {
   #effects(battle) {
     let effects = this.#battleEffects.get(battle);
     if (!effects) {
-      effects = {turn:battle.turn, blockSources:new Set(), convertedDice:new Set()};
+      effects = {turn:battle.turn, blockSources:new Set(), convertedDice:new Map()};
       this.#battleEffects.set(battle,effects);
     }
     if (effects.turn !== battle.turn) {
@@ -50,7 +52,8 @@ export class OfferMetrics {
     const record = {key, up:!!activation.up, step, act:fight.act, mapTurn:fight.mapTurn,
       encounter:fight.encounter, battleTurn:battle.turn};
     const effects = this.#effects(battle);
-    if (key === 'hot-rivet') effects.convertedDice.add(activation.input.id);
+    if (key === 'hot-rivet') effects.convertedDice.set(activation.input.id,key);
+    else if (key === 'locksmiths-brace') effects.convertedDice.set(activation.secondInput.id,key);
     else if (key === 'set-stance') {
       record.bonus = activation.stanceBonus;
       record.enablers = [...effects.blockSources];
@@ -67,7 +70,8 @@ export class OfferMetrics {
     if (sixPayoffs.has(key)) {
       const sixes = hand.sockets.flat().filter(die => die.value === 6);
       record.sixes = sixes.length;
-      record.fromHotRivet = sixes.some(die => effects.convertedDice.has(die.id));
+      record.conversionSources = sixes.map(die => effects.convertedDice.get(die.id)).filter(Boolean);
+      record.fromHotRivet = record.conversionSources.includes('hot-rivet');
     }
     this.cardEffects.push(record);
     if (expansionCards.has(key) || key === 'whirlwind') {
@@ -77,8 +81,15 @@ export class OfferMetrics {
       record.strengthGranted = 0;
       record.hits = 0;
       record.targetHpLost = 0;
+      record.countdownPips = 0;
+      record.countdownsCompleted = 0;
       return record;
     }
+  }
+
+  expansionTrigger(game,key,step,effect) {
+    this.cardEffects.push({key,trigger:true,step,act:game.act,mapTurn:game.map.turn,
+      encounter:game.battle.encounter,battleTurn:game.battle.turn,...effect});
   }
 
   workbenchChoice(game,discarded,drawn,step) {

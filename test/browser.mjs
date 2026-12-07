@@ -208,6 +208,18 @@ async function checkGallery(width,height) {
   assert.equal(await radio('warrior').isChecked(),true);
   assert.equal(await radio('knight').isChecked(),false);
   await checkGalleryPool(dialog,'warrior');
+  const galleryImageSizes = await scroller.locator('img').evaluateAll(images =>
+    Promise.all(images.map(async image => {
+      await image.decode();
+      return image.naturalWidth > 0 && image.naturalHeight > 0;
+    })));
+  assert.equal(galleryImageSizes.length,84);
+  assert.ok(galleryImageSizes.every(Boolean));
+  const bellows = scroller.locator('[data-card-key="bellows-guard"]');
+  assert.match(await bellows.locator('.card-text').innerText(),/Gain 3 Block and 1 Strength this turn/);
+  const piston = scroller.locator('[data-card-key="piston-engine"]');
+  assert.match(await piston.locator('.card-text').innerText(),/1 reroll and 1 Strength this turn/);
+
   const strike = dialog.locator('[data-card-key="strike"]');
   const starter = key => dialog.locator('.gallery-group').first().locator('[data-card-key="' + key + '"]');
   const bump = starter('bump');
@@ -242,6 +254,8 @@ async function checkGallery(width,height) {
     await toggle.tap();
   }
   assert.equal(await toggle.isChecked(),true);
+  assert.match(await bellows.locator('.card-text').innerText(),/Gain 5 Block and 1 Strength this turn/);
+  assert.match(await piston.locator('.card-text').innerText(),/1 reroll and 2 Strength this turn/);
   assert.match(await strike.locator('.card-text').innerText(),/plus 2/);
   assert.match(await whirlwind.locator('.card-text').innerText(),/Deal 7 damage X times to ALL enemies.*committed sixes/s);
   assert.match(await shieldbreaker.locator('.card-text').innerText(),/die’s value plus 4/);

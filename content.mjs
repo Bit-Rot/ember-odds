@@ -16,6 +16,51 @@ function warriorCard(name, rarity, type, slots, text, icon, options = {}) {
 }
 
 const warriorCards = {
+  'sidewall': warriorCard('Sidewall','common',skill,[odd],'Gain 4 Block. On a 3, advance your closest unfinished Countdown by 2.','shield', {
+    upgrade:'Gain 6 Block. On a 3, advance your closest unfinished Countdown by 2.',
+  }),
+  'rivet-jab': warriorCard('Rivet Jab','common',attack,['3+'],'Deal 5 damage. Gain 2 Block if you rerolled this turn.','blade', {
+    upgrade:'Deal 7 damage. Gain 2 Block if you rerolled this turn.',
+  }),
+  'anvil-feint': warriorCard('Anvil Feint','uncommon',attack,[odd],'Deal 6 damage. Gain 3 Block if you completed a Countdown earlier this turn.','hammer', {
+    upgrade:'Deal 8 damage. Gain 3 Block if you completed a Countdown earlier this turn.',
+  }),
+  'backstep': warriorCard('Backstep','uncommon',skill,['3-'],'Gain 5 Block. On a 1, gain 1 reroll.','shield', {
+    upgrade:'Gain 7 Block. On a 1, gain 1 reroll.',
+  }),
+  'tension-bar': warriorCard('Tension Bar','uncommon',skill,['5+'],'If you have an unfinished Countdown, spend up to 4 Block in pairs. Advance your closest unfinished Countdown by the Block spent. Then gain 6 Block.','split', {
+    upgrade:'If you have an unfinished Countdown, spend up to 4 Block in pairs. Advance your closest unfinished Countdown by the Block spent. Then gain 8 Block.',
+  }),
+  'return-spring': warriorCard('Return Spring','uncommon',skill,['4'],'Gain 4 Block. Return the die as a 2.','split', {
+    upgrade:'Gain 6 Block. Return the die as a 2.',exert:true,
+  }),
+  'heat-shield': warriorCard('Heat Shield','uncommon',skill,[even],'Gain 5 Block, plus 3 if you have temporary Strength.','shield', {
+    upgrade:'Gain 7 Block, plus 3 if you have temporary Strength.',
+  }),
+  'chisel-burst': warriorCard('Chisel Burst','uncommon',attack,['6'],'Deal 4 damage to ALL enemies. Gain 1 reroll.','hammer', {
+    upgrade:'Deal 5 damage to ALL enemies. Gain 1 reroll.',
+  }),
+  'weight-shift': warriorCard('Weight Shift','uncommon',skill,['(7)'],'Gain 6 Block. Apply 1 Weak.','shield', {
+    upgradedSlots:['(6)'],
+  }),
+  'sledge-barrage': warriorCard('Sledge Barrage','rare',attack,['5+',even],'Deal 5 damage three times. Exhaust.','hammer', {
+    upgrade:'Deal 6 damage three times. Exhaust.',oncePerBattle:true,
+  }),
+  'forged-mantle': warriorCard('Forged Mantle','rare',skill,['(14)'],'Gain 3 Plating and 5 Block. Exhaust.','shield', {
+    upgradedSlots:['(11)'],oncePerBattle:true,
+  }),
+  'pressure-release': warriorCard('Pressure Release','rare',attack,['(10)'],'Deal 7 damage to ALL enemies. Gain 1 reroll.','spark', {
+    upgrade:'Deal 9 damage to ALL enemies. Gain 1 reroll.',upgradedSlots:['(8)'],
+  }),
+  'locksmiths-brace': warriorCard('Locksmith’s Brace','rare',skill,['5','2-'],'Gain 9 Block. Return the lower die as a 6.','hammer', {
+    upgrade:'Gain 12 Block. Return the lower die as a 6.',exert:true,
+  }),
+  'piston-engine': warriorCard('Piston Engine','rare',skill,[even,even],'For the rest of combat, your first Countdown completion each turn grants 1 reroll and 1 Strength this turn. Exhaust.','split', {
+    upgrade:'For the rest of combat, your first Countdown completion each turn grants 1 reroll and 2 Strength this turn. Exhaust.',oncePerBattle:true,
+  }),
+  'redline': warriorCard('Redline','rare',skill,[even,odd],'Gain 6 Block and 2 Strength this turn. Exhaust.','flame', {
+    upgrade:'Gain 6 Block and 3 Strength this turn. Exhaust.',oncePerBattle:true,
+  }),
   'sure-footing': warriorCard('Sure Footing','common',skill,['3-'],'Gain 4 Block. Your next reroll this turn has a minimum result of 2.','shield', {
     upgrade:'Gain 6 Block. Your next reroll this turn has a minimum result of 2.',
   }),
@@ -40,8 +85,8 @@ const warriorCards = {
   'temper-cycle': warriorCard('Temper Cycle','uncommon',skill,['6'],'Gain 4 Block and 1 reroll. Advance your closest unfinished Countdown by 2.','split', {
     upgrade:'Gain 4 Block and 1 reroll. Advance your closest unfinished Countdown by 3.',
   }),
-  'ground-lance': warriorCard('Ground Lance','uncommon',attack,['4+'],'Deal 7 damage. If you have Strength this turn, gain 3 Block.','blade', {
-    upgrade:'Deal 9 damage. If you have Strength this turn, gain 3 Block.',detail:'Checks for temporary Strength.',
+  'ground-lance': warriorCard('Ground Lance','uncommon',attack,['4+'],'Deal 7 damage. If you have temporary Strength, gain 3 Block.','blade', {
+    upgrade:'Deal 9 damage. If you have temporary Strength, gain 3 Block.',
   }),
   'calibration-press': warriorCard('Calibration Press','rare',skill,[even,odd],'For the rest of combat, if your first reroll each turn changes the face, advance your closest unfinished Countdown by 2. Exhaust.','hammer', {
     upgrade:'For the rest of combat, if your first reroll each turn changes the face, advance your closest unfinished Countdown by 3. Exhaust.',oncePerBattle:true,
@@ -49,8 +94,8 @@ const warriorCards = {
   'guardbreak-forge': warriorCard('Guardbreak Forge','rare',attack,[even,even],'Spend up to 4 Block. Deal 9 damage plus the Block spent. If you spent 4 Block, apply 2 Vulnerable.','hammer', {
     upgrade:'Spend up to 4 Block. Deal 12 damage plus the Block spent. If you spent 4 Block, apply 2 Vulnerable.',
   }),
-  'iron-shelter': warriorCard('Iron Shelter','rare',skill,['5+'],'Gain 14 Block. If you have Strength this turn, gain 1 Reduce. Exhaust.','shield', {
-    upgrade:'Gain 17 Block. If you have Strength this turn, gain 1 Reduce. Exhaust.',oncePerBattle:true,detail:'Checks for temporary Strength.',
+  'iron-shelter': warriorCard('Iron Shelter','rare',skill,['5+'],'Gain 14 Block. If you have temporary Strength, gain 1 Reduce. Exhaust.','shield', {
+    upgrade:'Gain 17 Block. If you have temporary Strength, gain 1 Reduce. Exhaust.',oncePerBattle:true,
   }),
   'furnace-relay': warriorCard('Furnace Relay','rare',skill,['(10)'],'For the rest of combat, after your first cast each turn that spends a six, gain 2 Block and 1 Strength this turn. Exhaust.','flame', {
     upgradedSlots:['(8)'],oncePerBattle:true,
