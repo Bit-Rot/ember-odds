@@ -104,7 +104,7 @@ test('playtest metrics report the committed face, Strength and realized multi-hi
   game.battle.dice = [];
   cast(game,'bellows-guard',1);
   cast(game,'raking-cut',2);
-  const effects = session.metricsRecord({label:'test',policy:'fixture',combat:'manual'},session.result()).cardEffects;
+  const effects = session.metricsRecord(session.result()).cardEffects;
   const primer = effects.find(effect => effect.key === 'bellows-guard');
   const payoff = effects.find(effect => effect.key === 'raking-cut');
   assert.deepEqual(primer.faces,[1]);

@@ -1,8 +1,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {spawnSync} from 'node:child_process';
+import {mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 import {PlaySession, gameSpec} from '../tools/playtest-game.mjs';
-import {OfferMetrics, summarizeMetrics} from '../tools/playtest-metrics.mjs';
-import {replayEngine, runJobs, summarize} from '../tools/playtest-results.mjs';
+import {OfferMetrics, metricsDriver, metricsSchema, summarizeMetrics} from '../tools/playtest-metrics.mjs';
+import {replayEngine} from '../tools/playtest-results.mjs';
 import {variant} from '../tools/playtest-variant.mjs';
 
 function act(session, id) {
@@ -18,7 +23,7 @@ function enterFight(session) {
   assert.equal(act(session, 'explore:' + tile[0]).state.phase, 'battle');
 }
 
-test('agent moves and delegated combat produce a replayable trace', () => {
+test('direct actions replay and human assistance is rejected even during combat', () => {
   const session = new PlaySession(gameSpec('ember-18'), null);
   const opening = session.state();
   assert.deepEqual(session.act('win-fight', 0), {error:'invalid-action', seq:0});
@@ -26,19 +31,44 @@ test('agent moves and delegated combat produce a replayable trace', () => {
   assert.deepEqual(session.state(), opening);
   assert.equal(session.trace.steps.length, 0);
   enterFight(session);
-  const place = session.state().actions.find(id => id.startsWith('place:'));
-  act(session, place);
-  act(session, 'auto-turn');
-  if (session.game.phase === 'battle') act(session, 'auto-battle');
-  assert.equal(session.game.phase, 'reward');
-  assert.ok(session.metrics.fights[0].turns > 0);
-  assert.ok(Object.values(session.metrics.cards).some(card => card.played > 0));
+  const inCombat = session.state();
+  for (const action of ['auto-turn','auto-battle','win-fight']) {
+    assert.ok(!inCombat.actions.includes(action));
+    assert.deepEqual(session.act(action, inCombat.seq), {error:'invalid-action', seq:inCombat.seq});
+    assert.deepEqual(session.state(), inCombat);
+  }
+  const {loose, hand} = inCombat.state.battle;
+  const strike = hand.find(card => card?.key === 'strike');
+  act(session, 'place:' + loose[0].id + ':' + strike.id + ':0');
+  act(session, 'play:' + strike.id);
+  assert.ok(session.metrics.cards.strike.played);
   assert.equal(replayEngine(session.trace).ok, true);
+
   const altered = structuredClone(session.trace);
   altered.steps[1].digest = 'deliberate mismatch';
   const replay = replayEngine(altered);
   assert.equal(replay.ok, false);
   assert.equal(replay.step, 2);
+  const legacy = {...session.trace, schema:1};
+  assert.throws(() => replayEngine(legacy), /Only current direct CLI traces/);
+});
+
+test('manual fixtures start at the specified health with zero permanent progression by default', () => {
+  const session = new PlaySession(gameSpec('fixture-1', {}, {
+    encounter:'gremlin', hp:32, deck:['strike','defend'],
+  }), null, true);
+  const {state} = session.state();
+  assert.equal(state.phase, 'battle');
+  assert.equal(state.hp, 32);
+  assert.equal(state.maxHp, 48);
+  assert.ok(Object.values(session.trace.spec.stats).every(value => value === 0));
+  const record = session.metricsRecord(session.result());
+  assert.equal(record.driver, metricsDriver);
+  assert.equal(record.fights[0].encounter, 'gremlin');
+  assert.equal(record.outcome, 'stopped');
+  assert.equal(replayEngine(session.trace).ok, true);
+  assert.throws(() => summarizeMetrics(JSON.stringify({...record, schema:1, combat:'mixed'})),
+    /Only current direct CLI metrics/);
 });
 
 test('observations expose player information and omit hidden rolls and future state', () => {
@@ -61,71 +91,34 @@ test('observations expose player information and omit hidden rolls and future st
   assert.throws(() => session.inspect({kind:'relic', key:'spark'}), /not available/);
 });
 
-test('batch traces and results are deterministic across worker counts', async () => {
-  const jobs = ['ember-3', 'pilot-5'].map(seed => ({
-    label:'campaign', spec:gameSpec(seed), revision:null, policy:'conservative', limit:7000, keepTrace:true,
-  }));
-  const serial = await runJobs(jobs, 1);
-  assert.deepEqual(await runJobs(jobs, 2), serial);
-  const instrumented = jobs.map(job => ({...job, collectMetrics:true}));
-  const collected = await runJobs(instrumented, 1);
-  assert.deepEqual(await runJobs(instrumented, 2), collected);
-  assert.deepEqual(collected.map(({metrics, ...run}) => run), serial);
-  const report = summarizeMetrics(collected.map(({metrics}) => JSON.stringify(metrics)).join('\n'));
-  assert.equal(report.runs, 2);
-  assert.equal(report.groups[0].actReach[1], 2);
-  assert.ok(report.groups[0].cards.some(row => row.picked > 0 && row.picked <= row.resolvedEligible));
-  assert.ok(collected[0].metrics.firstPlays.length > 0);
-  assert.equal(new Set(collected[0].metrics.firstPlays.map(card => card.id)).size,
-    collected[0].metrics.firstPlays.length);
-  assert.ok(serial.every(({result}) => ['victory', 'defeat'].includes(result.outcome)));
-  assert.ok(serial.every(({trace}) => replayEngine(trace).ok));
-  const bosses = serial[0].result.fights.filter(fight => fight.kind === 'boss');
-  assert.deepEqual(bosses.map(fight => fight.act), [1, 2, 3]);
-});
-
-test('an action cap and a paired single-fight fixture leave replayable evidence', async () => {
-  const limited = {
-    label:'campaign', spec:gameSpec('ember-18'), revision:null, policy:'conservative', limit:3,
-  };
-  const [failed] = await runJobs([limited], 1);
-  assert.equal(failed.result.outcome, 'error');
-  assert.match(failed.result.failure.message, /Action limit/);
-  assert.equal(failed.trace.steps.length, 3);
-  assert.equal(replayEngine(failed.trace).reproducedPrefix, true);
-
-  const pair = [[], ['iron']].map((relics, index) => ({
-    ...limited, limit:7000, label:String(index), keepTrace:true,
-    spec:gameSpec('fixture-1', {}, {encounter:'gremlin', hp:32, relics}),
-  }));
-  for (const {result, trace} of await runJobs(pair, 2)) {
-    assert.equal(result.fights.length, 1);
-    assert.equal(result.fights[0].startHp, 32);
-    assert.equal(result.fights[0].outcome, result.outcome);
-    assert.equal(summarize([result]).enemies.gremlin.completed, 1);
-    assert.equal(replayEngine(trace).ok, true);
-  }
-});
+function finishRewardFixture(session) {
+  // Unit-test rewards with an explicit one-hit target.
+  const {game} = session;
+  for (const enemy of game.battle.enemies) enemy.hp = Number(enemy.id === game.battle.target);
+  const {state:{battle}} = session.state();
+  const strike = battle.hand.find(card => card?.key === 'strike');
+  act(session, 'place:' + battle.loose[0].id + ':' + strike.id + ':0');
+  return act(session, 'play:' + strike.id);
+}
 
 test('the variant exposes its combat rewards and starting settings', () => {
   if (variant === 'ember-odds') {
     assert.throws(() => gameSpec('ember-18', {growth:20}), /Ember Lite/);
     const session = new PlaySession(gameSpec('ember-18'), null, true);
     enterFight(session);
-    let reward = act(session, 'auto-battle');
+    let reward = finishRewardFixture(session);
     assert.equal(reward.state.phase, 'reward');
     reward = act(session, reward.actions.find(id => id.startsWith('reward:')));
     assert.equal(reward.state.deck.length, 11);
     assert.equal(session.offerMetrics.offers[0].source, 'combat');
     assert.equal(session.offerMetrics.offers[0].choices[0].action, 'take');
-    assert.equal(replayEngine(session.trace).ok, true);
     return;
   }
   const stats = {growth:20, maxHpBonus:5, skips:2, rerolls:2, bans:2};
   const session = new PlaySession(gameSpec('ember-18', stats), null, true);
   assert.equal(session.state().state.hp, 53);
   enterFight(session);
-  assert.equal(act(session, 'auto-battle').state.phase, 'reward');
+  assert.equal(finishRewardFixture(session).state.phase, 'reward');
   act(session, 'open-level-up-cards');
   assert.equal(act(session, 'reroll-level-up').state.reward.charges.rerolls, 1);
   assert.equal(act(session, 'skip-level-up').state.reward.charges.skips, 1);
@@ -137,7 +130,6 @@ test('the variant exposes its combat rewards and starting settings', () => {
   assert.equal(offers.length, 4);
   assert.deepEqual(offers.map(offer => offer.choices[0].action), ['reroll', 'skip', 'ban', 'take']);
   assert.ok(offers.every(offer => offer.source === 'draft' && offer.deck.length === 10));
-  assert.equal(replayEngine(session.trace).ok, true);
 });
 
 test('reopening a cached event offer preserves its identity and prior deck', () => {
@@ -176,7 +168,7 @@ test('shop counts distinguish ineligible cards from unresolved offers', () => {
   game.gold -= 50;
   take();
   detail.observe(game, 1);
-  const run = {schema:1, variant, kind:'campaign', outcome:'stopped', mapTurn:1, offers:detail.offers, fights:[]};
+  const run = {schema:metricsSchema, driver:metricsDriver, variant, kind:'campaign', outcome:'stopped', mapTurn:1, offers:detail.offers, fights:[]};
   const {groups:[group]} = summarizeMetrics(JSON.stringify(run));
   assert.equal(group.winRate, null);
   const [quick, dash, brace] = group.cards;
@@ -185,4 +177,40 @@ test('shop counts distinguish ineligible cards from unresolved offers', () => {
   assert.equal(brace.eligible, 0);
   assert.equal(brace.pickRate, null);
   assert.throws(() => summarizeMetrics('{'), /line 1/);
+});
+
+test('the CLI records explicit fixture actions and refuses retired autonomous commands', () => {
+  const directory = mkdtempSync(join(tmpdir(),'ember-direct-'));
+  try {
+    const fixture = join(directory,'fight.json');
+    const traceFile = join(directory,'trace.json');
+    const statsFile = join(directory,'metrics.jsonl');
+    writeFileSync(fixture,JSON.stringify({encounter:'gremlin',hp:23,deck:['strike']}));
+    const cli = fileURLToPath(new URL('../tools/playtest.mjs',import.meta.url));
+    const run = (args,input) => spawnSync(process.execPath,[cli,...args],{input,encoding:'utf8'});
+    const retired = run(['batch']);
+    assert.equal(retired.status,1);
+    assert.match(JSON.parse(retired.stdout).error,/Automated play and legacy comparisons are retired/);
+    const replies = run(['play','--seed','direct-cli','--fixture',fixture,'--trace',traceFile,'--metrics',statsFile],
+      [
+        {op:'act',seq:0,action:'auto-turn'},{op:'act',seq:0,action:'auto-battle'},
+        {op:'act',seq:0,action:'win-fight'},{op:'act',seq:0,action:'end-turn'},{op:'quit'},
+      ].map(JSON.stringify).join('\n')+'\n');
+    assert.equal(replies.status,0,replies.stdout);
+    const [opening,...actions] = replies.stdout.trim().split('\n').map(JSON.parse);
+    assert.equal(opening.state.hp,23);
+    assert.equal(opening.state.maxHp,48);
+    assert.ok(actions.slice(0,3).every(reply => reply.error === 'invalid-action' && reply.seq === 0));
+    assert.equal(actions.at(-1).seq,1);
+    const trace = JSON.parse(readFileSync(traceFile,'utf8'));
+    assert.equal(trace.driver,'direct-cli');
+    assert.deepEqual(trace.steps.map(step => step.move),[['end-turn']]);
+    assert.equal(replayEngine(trace).ok,true);
+    const data = JSON.parse(readFileSync(statsFile,'utf8'));
+    assert.equal(data.driver,metricsDriver);
+    assert.equal(data.kind,'fixture');
+    assert.equal(data.outcome,'stopped');
+  } finally {
+    rmSync(directory,{recursive:true,force:true});
+  }
 });

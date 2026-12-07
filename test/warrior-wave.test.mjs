@@ -192,7 +192,7 @@ test('playtest metrics attribute Set Stance bonuses and converted sixes to their
   const index = at(game,'sundering-strike');
   assert.ok(game.placeDie(six.id,index,0));
   assert.ok(game.play(index));
-  const {cardEffects} = session.metricsRecord({label:'wave-fixture'},session.result());
+  const {cardEffects} = session.metricsRecord(session.result());
   assert.equal(cardEffects.find(card => card.key === 'shield-hook').blockSpent,2);
   const stance = cardEffects.find(card => card.key === 'set-stance');
   assert.equal(stance.bonus,true);
@@ -262,7 +262,7 @@ test('Workbench Skip is available and replayable through the playtest protocol',
   assert.ok(actions.includes('skip-discard'));
   assert.ok(!actions.includes('confirm-discard'));
   act('skip-discard');
-  const {cardEffects} = session.metricsRecord({label:'skip'},session.result());
+  const {cardEffects} = session.metricsRecord(session.result());
   assert.ok(cardEffects.some(card => card.key === 'workbench' && card.choice === 'skip'));
   assert.ok(replayEngine(session.trace).ok);
 });
@@ -408,7 +408,7 @@ test('Riposte can finish a fight during end turn and records the trigger', () =>
   battle.block = intent.damage * (intent.times ?? 1);
   const result = session.act('end-turn',session.serial);
   assert.equal(result.state.phase,'reward');
-  const {cardEffects} = session.metricsRecord({label:'riposte'},session.result());
+  const {cardEffects} = session.metricsRecord(session.result());
   const trigger = cardEffects.find(record => record.trigger);
   assert.equal(trigger.key,'riposte');
   assert.equal(trigger.attacker,'gremlin');

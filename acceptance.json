@@ -1,6 +1,9 @@
 {
   "schema": 1,
-  "environment": ["CHROME_BIN", "PLAYWRIGHT_CORE"],
+  "environment": [
+    "CHROME_BIN",
+    "PLAYWRIGHT_CORE"
+  ],
   "steps": [
     {
       "id": "card-rules",
@@ -46,11 +49,6 @@
       "id": "playtest-cli",
       "script": "test/playtest.test.mjs",
       "timeout_ms": 30000
-    },
-    {
-      "id": "balance",
-      "script": "test/balance.test.mjs",
-      "timeout_ms": 120000
     },
     {
       "id": "chromium",

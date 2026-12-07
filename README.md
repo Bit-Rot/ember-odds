@@ -36,6 +36,8 @@ draftable cards. Use **Show upgrades** to preview upgraded rules and sockets.
 
 ## Battle controls
 
+These controls are for human play. Agents use the [direct CLI](docs/playtest.md).
+
 **Auto turn** plays the rest of your current turn and resolves the enemy response. **Auto battle** resolves the fight immediately. **Win fight** ends it in a victory. You still choose which rewards to claim. If the AI reaches its safety limit, control returns to you.
 
 The AI compares short sequences of legal plays. It checks for a finishing combination before committing dice to Block, weighs the enemy’s next move, and saves restricted dice for cards that need them. Planning uses simulated rolls for hidden outcomes.
@@ -52,16 +54,16 @@ Select or drag a loose die to commit it to a socket. Committed dice stay in the 
 
 ## Validate
 
-The [agent playtesting CLI](docs/playtest.md) supports interactive play, seeded
-batches, single-fight scenarios, and replay through Chromium.
+The [direct playtesting CLI](docs/playtest.md) supports interactive campaigns,
+single-fight fixtures, telemetry, and replay through Chromium. Agents choose
+each action. Balance evaluation defaults to Ember Lite with all permanent
+progression settings at zero.
 
-Run `node --test test/*.test.mjs` for rules, encounter coverage, relic effects,
-and a 96-run seeded balance panel.
+Run `node --test test/*.test.mjs` for rules, encounters, relics, and the CLI.
 The browser check in `test/browser.mjs` uses Node 18 or newer, `playwright-core@1.56.1`,
 and a local Chromium installation referenced by `CHROME_BIN`. It starts its own
-server for local testing. Set `PLAYWRIGHT_CORE` to the absolute module path if
-Node does not resolve it. Set `EMBER_ODDS_EVIDENCE` to write screenshots to an
-existing directory.
+server. Set `PLAYWRIGHT_CORE` to the absolute module path if needed. Set
+`EMBER_ODDS_EVIDENCE` to an existing directory to retain screenshots.
 
 ## References
 
