@@ -1,3 +1,4 @@
+import {eldritchEncounters} from './eldritch-catalogue.mjs';
 const attack = 'attack';
 const skill = 'skill';
 const power = 'power';
@@ -267,18 +268,16 @@ export const events = [
     options:[['Take a card','Choose a card.', 'event-reward'], ['Seal the vent','Heal 8 HP.', 'vent-heal']]},
 ];
 
-const challenge = (name,text,options) => ({name,text,options:[
-  ...options.map(([label,key]) => [label,'Enter combat.','fight:' + key]),
-  ['Walk away','','leave'],
-]});
+const challengeScenes = [
+  'Something moves beneath the parish flood. A dry stair offers a way around.',
+  'An open record names you as the next witness. The aisle beside it is clear.',
+  'A silhouette pulls against the tide. You can stay on higher ground.',
+];
 
-events.push(
-  challenge('The Kiln Trials','Three cold urns stand beneath a row of levers.',[
-    ['Light the practice kiln','practice-kiln'],['Light the trial kiln','trial-kiln'],['Light the judgment kiln','judgment-kiln'],
-  ]),
-  challenge('The Hanging Loom','Something in the tangled cords tugs from the other side.',[['Cut the cords','thread-leech']]),
-  challenge('A Counterfeit Seal','The vendor’s gilded wares carry the same crooked stamp.',[['Confront the vendor','gilt-swindler']]),
-  challenge('The Soot Banner','A silent challenger drives a charred banner into the path.',[['Accept the challenge','soot-challenger']]),
-  challenge('The Foundry Contest','Two bell makers have barred the way with their test pieces.',[['Enter the ring','foundry-duel']]),
-  challenge('The Cold Gallery','A curator steps out from behind a row of unlit lanterns.',[['Pass the threshold','unlit-curator']]),
-);
+events.push(...Object.entries(eldritchEncounters)
+  .filter(([,encounter]) => encounter.tier === 'event')
+  .map(([key,{name,act}]) => ({
+    name, act, text:challengeScenes[act - 1],
+    options:[['Enter combat','Fight the awaiting creature or formation.','fight:' + key],
+      ['Walk away','','leave']],
+  })));

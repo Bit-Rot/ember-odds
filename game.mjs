@@ -1,9 +1,10 @@
 import {cards, characters, events} from './content.mjs';
 import {actAt, bossDue, createCampaign, frontier, nextBoss, revealTreasureWave} from './campaign-map.mjs';
-import {encounterPools, encounters, foes} from './encounters.mjs';
+import {encounterPools, encounters, enemyHealth, foes} from './encounters.mjs';
+import {eldritchFoes} from './eldritch-catalogue.mjs';
 import {ordinaryRelics, relics} from './relics.mjs';
 import {statuses} from './statuses.mjs';
-import {advanceMove, initializeMove, playerPowers} from './enemy-rules.mjs';
+import {advanceMove, encounterPressure, initializeMove, playerPowers} from './enemy-rules.mjs';
 
 const TABLES = {normal:[3,37], elite:[10,40], event:[3,34]};
 const GOLD = {normal:[10,20], elite:[25,35], event:[10,20]};
@@ -12,7 +13,6 @@ const RELIC_PRICES = {common:175, uncommon:225, rare:275};
 const RELIC_ODDS = {elite:[55,85], shop:[55,85]};
 // Keep the effect of these relics on runs that already have them.
 const OPENING_DIE_RELICS = ['emberCore','forgeCore'];
-const ENEMY_HEALTH_SCALE = 1.3;
 const ENEMY_ATTACK_SCALE = 1.12;
 const ENEMY_ATTACK_BOOST = 1.25;
 const d6 = rng => Math.floor(rng() * 6) + 1;
@@ -92,14 +92,18 @@ export function enemyIntent(enemy,battle) {
   const vulnerable = battle?.afflictions.vulnerable ? 1.5 : 1;
   const flank = enemy.powers?.flank && battle && battle.target !== enemy.id ? 1.5 : 1;
   const previousDamage = Math.round((move.damage ?? 0) * ENEMY_ATTACK_SCALE);
-  const baseDamage = Math.round(previousDamage * ENEMY_ATTACK_BOOST);
-  const attack = scaled(baseDamage,enemy.strength + bonus,enemy.weak);
+  const baseDamage = Object.hasOwn(eldritchFoes,enemy.key) ? move.damage ?? 0 :
+    Math.round(previousDamage * ENEMY_ATTACK_BOOST);
+  const pressure = encounterPressure(move,enemy,battle);
+  const attack = scaled(baseDamage,enemy.strength + bonus + (pressure?.active ? pressure.bonus : 0),enemy.weak);
   const damage = move.damage === undefined ? undefined :
     Math.max(0,Math.floor(attack * vulnerable * flank) - (battle?.reduce ?? 0)) +
       (battle?.afflictions.tainted ?? 0);
   return {
     ...intent,
     ...(available ? {summon} : {}),
+    ...(move.block ? {block:move.block + (enemy.dexterity ?? 0)} : {}),
+    ...(pressure ? {pressure} : {}),
     ...(move.status && intensity ? {status:{...move.status,count:Math.min(3,move.status.count + intensity)}} : {}),
     ...(move.rampHits ? {times:move.times + enemy.history.filter(id => id === move.id).length} : {}),
     damage,
@@ -204,7 +208,9 @@ export class Game {
     }
     this.phase = tile.kind;
     if (this.phase === 'event') {
-      this.event = this.bagDraw(this.eventStream);
+      do {
+        this.event = this.bagDraw(this.eventStream);
+      } while (this.event.act && this.event.act !== act + 1);
       this.eventOffers = new Map();
     }
     if (this.phase === 'shop') this.stockShop();
@@ -221,7 +227,7 @@ export class Game {
   makeEnemy(key,id,offset = 0) {
     const spec = foes[key];
     const rolledHp = spec.hp[0] + Math.floor(this.rng() * (spec.hp[1] - spec.hp[0] + 1));
-    const hp = Math.round(rolledHp * ENEMY_HEALTH_SCALE);
+    const hp = enemyHealth(key,rolledHp);
     return {id,key,hp,maxHp:hp,next:offset % spec.moves.length,slot:offset,block:0,strength:0,
       weak:0,vulnerable:0,poison:0,powers:{...spec.powers},history:[],hpLost:0,attacked:false};
   }
@@ -1307,7 +1313,7 @@ export class Game {
     }
   }
 
-  applyEnemyEffect(enemy,[effect,amount = 1,detail]) {
+  applyEnemyEffect(enemy,[effect,amount = 1,detail],allyBlocks) {
     const {battle} = this;
     if (Object.hasOwn(playerPowers,effect)) {
       if (['ringing','smog'].includes(effect)) battle.afflictions[effect] = amount;
@@ -1345,7 +1351,12 @@ export class Game {
         battle.dexterity -= amount;
         break;
       case 'allyStrength': for (const ally of allies()) ally.strength += amount; break;
-      case 'allyBlock': for (const ally of allies()) ally.block += amount; break;
+      case 'allyBlock':
+        for (const ally of allies()) {
+          if (allyBlocks) allyBlocks.set(ally,(allyBlocks.get(ally) ?? 0) + amount);
+          else ally.block += amount;
+        }
+        break;
       case 'constrict': enemy.constrict = (enemy.constrict ?? 0) + amount; break;
       case 'shrink':
         battle.strength -= amount;
@@ -1382,7 +1393,7 @@ export class Game {
     this.damageEnemy(enemy,battle.powers.riposte);
   }
 
-  enemyTurn(enemy) {
+  enemyTurn(enemy,allyBlocks) {
     const {battle} = this;
     if (enemy.form) {
       this.transformEnemy(enemy,enemy.form);
@@ -1459,13 +1470,13 @@ export class Game {
       if (this.summonEnemy(enemy,move.summon,move.minion !== false)) enemy.summoned = true;
     }
     battle.weak += move.weak ?? 0;
-    enemy.block += move.block ? move.block + (enemy.dexterity ?? 0) : 0;
+    enemy.block += move.block ?? 0;
     enemy.strength += move.strength ?? 0;
     battle.strength -= move.sap ?? 0;
     battle.dexterity -= move.sap ?? 0;
     if (powers.intangible) powers.intangible--;
     if (powers.sandpit && --powers.sandpit === 0) this.damagePlayer(this.hp,{piercing:true});
-    for (const effect of move.effects ?? []) this.applyEnemyEffect(enemy,effect);
+    for (const effect of move.effects ?? []) this.applyEnemyEffect(enemy,effect,move.label ? allyBlocks : undefined);
     if (!enemy.hp) return;
     if (canRiposte && this.hp > 0 && !enemy.changed) {
       this.riposte(enemy);
@@ -1519,9 +1530,14 @@ export class Game {
     const wasVulnerable = battle.afflictions.vulnerable > 0;
     for (const effect of ['ringing','smog']) delete battle.afflictions[effect];
     for (const enemy of battle.enemies) enemy.changed = false;
+    // Allies receive new Block after every enemy has expired its previous Block.
+    const allyBlocks = new Map();
     for (const enemy of [...battle.enemies]) {
       if (this.hp <= 0) break;
-      this.enemyTurn(enemy);
+      this.enemyTurn(enemy,allyBlocks);
+    }
+    for (const [enemy,block] of allyBlocks) {
+      if (enemy.hp > 0) enemy.block += block;
     }
     if (wasVulnerable) battle.afflictions.vulnerable--;
     delete battle.afflictions.tainted;

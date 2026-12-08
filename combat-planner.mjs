@@ -1,5 +1,5 @@
 import {cards} from './content.mjs';
-import {foes} from './encounters.mjs';
+import {enemyHealth,foes} from './encounters.mjs';
 import {accepts, countdownCost, enemyIntent, seededRandom, shuffled, slotRules, stackableFace} from './game.mjs';
 
 const DEPTH = 3;
@@ -205,7 +205,7 @@ function forecastDamage(game) {
   return {taken:Math.max(0,damage - battle.block) + piercing, blockLeft:Math.max(0,battle.block - damage),retaliation};
 }
 
-const fullHealth = Object.fromEntries(Object.entries(foes).map(([key,foe]) => [key,Math.round(foe.hp[1] * 1.3)]));
+const fullHealth = Object.fromEntries(Object.entries(foes).map(([key,foe]) => [key,enemyHealth(key,foe.hp[1])]));
 const phaseHealth = new Map();
 
 function followingHealth(key) {

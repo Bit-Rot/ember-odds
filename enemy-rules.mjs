@@ -76,6 +76,44 @@ const effectIntentKinds = {
   detonate:'detonate', escape:'escape',
 };
 
+const pressureConditions = {
+  guarded: {text:'if this enemy keeps any Block', active:enemy => enemy.block > 0},
+  rerolled: {text:'if you rerolled a die this turn', active:(_,battle) => (battle?.rerollsUsed ?? 0) > 0},
+  unused: {text:'if you leave a loose die unused', active:(_,battle) => (battle?.dice.length ?? 0) > 0},
+};
+
+export function encounterPressure(move,enemy,battle) {
+  if (!move.conditional) return undefined;
+  const {kind,bonus} = move.conditional;
+  const {text,active} = pressureConditions[kind];
+  return {bonus, text:'+' + bonus + ' damage per hit ' + text, active:active(enemy,battle)};
+}
+
+export function intentDetails(move) {
+  const groups = {};
+  if (move.block) groups.block = 'Gain ' + move.block + ' Block';
+  if (move.status) {
+    const status = statuses[move.status.id];
+    const kind = status.target === 'card' ? 'card-status' : 'dice-status';
+    const target = status.target === 'card' ? (move.status.count === 1 ? 'card' : 'cards') :
+      (move.status.count === 1 ? 'die' : 'dice');
+    groups[kind] = status.name + ' on ' + move.status.count + ' ' + target + ' next turn';
+  }
+  const add = (group,text) => { groups[group] = [groups[group],text].filter(Boolean).join('. '); };
+  for (const [effect,amount] of move.effects ?? []) {
+    if (effect === 'allyBlock') add('block','Give allies ' + amount + ' Block');
+    if (effect === 'allyStrength') add('buff','Give allies ' + amount + ' Strength');
+    if (effect === 'heal') add('buff','Heal ' + amount + ' HP');
+    if (effect === 'clearSoar') add('buff','Land and lose Soaring');
+    if (effect === 'taint') add('card-status','Put ' + amount + ' Debris in your deck');
+    if (effect === 'frail') add('debuff','Apply ' + amount + ' Frail');
+    if (effect === 'vulnerable') add('debuff','Apply ' + amount + ' Vulnerable');
+  }
+  if (move.strength) add('buff','Gain ' + move.strength + ' Strength');
+  if (move.weak) add('debuff','Apply ' + move.weak + ' Weak');
+  return groups;
+}
+
 export function enemyIntentKinds(move) {
   const kinds = new Set();
   if (move.block) kinds.add('block');
@@ -86,6 +124,7 @@ export function enemyIntentKinds(move) {
     const kind = Object.hasOwn(effectIntentKinds,id) ? effectIntentKinds[id] :
       Object.hasOwn(playerPowers,id) ? 'debuff' : 'buff';
     if (kind) kinds.add(kind);
+    if (id === 'clearSoar' && move.label) kinds.add('buff');
     if ((id === 'intensify' && amount) || (id === 'sandpit' && detail !== 'substituted')) {
       kinds.add('card-status');
     }

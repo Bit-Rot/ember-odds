@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {BOSS_TURNS,CENTER,createCampaign,explorationDistance,frontier,visibleTile} from '../campaign-map.mjs';
 import {cards,characters,events} from '../content.mjs';
-import {encounterPools,encounters,foes} from '../encounters.mjs';
+import {eldritchEncounters,eldritchFoes} from '../eldritch-catalogue.mjs';
+import {encounterPools,encounters} from '../encounters.mjs';
 import {Game,enemyIntent,seededRandom} from '../game.mjs';
 import {ordinaryRelics,relics} from '../relics.mjs';
 
@@ -258,11 +259,14 @@ test('shops stock character cards at price bounds and commit gold, removal and r
   }
 });
 
-test('all encounters are present in independent seeded bags or offered by an event, and all hostile units resolve', () => {
+test('all 90 Eldritch encounters are present in independent seeded bags or offered by an event, and all hostile units resolve', () => {
   const game = run('coverage');
   const reachable = new Set();
   for (const [index,tiers] of encounterPools.entries()) {
+    assert.deepEqual(Object.fromEntries(Object.entries(tiers).map(([tier,keys]) => [tier,keys.length])),
+      {easy:6,hard:14,elite:5,boss:3});
     for (const [tier,keys] of Object.entries(tiers)) {
+      assert.ok(keys.every(key => eldritchEncounters[key]?.act === index + 1 && eldritchEncounters[key].tier === tier));
       const stream = game.encounterStreams[index][tier];
       const drawn = new Set(keys.map(() => game.bagDraw(stream)));
       assert.deepEqual(drawn,new Set(keys));
@@ -271,51 +275,45 @@ test('all encounters are present in independent seeded bags or offered by an eve
   }
   const eventEncounters = new Map(events.flatMap(event => event.options.filter(option => option[2].startsWith('fight:'))
     .map(option => [option[2].slice(6),event])));
-  assert.deepEqual(new Set([...reachable,...eventEncounters.keys()]),new Set(Object.keys(encounters)));
+  assert.equal(eventEncounters.size,6);
+  for (const [key,event] of eventEncounters) assert.equal(event.act,eldritchEncounters[key]?.act,key);
+  assert.deepEqual(new Set([...reachable,...eventEncounters.keys()]),new Set(Object.keys(eldritchEncounters)));
+  assert.equal(Object.keys(eldritchEncounters).length,90);
+  assert.equal(Object.keys(eldritchFoes).length,115);
   const observed = new Set();
-  for (const key of Object.keys(encounters)) {
-    for (let attempt = 0; attempt < (encounters[key].reserves ? 12 : 1); attempt++) {
-      // Paper Cuts also reduces max HP. Give both values room for an idle encounter sweep.
-      game.maxHp = game.hp = 10000;
-      game.relics = [];
-      const event = eventEncounters.get(key);
-      if (event) {
-        game.phase = 'event';
-        game.event = event;
-        assert.ok(game.takeEvent('fight:' + key));
-      } else {
-        assert.ok(game.startBattle(key));
-      }
-      const battle = game.battle;
-      battle.enemies.forEach(enemy => observed.add(enemy.key));
-      for (let turn = 0; turn < 6 && game.phase === 'battle'; turn++) {
-        for (const enemy of battle.enemies) if (enemy.hp > 0) assert.ok(enemyIntent(enemy));
-        assert.ok(game.endTurn(),key);
-        battle.enemies.forEach(enemy => observed.add(enemy.key));
-      }
-      if (game.phase !== 'battle') {
-        assert.equal(game.phase,'map',key);
-        continue;
-      }
-      for (const enemy of battle.enemies) {
-        while (enemy.hp > 0 && foes[enemy.key].phase) {
-          game.loseEnemyHp(enemy,enemy.hp);
-          if (enemy.form) game.enemyTurn(enemy);
-          assert.ok(enemy.hp > 0);
-          observed.add(enemy.key);
-        }
-      }
-      finishFight(game);
-      assert.equal(game.phase,'reward');
-      game.leaveRewards();
+  for (const key of Object.keys(eldritchEncounters)) {
+    game.maxHp = game.hp = 10000;
+    game.relics = [];
+    const event = eventEncounters.get(key);
+    if (event) {
+      game.phase = 'event';
+      game.event = event;
+      assert.ok(game.takeEvent('fight:' + key));
+    } else {
+      assert.ok(game.startBattle(key));
     }
+    const battle = game.battle;
+    battle.enemies.forEach(enemy => observed.add(enemy.key));
+    for (let turn = 0; turn < 6 && game.phase === 'battle'; turn++) {
+      for (const enemy of battle.enemies) if (enemy.hp > 0) assert.ok(enemyIntent(enemy,battle).label || enemy.form,enemy.key);
+      assert.ok(game.endTurn(),key);
+      battle.enemies.forEach(enemy => observed.add(enemy.key));
+    }
+    if (game.phase !== 'battle') {
+      assert.equal(game.phase,'map',key);
+      continue;
+    }
+    for (const enemy of battle.enemies) {
+      while (enemy.hp > 0 && eldritchFoes[enemy.key].phase) {
+        game.loseEnemyHp(enemy,enemy.hp);
+        if (enemy.form) game.enemyTurn(enemy);
+        assert.ok(enemy.hp > 0);
+        observed.add(enemy.key);
+      }
+    }
+    finishFight(game);
+    assert.equal(game.phase,'reward');
+    game.leaveRewards();
   }
-  // Stamp Mill draws one of four reserves per fight.
-  for (let attempt = 0; attempt < 60; attempt++) {
-    game.hp = 100;
-    game.startBattle('stamp-mill');
-    game.endTurn();
-    game.battle.enemies.forEach(enemy => observed.add(enemy.key));
-  }
-  assert.deepEqual([...Object.keys(foes).filter(key => !observed.has(key))],[]);
+  assert.deepEqual(observed,new Set(Object.keys(eldritchFoes)));
 });

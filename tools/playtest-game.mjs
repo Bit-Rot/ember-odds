@@ -2,7 +2,7 @@ import {createHash} from 'node:crypto';
 import {BOSS_TURNS, actAt, frontier, visibleTile} from '../campaign-map.mjs';
 import {cards, characters} from '../content.mjs';
 import {encounters} from '../encounters.mjs';
-import {enemyIntentKinds} from '../enemy-rules.mjs';
+import {enemyIntentKinds, intentDetails} from '../enemy-rules.mjs';
 import {Game, canUpgrade, countdownCost, enemyIntent, seededRandom, slotRules} from '../game.mjs';
 import {relics} from '../relics.mjs';
 import {OfferMetrics, metricsRecord} from './playtest-metrics.mjs';
@@ -162,7 +162,9 @@ function battleObservation(game) {
       return {
         id:enemy.id, key:enemy.key, hp:enemy.hp, maxHp:enemy.maxHp, block:enemy.block, strength:enemy.strength,
         weak:enemy.weak, vulnerable:enemy.vulnerable, poison:enemy.poison, powers:enemy.powers,
-        intent:{damage:move.damage, hits:move.times, kinds:[...enemyIntentKinds(move)], wait:move.wait},
+        intent:{damage:move.damage, hits:move.times, kinds:[...enemyIntentKinds(move)], wait:move.wait,
+          ...(move.label ? {label:move.label, block:move.block, status:move.status, details:intentDetails(move),
+            pressure:move.pressure} : {})},
       };
     }),
     hand:battle.hand.map(card => {

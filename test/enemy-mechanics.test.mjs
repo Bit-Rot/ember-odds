@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {enemyProfiles} from '../enemy-profiles.mjs';
 import {enemyIntentKinds} from '../enemy-rules.mjs';
-import {encounters,foes} from '../encounters.mjs';
+import {encounters,foes} from '../legacy-encounters.mjs';
 import {Game,enemyIntent,seededRandom,slotRules} from '../game.mjs';
 import {statuses} from '../statuses.mjs';
 
@@ -31,7 +31,7 @@ test('enemy intent groups buffs, debuffs and statuses and preserves mixed moves'
   assert.deepEqual(enemyIntentKinds({effects:[['intensify',1]]}),new Set(['buff','card-status']));
 });
 
-test('every foe has an audit row and every campaign profile links valid moves and reinforcements', () => {
+test('every archived foe has an audit row and valid moves and reinforcements', () => {
   const report = readFileSync(new URL('../docs/enemy-mechanics-audit.md',import.meta.url),'utf8');
   const exceptions = ['judgment-kiln','practice-kiln','queen','serpent','trial-kiln','unlit-curator'];
   assert.deepEqual(Object.keys(foes).filter(key => !enemyProfiles[key]).sort(),exceptions);
@@ -189,4 +189,54 @@ test('the Crucible revives before it attacks and adds a hit to each intermediate
   assert.equal(enemy.powers.woundOnHit,undefined);
   assert.equal(enemy.powers.nemesis,1);
   assert.equal(enemyIntent(enemy).id,'PHASE3_LACERATE');
+});
+
+test('Shutter Mussel gains its forecast Block and loses its attack bonus when the player breaks it', () => {
+  const game = start('parish-locked-windows');
+  const {battle} = game;
+  const [enemy] = battle.enemies;
+  const hp = enemy.hp;
+  assert.ok(hp >= 29 && hp <= 32);
+  assert.equal(enemyIntent(enemy,battle).block,8);
+  assert.ok(game.endTurn());
+  assert.equal(enemy.block,8);
+  assert.equal(enemyIntent(enemy,battle).damage,9);
+  assert.equal(enemyIntent(enemy,battle).pressure.active,true);
+  game.damageEnemy(enemy,8);
+  assert.equal(enemy.hp,hp);
+  assert.equal(enemy.block,0);
+  assert.equal(enemyIntent(enemy,battle).damage,6);
+  assert.equal(enemyIntent(enemy,battle).pressure.active,false);
+  const playerHp = game.hp;
+  assert.ok(game.endTurn());
+  assert.equal(playerHp - game.hp,6);
+});
+
+test('Latch Newt protects a later-acting ally for the next player turn', () => {
+  const game = start('parish-latched-crossing');
+  const {battle} = game;
+  const [newt,reedpin] = battle.enemies;
+  assert.deepEqual(enemyIntent(newt,battle).effects,[['allyBlock',4]]);
+  game.endTurn();
+  assert.equal(newt.block,0);
+  assert.equal(reedpin.block,4);
+  const hp = reedpin.hp;
+  game.damageEnemy(reedpin,3);
+  assert.equal(reedpin.hp,hp);
+  assert.equal(reedpin.block,1);
+  game.endTurn();
+  assert.equal(reedpin.block,0);
+});
+
+test('Brine Pendulum reads current-turn rerolls when forecasting and resolving damage', () => {
+  const game = start('parish-plumb-line');
+  const {battle} = game;
+  const [enemy] = battle.enemies;
+  game.endTurn();
+  assert.equal(enemyIntent(enemy,battle).damage,6);
+  assert.ok(game.reroll(battle.dice[0].id));
+  assert.equal(enemyIntent(enemy,battle).damage,9);
+  const hp = game.hp;
+  game.endTurn();
+  assert.equal(hp - game.hp,9);
 });

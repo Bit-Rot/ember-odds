@@ -5,7 +5,7 @@ import {statuses} from './statuses.mjs';
 import {Game, canUpgrade, countdownCost, enemyIntent, reuseCount, seededRandom, slotRules, stackableFace} from './game.mjs';
 import {icon} from './icons.mjs';
 import {showCampaignMap} from './map-view.mjs';
-import {enemyIntentKinds,enemyPowers,obstructions,playerPowers} from './enemy-rules.mjs';
+import {enemyIntentKinds, intentDetails,enemyPowers,obstructions,playerPowers} from './enemy-rules.mjs';
 import {autoBattle, autoTurn} from './combat-ai.mjs';
 
 const seed = new URLSearchParams(location.search).get('seed');
@@ -252,6 +252,7 @@ const intentIcons = {
 
 function intentView(move) {
   const badges = [];
+  const details = move.label ? intentDetails(move) : {};
   if (move.damage !== undefined) {
     const value = move.damage + (move.times ? '×' + move.times : '');
     const label = 'Attack ' + move.damage + (move.times ? ' × ' + move.times : '');
@@ -259,11 +260,13 @@ function intentView(move) {
   }
   const kinds = enemyIntentKinds(move);
   for (const [kind,[label,glyph,color]] of Object.entries(intentIcons)) {
-    if (kinds.has(kind)) badges.push([kind,label,glyph,color]);
+    if (kinds.has(kind)) badges.push([kind,details[kind] || label,glyph,color,
+      kind === 'block' ? (move.block ?? move.effects?.find(([effect]) => effect === 'allyBlock')?.[1]) : undefined]);
   }
   if (move.wait) badges.push(['wait',move.wait,'question','ward',move.wait]);
   return {
-    description: badges.map(([,label]) => label).join('. '),
+    description: [move.label,...badges.map(([,label]) => label),move.pressure?.text].filter(Boolean).join('. '),
+    note:[move.label,move.pressure?.text].filter(Boolean).join(' · '),
     markup: badges.map(([kind,label,glyph,color,value]) =>
       '<span class="stat ' + color + '" data-intent="' + kind + '" title="' + label + '">' +
       icon(glyph) + (value ? '<b>' + value + '</b>' : '') + '</span>').join(''),
@@ -291,7 +294,7 @@ function enemyUnit(enemy, animate) {
   return '<button class="unit enemy ' + enemy.key + (targeted ? ' targeted' : '') + (dead ? ' fallen' : '') +
     (animate && battle.hit.includes(enemy.id) ? ' hit' : '') + '" data-action="target" data-value="' + enemy.id +
     '" aria-label="Target ' + name + '" aria-description="' + intent.description +
-    '" aria-pressed="' + targeted + '"' + disabled(dead) + '><span class="intent" aria-hidden="true">' + intent.markup + '</span>' +
+    '" aria-pressed="' + targeted + '"' + disabled(dead) + '><span class="intent" aria-hidden="true">' + intent.markup + (intent.note ? '<span class="intent-note">' + intent.note + '</span>' : '') + '</span>' +
     '<span class="sprite">' + portrait(enemy.key) + '</span><span class="unit-name">' + name + '</span>' +
     healthBar(enemy.hp,enemy.maxHp,'Enemy') + '<span class="unit-stats">' +
     (enemy.block ? stat('Block',enemy.block,'shield','ward') : '') +

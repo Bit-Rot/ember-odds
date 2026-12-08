@@ -316,6 +316,7 @@ h1 { font-size: clamp(30px, 5vw, 52px); line-height: 1.05; letter-spacing: -.024
 .intent, .unit-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; }
 .intent { min-height: 32px; max-width: 100%; margin-bottom: 3px; }
 .intent .stat { min-height: 32px; padding: 2px 4px; font-size: 14px; }
+.intent-note { flex-basis: 100%; color: #e6d1b5; font-size: clamp(9px,1.2vw,12px); line-height: 1.15; overflow-wrap: anywhere; }
 .intent .glyph { width: 24px; height: 24px; stroke-width: 2; }
 .intent .card-effect { color: #ffbcda; border-color: #b27d99; }
 .intent .dice-effect { color: #c8c8ff; border-color: #8487b8; }

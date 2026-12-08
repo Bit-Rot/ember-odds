@@ -45,7 +45,7 @@ entry can be a card key or an object with `key` and `up`.
 
 ```json
 {
-  "encounter": "shingle-pack",
+  "encounter": "parish-latched-crossing",
   "hp": 30,
   "deck": ["strike", "strike", "defend", "defend", "bump", "sundering-strike", "wide-arc"],
   "relics": []

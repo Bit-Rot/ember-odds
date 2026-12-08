@@ -84,7 +84,9 @@ test('observations expose player information and omit hidden rolls and future st
   assert.deepEqual(battle.loose[0], {id:hidden.id, face:null, statuses:['blind']});
   assert.equal(battle.draw, undefined);
   for (const enemy of battle.enemies) {
-    assert.ok(Object.keys(enemy.intent).every(key => ['damage', 'hits', 'kinds', 'wait'].includes(key)));
+    const visible = ['damage','hits','kinds','wait','label','block','status','details','pressure'];
+    assert.ok(Object.keys(enemy.intent).every(key => visible.includes(key)));
+    assert.equal(typeof enemy.intent.label, 'string');
     assert.equal(enemy.next, undefined);
   }
   assert.equal(session.inspect({kind:'card', key:'strike'}).name, 'Strike');

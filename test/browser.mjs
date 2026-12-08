@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import {frontier} from '../campaign-map.mjs';
 import {cards,characters} from '../content.mjs';
 import {Game,enemyIntent,seededRandom} from '../game.mjs';
-import {icon} from '../icons.mjs';
 
 import {action, activate, die, openHarness, phase} from '../tools/browser-harness.mjs';
 
@@ -12,7 +11,7 @@ const errors = [];
 const capture = (page,name) => process.env.EMBER_ODDS_EVIDENCE ?
   page.screenshot({path:process.env.EMBER_ODDS_EVIDENCE + '/' + name + '.png'}) : undefined;
 
-async function open(seed,width,height,character = 'knight') {
+async function open(seed,width,height,character = 'knight',openingEncounter) {
   const page = await browser.newPage({viewport:{width,height},hasTouch:width < 600,reducedMotion:'reduce'});
   page.on('pageerror',error => errors.push(error.message));
   page.on('response',response => {
@@ -25,6 +24,14 @@ async function open(seed,width,height,character = 'knight') {
       assert.ok(response.ok());
       await route.fulfill({contentType:'text/javascript',
         body:await response.text() + '\ncharacters.knight.disabled = false;\n'});
+    });
+  }
+  if (openingEncounter) {
+    await page.route('**/encounters.mjs',async route => {
+      const response = await route.fetch();
+      assert.ok(response.ok());
+      await route.fulfill({contentType:'text/javascript',
+        body:await response.text() + '\nencounterPools[0].easy.splice(0,Infinity,' + JSON.stringify(openingEncounter) + ');\n'});
     });
   }
   await page.goto(base + '?seed=' + encodeURIComponent(seed));
@@ -91,17 +98,18 @@ const warriorAnvilFight = () => warriorShopFight('anvil-drop',(game,index) => {
   game.endTurn();
   return game.phase === 'battle' && game.battle.hand[index]?.sockets[0].some(item => item.id === die.id) &&
     game.battle.dice.some(item => item.value === 6);
-},'browser-warrior-shop-1776');
+},'browser-warrior-shop-15009');
 
-function fightFixture(label, matches) {
+function fightFixture(label, matches, openingEncounter) {
   for (let i = 0; i < 200; i++) {
     const seed = 'browser-fight-' + i;
     const game = new Game(seededRandom(seed));
     const reach = frontier(game.map);
     const tile = game.map.tiles.find(tile => reach.has(tile.id) && tile.kind === 'normal');
+    if (openingEncounter) game.encounterStreams[0].easy.bag = [openingEncounter];
     game.explore(tile.id);
     for (let wait = 0; wait < 4 && game.phase === 'battle'; wait++) {
-      if (game.battle.enemies.some(enemy => matches(enemy,enemyIntent(enemy)))) {
+      if (game.battle.enemies.some(enemy => matches(enemy,enemyIntent(enemy,game.battle)))) {
         return {seed,game,tile,wait};
       }
       game.endTurn();
@@ -362,25 +370,23 @@ try {
   }
 
   {
-    const page = await open('browser-merc-0',390,844);
-    await action(page,'explore','1,-1').tap();
-    const gremlin = page.getByRole('button',{name:'Target Gremlin'});
-    assert.match(await gremlin.getAttribute('aria-description'),/^Attack [0-9]+ × 2\. Debuff$/);
-    assert.equal(await gremlin.locator('[data-intent="debuff"]').getAttribute('title'),'Debuff');
-    await action(page,'inspect','statuses').tap();
-    assert.match(await page.locator('.power-guide').innerText(),/Thievery/);
-    await action(page,'close-inspect').tap();
-    assert.equal(await page.locator('.gold').innerText(),'99');
+    const {seed,game,tile,wait} = fightFixture('unused dice pressure',
+      (enemy,move) => enemy.key === 'parish-siltshoe' && move.pressure?.active);
+    const page = await open(seed,390,844);
+    await action(page,'explore',tile.id).tap();
+    for (let turn = 0; turn < wait; turn++) await action(page,'end-turn').tap();
+    const enemy = page.getByRole('button',{name:'Target Silt Shoe'});
+    assert.equal(await enemy.locator('[data-intent="attack"]').innerText(),'6');
+    assert.match(await enemy.getAttribute('aria-description'),/Attack 6\. \+3 damage per hit if you leave a loose die unused/);
+    const health = page.locator('.player .unit-health');
     await action(page,'end-turn').tap();
-    assert.equal(await page.locator('.gold').innerText(),'96');
-    await action(page,'end-turn').tap();
-    const weak = page.locator('.player .unit-stats [title="Weak"]');
-    assert.equal(await weak.locator('path').getAttribute('d'),icon('brokenSword').match(/<path d="([^"]+)"/)[1]);
+    assert.equal(Number(await health.getAttribute('aria-valuenow')),game.hp - 6);
     await noHorizontalOverflow(page);
     await page.close();
   }
   {
-    const {seed,game,tile,wait} = fightFixture('Mud Skipper buff', (enemy,move) => enemy.key === 'mud-skipper' && move.status?.id === 'frozen');
+    const {seed,tile,wait} = fightFixture('Gutter Kite Frozen',
+      (enemy,move) => enemy.key === 'parish-gutterkite' && move.status?.id === 'frozen');
     for (const [width,height] of [[1280,720],[320,568]]) {
       const page = await open(seed,width,height,null);
       const chooseWarrior = action(page,'character','warrior');
@@ -388,36 +394,37 @@ try {
       await activate(page,chooseWarrior);
       await activate(page,action(page,'explore',tile.id));
       for (let turn = 0; turn < wait; turn++) await activate(page,action(page,'end-turn'));
-      const mud = game.battle.enemies.find(enemy => enemyIntent(enemy).status?.id === 'frozen');
-      const enemy = action(page,'target',mud.id);
-      assert.equal(await enemy.getAttribute('aria-description'),'Buff. Dice status');
-      assert.deepEqual(await enemy.locator('.intent .stat').evaluateAll(nodes => nodes.map(node => node.title)),['Buff','Dice status']);
-      assert.equal(await enemy.locator('.intent').innerText(),'');
+      const enemy = page.getByRole('button',{name:'Target Gutter Kite'});
+      assert.equal(await enemy.getAttribute('aria-description'),'Drip on a Die. Frozen on 1 die next turn');
+      assert.equal(await enemy.locator('[data-intent="dice-status"]').getAttribute('title'),'Frozen on 1 die next turn');
+      assert.equal(await enemy.locator('.intent-note').innerText(),'Drip on a Die');
       for (const portrait of [page.locator('.player img'),enemy.locator('img')]) {
         assert.equal(await portrait.evaluate(img => img.decode().then(() => img.naturalWidth > 0)),true);
       }
-      await activate(page,action(page,'inspect','statuses'));
-      assert.ok(!(await page.locator('#inspect').innerText()).includes('Thorns'));
-      await activate(page,action(page,'close-inspect'));
       await activate(page,action(page,'end-turn'));
-      assert.ok(await enemy.locator('.unit-stats [title="Thorns. Deals damage back when hit by an attack."]').count());
+      assert.equal(await page.locator('.dice-tray .status-mark.effect-frozen').count(),1);
       await noHorizontalOverflow(page);
-      await capture(page,'mud-skipper-' + width);
+      await capture(page,'gutter-kite-' + width);
       await page.close();
     }
   }
 
   {
-    const {seed,tile,wait} = fightFixture('Block', (enemy,move) => move.block);
+    const {seed,game,tile,wait} = fightFixture('Block',(enemy,move) => move.block);
     const page = await open(seed,320,568);
     await activate(page,action(page,'explore',tile.id));
     for (let turn = 0; turn < wait; turn++) await activate(page,action(page,'end-turn'));
-    const block = page.locator('[data-intent="block"]').first();
-    assert.equal(await block.innerText(),'');
-    assert.equal(await block.getAttribute('title'),'Block');
-    const description = await block.locator('xpath=ancestor::button').getAttribute('aria-description');
-    assert.match(description,/(^|\. )Block(\.|$)/);
+    const candidate = game.battle.enemies.find(enemy => enemyIntent(enemy,game.battle).block);
+    const amount = enemyIntent(candidate,game.battle).block;
+    const enemy = action(page,'target',candidate.id);
+    const block = enemy.locator('[data-intent="block"]');
+    assert.equal(await block.innerText(),String(amount));
+    assert.equal(await block.getAttribute('title'),'Gain ' + amount + ' Block');
+    assert.match(await enemy.getAttribute('aria-description'),new RegExp('Gain ' + amount + ' Block'));
+    await activate(page,action(page,'end-turn'));
+    assert.equal(await enemy.locator('.unit-stats [title="Block"] b').innerText(),String(amount));
     await noHorizontalOverflow(page);
+    await capture(page,'eldritch-block-320');
     await page.close();
   }
 
@@ -485,13 +492,12 @@ try {
   }
 
   for (const [width,height] of [[1280,720],[390,844]]) {
-    const page = await open('archetype-check-1805',width,height);
+    const page = await open('archetype-check-1805',width,height,'knight','parish-blind-wading');
     await buyCard(page,'1,-1','1,-2','boulder');
     await activate(page,action(page,'explore','1,0'));
-    for (let turn = 0; turn < 2; turn++) await activate(page,action(page,'end-turn'));
     const diceStatus = page.locator('[data-intent="dice-status"]').first();
     assert.equal(await diceStatus.innerText(),'');
-    assert.equal(await diceStatus.getAttribute('title'),'Dice status');
+    assert.equal(await diceStatus.getAttribute('title'),'Blind on 1 die next turn');
     assert.ok((await diceStatus.locator('.glyph').boundingBox()).width >= 20);
     await activate(page,action(page,'end-turn'));
     const boulder = page.locator('[data-hand]').filter({has:page.getByText('Pocket Boulder',{exact:true})});
@@ -557,11 +563,12 @@ try {
   }
 
   {
-    const {seed,game,tile,wait} = fightFixture('Stunned', (enemy,move) => move.status?.id === 'stunned');
-    const phone = await open(seed,390,844);
+    const opening = 'parish-seal-and-sluice';
+    const {seed,game,tile,wait} = fightFixture('Stunned',(enemy,move) => move.status?.id === 'stunned',opening);
+    const phone = await open(seed,390,844,'knight',opening);
     await action(phone,'explore',tile.id).tap();
     for (let turn = 0; turn < wait; turn++) await action(phone,'end-turn').tap();
-    assert.equal(await phone.locator('[data-intent="card-status"]').first().getAttribute('title'),'Card status');
+    assert.equal(await phone.locator('[data-intent="card-status"]').first().getAttribute('title'),'Stunned on 1 card next turn');
     await action(phone,'end-turn').tap();
     game.endTurn();
     const index = game.battle.hand.findIndex(card => card.statuses.includes('stunned'));
@@ -707,7 +714,7 @@ try {
   }
 
   for (const config of [
-    {seed:'archetype-check-84',character:'knight',key:'whirlwind',event:'0,-1',shop:'-1,-1',fight:'1,0',width:1280,height:720},
+    {seed:'browser-whirlwind-152',character:'knight',key:'whirlwind',event:'1,0',shop:'2,-1',fight:'3,-1',width:1280,height:720},
     {...warriorAnvilFight(),character:'warrior',width:390,height:844},
   ]) {
     const {seed,character,key,event,shop,fight,width,height} = config;
