@@ -10,7 +10,8 @@ const GOLD = {normal:[10,20], elite:[25,35], event:[10,20]};
 const CARD_PRICES = {common:50, uncommon:75, rare:150};
 const RELIC_PRICES = {common:175, uncommon:225, rare:275};
 const RELIC_ODDS = {elite:[55,85], shop:[55,85]};
-const BOSS_RELICS = ['emberCore','forgeCore'];
+// Keep the effect of these relics on runs that already have them.
+const OPENING_DIE_RELICS = ['emberCore','forgeCore'];
 const ENEMY_HEALTH_SCALE = 1.3;
 const ENEMY_ATTACK_SCALE = 1.12;
 const ENEMY_ATTACK_BOOST = 1.25;
@@ -164,7 +165,7 @@ export class Game {
   get act() { return actAt(this.map.turn + Number(this.phase === 'map')); }
   get bossDeadline() { return this.phase === 'battle' && this.battle.kind === 'boss' ? this.map.turn : nextBoss(this.map); }
   get bossReady() { return this.phase === 'map' && bossDue(this.map); }
-  get openingDice() { return 3 + BOSS_RELICS.filter(key => this.has(key)).length; }
+  get openingDice() { return 3 + OPENING_DIE_RELICS.filter(key => this.has(key)).length; }
 
   bagDraw(stream) {
     if (!stream.bag.length) {
@@ -1576,7 +1577,6 @@ export class Game {
         return true;
       }
       this.heal(this.maxHp);
-      this.rewardRelic = BOSS_RELICS[actAt(this.map.turn)-1];
       this.rewardCards = this.reward('normal','rare');
     } else {
       const [min,max] = GOLD[kind];

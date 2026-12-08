@@ -65,15 +65,14 @@ test('one board spans three waves and three boss turns, with four easy fights pe
       bosses.push(board.turn);
       assert.equal(board.last,position);
       assert.ok(board.tiles.every(tile => tile.chest === undefined));
-      assert.equal(game.openingDice,game.act+2);
+      assert.equal(game.openingDice,3);
       game.hp = 3;
       finishFight(game);
       if (board.turn < 48) {
         assert.equal(game.hp,game.maxHp);
-        assert.equal(game.openingDice,game.act+2);
-        assert.ok(game.takeRewardRelic());
+        assert.equal(game.openingDice,3);
+        assert.equal(game.rewardRelic,undefined);
         assert.equal(game.takeRewardRelic(),false);
-        assert.equal(game.openingDice,game.act+3);
         assert.equal(game.rewardCards.length,3);
         assert.ok(game.rewardCards.every(key => cards[key].rarity === 'rare'));
       }
