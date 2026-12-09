@@ -255,7 +255,8 @@ function intentView(move) {
   const details = move.label ? intentDetails(move) : {};
   if (move.damage !== undefined) {
     const value = move.damage + (move.times ? '×' + move.times : '');
-    const label = 'Attack ' + move.damage + (move.times ? ' × ' + move.times : '');
+    const label = 'Attack ' + move.damage + (move.times ? ' × ' + move.times : '') +
+      (move.pressure ? '. ' + move.pressure.text : '');
     badges.push(['attack',label,'blade','harm',value]);
   }
   const kinds = enemyIntentKinds(move);
@@ -265,8 +266,7 @@ function intentView(move) {
   }
   if (move.wait) badges.push(['wait',move.wait,'question','ward',move.wait]);
   return {
-    description: [move.label,...badges.map(([,label]) => label),move.pressure?.text].filter(Boolean).join('. '),
-    note:[move.label,move.pressure?.text].filter(Boolean).join(' · '),
+    description: badges.map(([, label]) => label).join('. '),
     markup: badges.map(([kind,label,glyph,color,value]) =>
       '<span class="stat ' + color + '" data-intent="' + kind + '" title="' + label + '">' +
       icon(glyph) + (value ? '<b>' + value + '</b>' : '') + '</span>').join(''),
@@ -294,7 +294,8 @@ function enemyUnit(enemy, animate) {
   return '<button class="unit enemy ' + enemy.key + (targeted ? ' targeted' : '') + (dead ? ' fallen' : '') +
     (animate && battle.hit.includes(enemy.id) ? ' hit' : '') + '" data-action="target" data-value="' + enemy.id +
     '" aria-label="Target ' + name + '" aria-description="' + intent.description +
-    '" aria-pressed="' + targeted + '"' + disabled(dead) + '><span class="intent" aria-hidden="true">' + intent.markup + (intent.note ? '<span class="intent-note">' + intent.note + '</span>' : '') + '</span>' +
+    '" aria-pressed="' + targeted + '"' + disabled(dead) + '><span class="intent" aria-hidden="true">' +
+    intent.markup + '</span>' +
     '<span class="sprite">' + portrait(enemy.key) + '</span><span class="unit-name">' + name + '</span>' +
     healthBar(enemy.hp,enemy.maxHp,'Enemy') + '<span class="unit-stats">' +
     (enemy.block ? stat('Block',enemy.block,'shield','ward') : '') +

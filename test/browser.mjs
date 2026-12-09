@@ -376,8 +376,10 @@ try {
     await action(page,'explore',tile.id).tap();
     for (let turn = 0; turn < wait; turn++) await action(page,'end-turn').tap();
     const enemy = page.getByRole('button',{name:'Target Silt Shoe'});
-    assert.equal(await enemy.locator('[data-intent="attack"]').innerText(),'6');
-    assert.match(await enemy.getAttribute('aria-description'),/Attack 6\. \+3 damage per hit if you leave a loose die unused/);
+    assert.equal(await enemy.locator('.intent').innerText(),'6');
+    const description = 'Attack 6. +3 damage per hit if you leave a loose die unused';
+    assert.equal(await enemy.locator('[data-intent="attack"]').getAttribute('title'),description);
+    assert.equal(await enemy.getAttribute('aria-description'),description);
     const health = page.locator('.player .unit-health');
     await action(page,'end-turn').tap();
     assert.equal(Number(await health.getAttribute('aria-valuenow')),game.hp - 6);
@@ -395,9 +397,9 @@ try {
       await activate(page,action(page,'explore',tile.id));
       for (let turn = 0; turn < wait; turn++) await activate(page,action(page,'end-turn'));
       const enemy = page.getByRole('button',{name:'Target Gutter Kite'});
-      assert.equal(await enemy.getAttribute('aria-description'),'Drip on a Die. Frozen on 1 die next turn');
+      assert.equal(await enemy.getAttribute('aria-description'),'Frozen on 1 die next turn');
       assert.equal(await enemy.locator('[data-intent="dice-status"]').getAttribute('title'),'Frozen on 1 die next turn');
-      assert.equal(await enemy.locator('.intent-note').innerText(),'Drip on a Die');
+      assert.equal(await enemy.locator('.intent').innerText(),'');
       for (const portrait of [page.locator('.player img'),enemy.locator('img')]) {
         assert.equal(await portrait.evaluate(img => img.decode().then(() => img.naturalWidth > 0)),true);
       }
