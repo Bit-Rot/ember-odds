@@ -20,7 +20,7 @@ Reloading or choosing **Reset run** in the game menu returns to character select
 - Bosses take turns 16, 32, and 48. Entering a boss fight clears unclaimed treasure and keeps your map position. The first two victories heal you fully and offer a rare card from three choices. The final boss ends the campaign.
 - The first four normal fights per act use the easy bag. Subsequent normal fights use the hard bag. Elites and event fights leave that count alone. See the [encounter design brief](docs/eldritch-design.md).
 - The Flooded Parish, Archive of Impossible Witnesses, and Shore of the Absent Moon each have their own encounter pools. The [Eldritch catalogue](docs/eldritch-encounters.md) covers all 115 foes and 90 fights, including boss phases, support units, and optional event fights.
-- Each new foe uses its authored HP and attack values. During combat, the intent reflects current buffs, debuffs, and conditions such as unspent dice or surviving enemy Block.
+- Each new foe uses its authored HP and attack values. Its intent reflects current buffs and debuffs, including the temporary Strength some enemies gain when you reroll.
 
 ## Rewards and shops
 
@@ -45,9 +45,10 @@ The AI compares short sequences of legal plays. It checks for a finishing combin
 ## Combat statuses
 
 Enemy intents show attack damage, hit count, and Block amounts. Icons identify buffs,
-debuffs, and whether an upcoming status affects cards or dice. The attack tooltip
-explains conditional damage. Active effects show their details on the affected unit,
-card, or die.
+debuffs, and whether an upcoming status affects cards or dice. Enemies with
+**Strength on Reroll** gain 2 Strength per die you reroll. **Lose Strength** tracks
+how much Strength they lose after their turn. Active effects show their details on
+the affected unit, card, or die.
 
 Enemy status intents apply on the next player turn. **Cursed** can fizzle a cast, **Card Burn** costs 2 HP on play, and **Stunned** takes a die to unlock. **Frozen** turns the highest rolled dice into visible ones. **Blind** hides pips and spends the die and card immediately when the socket rule fails. **Die Burn** costs 2 HP when committed. **Ghost** gives that card copy Exhaust for the rest of combat, including after a reshuffle. Rerolls clear Frozen and retain other die statuses.
 

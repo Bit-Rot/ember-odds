@@ -370,22 +370,46 @@ try {
   }
 
   {
-    const {seed,game,tile,wait} = fightFixture('unused dice pressure',
-      (enemy,move) => enemy.key === 'parish-siltshoe' && move.pressure?.active);
+    const {seed,game,tile,wait} = fightFixture('Silt Shoe attack',
+      (enemy,move) => enemy.key === 'parish-siltshoe' && move.damage === 3);
     const page = await open(seed,390,844);
     await action(page,'explore',tile.id).tap();
     for (let turn = 0; turn < wait; turn++) await action(page,'end-turn').tap();
     const enemy = page.getByRole('button',{name:'Target Silt Shoe'});
-    assert.equal(await enemy.locator('.intent').innerText(),'6');
-    const description = 'Attack 6. +3 damage per hit if you leave a loose die unused';
+    assert.equal(await enemy.locator('.intent').innerText(),'3');
+    const description = 'Attack 3';
     assert.equal(await enemy.locator('[data-intent="attack"]').getAttribute('title'),description);
     assert.equal(await enemy.getAttribute('aria-description'),description);
     const health = page.locator('.player .unit-health');
     await action(page,'end-turn').tap();
-    assert.equal(Number(await health.getAttribute('aria-valuenow')),game.hp - 6);
+    assert.equal(Number(await health.getAttribute('aria-valuenow')),game.hp - 3);
     await noHorizontalOverflow(page);
     await page.close();
   }
+  {
+    const opening = 'parish-plumb-line';
+    const {seed,tile} = fightFixture('Brine Pendulum reroll',
+      (enemy,move) => enemy.key === 'parish-brinependulum' && move.damage === 4,opening);
+    const page = await open(seed,390,844,'warrior',opening);
+    await action(page,'explore',tile.id).tap();
+    const enemy = page.getByRole('button',{name:'Target Brine Pendulum'});
+    const intent = enemy.locator('.intent');
+    const strength = enemy.locator('[aria-label="Strength 2"]');
+    const loss = enemy.locator('[aria-label="Lose Strength 2"]');
+    assert.equal(await intent.innerText(),'4');
+    assert.ok(await enemy.locator('[aria-label="Strength on Reroll 2"]').isVisible());
+    await page.locator('.dice-tray [data-die]').first().tap();
+    await action(page,'reroll').tap();
+    assert.ok(await strength.isVisible());
+    assert.ok(await loss.isVisible());
+    assert.equal(await intent.innerText(),'6');
+    await action(page,'end-turn').tap();
+    assert.equal(await strength.count(),0);
+    assert.equal(await loss.count(),0);
+    await noHorizontalOverflow(page);
+    await page.close();
+  }
+
   {
     const {seed,tile,wait} = fightFixture('Gutter Kite Frozen',
       (enemy,move) => enemy.key === 'parish-gutterkite' && move.status?.id === 'frozen');

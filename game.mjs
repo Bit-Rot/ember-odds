@@ -4,7 +4,7 @@ import {encounterPools, encounters, enemyHealth, foes} from './encounters.mjs';
 import {eldritchFoes} from './eldritch-catalogue.mjs';
 import {ordinaryRelics, relics} from './relics.mjs';
 import {statuses} from './statuses.mjs';
-import {advanceMove, encounterPressure, initializeMove, playerPowers} from './enemy-rules.mjs';
+import {advanceMove, initializeMove, playerPowers} from './enemy-rules.mjs';
 
 const TABLES = {normal:[3,37], elite:[10,40], event:[3,34]};
 const GOLD = {normal:[10,20], elite:[25,35], event:[10,20]};
@@ -94,8 +94,7 @@ export function enemyIntent(enemy,battle) {
   const previousDamage = Math.round((move.damage ?? 0) * ENEMY_ATTACK_SCALE);
   const baseDamage = Object.hasOwn(eldritchFoes,enemy.key) ? move.damage ?? 0 :
     Math.round(previousDamage * ENEMY_ATTACK_BOOST);
-  const pressure = encounterPressure(move,enemy,battle);
-  const attack = scaled(baseDamage,enemy.strength + bonus + (pressure?.active ? pressure.bonus : 0),enemy.weak);
+  const attack = scaled(baseDamage,enemy.strength + bonus,enemy.weak);
   const damage = move.damage === undefined ? undefined :
     Math.max(0,Math.floor(attack * vulnerable * flank) - (battle?.reduce ?? 0)) +
       (battle?.afflictions.tainted ?? 0);
@@ -103,7 +102,6 @@ export function enemyIntent(enemy,battle) {
     ...intent,
     ...(available ? {summon} : {}),
     ...(move.block ? {block:move.block + (enemy.dexterity ?? 0)} : {}),
-    ...(pressure ? {pressure} : {}),
     ...(move.status && intensity ? {status:{...move.status,count:Math.min(3,move.status.count + intensity)}} : {}),
     ...(move.rampHits ? {times:move.times + enemy.history.filter(id => id === move.id).length} : {}),
     damage,
@@ -561,6 +559,12 @@ export class Game {
     battle.line = 'Rerolled a die';
     battle.rerolls--;
     battle.rerollsUsed = (battle.rerollsUsed ?? 0) + 1;
+    for (const enemy of battle.enemies) {
+      const {strengthOnReroll,loseStrength = 0} = enemy.powers;
+      if (enemy.hp <= 0 || !strengthOnReroll) continue;
+      enemy.strength += strengthOnReroll;
+      enemy.powers.loseStrength = loseStrength + strengthOnReroll;
+    }
     battle.tempStrength += battle.powers.calculus;
     const replacement = this.addDie(Math.max(d6(this.rng),battle.rerollFloor ?? 0),
       die.statuses.filter(id => id !== 'frozen'));
@@ -1535,6 +1539,10 @@ export class Game {
     for (const enemy of [...battle.enemies]) {
       if (this.hp <= 0) break;
       this.enemyTurn(enemy,allyBlocks);
+      if (enemy.powers.loseStrength) {
+        enemy.strength -= enemy.powers.loseStrength;
+        delete enemy.powers.loseStrength;
+      }
     }
     for (const [enemy,block] of allyBlocks) {
       if (enemy.hp > 0) enemy.block += block;

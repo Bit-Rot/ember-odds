@@ -191,7 +191,7 @@ test('the Crucible revives before it attacks and adds a hit to each intermediate
   assert.equal(enemyIntent(enemy).id,'PHASE3_LACERATE');
 });
 
-test('Shutter Mussel gains its forecast Block and loses its attack bonus when the player breaks it', () => {
+test('Shutter Mussel gains its forecast Block and its attack stays at base damage', () => {
   const game = start('parish-locked-windows');
   const {battle} = game;
   const [enemy] = battle.enemies;
@@ -200,13 +200,11 @@ test('Shutter Mussel gains its forecast Block and loses its attack bonus when th
   assert.equal(enemyIntent(enemy,battle).block,8);
   assert.ok(game.endTurn());
   assert.equal(enemy.block,8);
-  assert.equal(enemyIntent(enemy,battle).damage,9);
-  assert.equal(enemyIntent(enemy,battle).pressure.active,true);
+  assert.equal(enemyIntent(enemy,battle).damage,6);
   game.damageEnemy(enemy,8);
   assert.equal(enemy.hp,hp);
   assert.equal(enemy.block,0);
   assert.equal(enemyIntent(enemy,battle).damage,6);
-  assert.equal(enemyIntent(enemy,battle).pressure.active,false);
   const playerHp = game.hp;
   assert.ok(game.endTurn());
   assert.equal(playerHp - game.hp,6);
@@ -228,15 +226,45 @@ test('Latch Newt protects a later-acting ally for the next player turn', () => {
   assert.equal(reedpin.block,0);
 });
 
-test('Brine Pendulum reads current-turn rerolls when forecasting and resolving damage', () => {
+test('Silt Shoe attacks for base damage with a full tray of unused dice', () => {
+  const game = start('parish-lost-clog');
+  const {battle} = game;
+  const [enemy] = battle.enemies;
+  assert.equal(battle.dice.length,3);
+  assert.equal(enemyIntent(enemy,battle).damage,3);
+  const hp = game.hp;
+  game.endTurn();
+  assert.equal(hp - game.hp,3);
+});
+
+test('rerolls stack Strength and matching loss through the enemy turn', () => {
   const game = start('parish-plumb-line');
   const {battle} = game;
   const [enemy] = battle.enemies;
-  game.endTurn();
-  assert.equal(enemyIntent(enemy,battle).damage,6);
+  enemy.strength = 3;
+  battle.rerolls = 2;
+  assert.equal(enemyIntent(enemy,battle).damage,7);
+  assert.equal(game.reroll(-1),false);
+  assert.equal(enemy.strength,3);
   assert.ok(game.reroll(battle.dice[0].id));
-  assert.equal(enemyIntent(enemy,battle).damage,9);
+  assert.equal(enemy.strength,5);
+  assert.equal(enemy.powers.loseStrength,2);
+  assert.ok(game.reroll(battle.dice[0].id));
+  assert.equal(enemy.strength,7);
+  assert.equal(enemy.powers.loseStrength,4);
+  assert.equal(enemyIntent(enemy,battle).damage,11);
   const hp = game.hp;
   game.endTurn();
-  assert.equal(hp - game.hp,9);
+  assert.equal(hp - game.hp,11);
+  assert.equal(enemy.strength,3);
+  assert.equal(enemy.powers.loseStrength,undefined);
+  assert.equal(enemyIntent(enemy,battle).damage,9);
+
+  game.endTurn();
+  assert.equal(enemyIntent(enemy,battle).block,3);
+  assert.ok(game.reroll(battle.dice[0].id));
+  game.endTurn();
+  assert.equal(enemy.block,3);
+  assert.equal(enemy.strength,3);
+  assert.equal(enemy.powers.loseStrength,undefined);
 });

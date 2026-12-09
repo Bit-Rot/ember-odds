@@ -58,7 +58,7 @@ export const eldritchFoes = {
     name: "Silt Shoe",
     hp: [24, 26],
     moves: [
-      {"label": "Sweep Up the Loose Die", "damage": 3, "conditional": {"kind": "unused", "bonus": 3}},
+      {"label": "Sweep the Step", "damage": 3},
       {"label": "Stomp the Paving", "damage": 4},
       {"label": "Sink the Heel", "block": 2},
     ],
@@ -68,16 +68,17 @@ export const eldritchFoes = {
     hp: [29, 32],
     moves: [
       {"label": "Close the Shutters", "block": 8},
-      {"label": "Ram with the Shutters", "damage": 6, "conditional": {"kind": "guarded", "bonus": 3}},
+      {"label": "Ram with the Shutters", "damage": 6},
       {"label": "Scrape Bare Stone", "damage": 5},
     ],
   },
   "parish-brinependulum": {
     name: "Brine Pendulum",
     hp: [30, 33],
+    powers: {"strengthOnReroll": 2},
     moves: [
       {"label": "Mark the Floor", "damage": 4},
-      {"label": "Follow the Reroll", "damage": 6, "conditional": {"kind": "rerolled", "bonus": 3}},
+      {"label": "Trace the Arc", "damage": 6},
       {"label": "Hang at Rest", "block": 3},
     ],
   },
@@ -259,7 +260,7 @@ export const eldritchFoes = {
     moves: [
       {"label": "Nudge the Flywheel", "damage": 4},
       {"label": "Ice One Die", "status": {"id": "frozen", "count": 1}},
-      {"label": "Screw Down on Loose Dice", "damage": 9, "conditional": {"kind": "unused", "bonus": 3}},
+      {"label": "Screw Down the Grate", "damage": 9},
       {"label": "Turn the Drain Screw Back", "damage": 3},
     ],
   },
@@ -280,7 +281,7 @@ export const eldritchFoes = {
     phase: "parish-vestryclapper",
     moves: [
       {"label": "Swing the Bell Mouth Shut", "block": 6},
-      {"label": "Lunge Behind the Bell", "damage": 8, "conditional": {"kind": "guarded", "bonus": 4}},
+      {"label": "Lunge Behind the Bell", "damage": 8},
       {"label": "Groan at the Hinge", "damage": 3},
       {"label": "Tuck Under the Frame", "block": 3},
     ],
@@ -321,7 +322,7 @@ export const eldritchFoes = {
     phase: "parish-cisternwick",
     moves: [
       {"label": "Frost the Intake", "status": {"id": "frozen", "count": 1}},
-      {"label": "Suck In Loose Dice", "damage": 7, "conditional": {"kind": "unused", "bonus": 3}},
+      {"label": "Draw the Brine", "damage": 7},
       {"label": "Spill across the Steps", "damage": 4},
       {"label": "Shut the Drain Gate", "block": 4},
     ],
@@ -331,7 +332,7 @@ export const eldritchFoes = {
     hp: [39, 43],
     moves: [
       {"label": "Heat One Die", "damage": 3, "status": {"id": "dieBurn", "count": 1}},
-      {"label": "Draw Loose Dice to Flame", "damage": 11, "conditional": {"kind": "unused", "bonus": 4}},
+      {"label": "Draw the Flame", "damage": 11},
       {"label": "Settle under Copper", "block": 4},
       {"label": "Spatter Hot Brine", "damage": 5},
     ],
@@ -432,7 +433,7 @@ export const eldritchFoes = {
     hp: [24, 26],
     moves: [
       {"label": "Knock on the Rule", "damage": 3},
-      {"label": "Fine the Spare", "damage": 5, "conditional": {"kind": "unused", "bonus": 3}},
+      {"label": "Fine the Spare", "damage": 5},
       {"label": "Tuck the Knuckles", "block": 3},
     ],
   },
@@ -457,8 +458,9 @@ export const eldritchFoes = {
   "archive-cross-indexer": {
     name: "Cross-Indexer",
     hp: [43, 47],
+    powers: {"strengthOnReroll": 2},
     moves: [
-      {"label": "Charge for a Return", "damage": 3, "conditional": {"kind": "rerolled", "bonus": 3}},
+      {"label": "Charge for a Return", "damage": 3},
       {"label": "Close the Drawers", "block": 5},
       {"label": "Reverse the Drawers", "damage": 10},
       {"label": "Tap the Lever", "damage": 4},
@@ -595,7 +597,7 @@ export const eldritchFoes = {
     hp: [29, 32],
     moves: [
       {"label": "Heat One Die", "status": {"id": "dieBurn", "count": 1}},
-      {"label": "Charge the Remainder", "damage": 5, "conditional": {"kind": "unused", "bonus": 2}},
+      {"label": "Charge the Remainder", "damage": 5},
       {"label": "Swipe the Seal", "damage": 4},
     ],
   },
@@ -625,7 +627,7 @@ export const eldritchFoes = {
     moves: [
       {"label": "Agree on One", "status": {"id": "frozen", "count": 1}},
       {"label": "Answer in Pairs", "damage": 4, "times": 2},
-      {"label": "Demand the Spare", "damage": 4, "conditional": {"kind": "unused", "bonus": 3}},
+      {"label": "Demand the Spare", "damage": 4},
       {"label": "Press the Copies", "block": 6},
     ],
   },
@@ -695,11 +697,12 @@ export const eldritchFoes = {
   "archive-no-date-witness": {
     name: "No-Date Witness",
     hp: [45, 49],
+    powers: {"strengthOnReroll": 2},
     phase: "archive-future-deposition",
     moves: [
-      {"label": "Count the Loose Date", "damage": 5, "conditional": {"kind": "unused", "bonus": 3}},
+      {"label": "Count the Date", "damage": 5},
       {"label": "Amend the Margin", "effects": [["heal", 5]]},
-      {"label": "Challenge the Revision", "damage": 11, "conditional": {"kind": "rerolled", "bonus": 4}},
+      {"label": "Challenge the Revision", "damage": 11},
       {"label": "Read the Date Aloud", "damage": 4},
     ],
   },
@@ -709,7 +712,7 @@ export const eldritchFoes = {
     moves: [
       {"label": "Keep the Difference", "block": 7},
       {"label": "File a Ghost", "damage": 4, "status": {"id": "ghost", "count": 1}},
-      {"label": "Collect the Spare", "damage": 13, "conditional": {"kind": "unused", "bonus": 4}},
+      {"label": "Collect the Spare", "damage": 13},
       {"label": "Unbind This Date", "damage": 4},
     ],
   },
@@ -748,7 +751,7 @@ export const eldritchFoes = {
     moves: [
       {"label": "Vent Rime", "damage": 5, "status": {"id": "frozen", "count": 1}},
       {"label": "Pulse Brine", "damage": 6},
-      {"label": "Draw the Dregs", "damage": 7, "conditional": {"kind": "unused", "bonus": 3}},
+      {"label": "Draw the Dregs", "damage": 7},
       {"label": "Drain Away", "damage": 4},
     ],
   },
@@ -829,7 +832,7 @@ export const eldritchFoes = {
     hp: [38, 42],
     moves: [
       {"label": "Crust the Seam", "block": 9},
-      {"label": "Shut the Gate", "damage": 8, "conditional": {"kind": "guarded", "bonus": 5}},
+      {"label": "Shut the Gate", "damage": 8},
       {"label": "Shed the Crust", "damage": 5},
       {"label": "Swing the Lintel", "damage": 9},
     ],
@@ -837,10 +840,11 @@ export const eldritchFoes = {
   "moon-tide-compass": {
     name: "Tide Compass",
     hp: [55, 61],
+    powers: {"strengthOnReroll": 2},
     moves: [
       {"label": "Point Offshore", "damage": 7},
       {"label": "Cast the Shadow", "damage": 4, "status": {"id": "blind", "count": 1}},
-      {"label": "Follow the Turn", "damage": 10, "conditional": {"kind": "rerolled", "bonus": 5}},
+      {"label": "Follow the Turn", "damage": 10},
       {"label": "Take the Bearing", "block": 7},
     ],
   },
@@ -900,7 +904,7 @@ export const eldritchFoes = {
     name: "Hollow Sifter",
     hp: [31, 35],
     moves: [
-      {"label": "Rake the Strays", "damage": 5, "conditional": {"kind": "unused", "bonus": 4}},
+      {"label": "Rake the Strays", "damage": 5},
       {"label": "Sift Black Salt", "effects": [["allyStrength", 1]]},
       {"label": "Sweep with the Fork", "damage": 7},
     ],
@@ -1009,7 +1013,7 @@ export const eldritchFoes = {
     moves: [
       {"label": "Draw Back the Surf", "damage": 7},
       {"label": "Rime the Cut", "damage": 6, "status": {"id": "frozen", "count": 1}},
-      {"label": "Take the Stragglers", "damage": 15, "conditional": {"kind": "unused", "bonus": 6}},
+      {"label": "Take the Stragglers", "damage": 15},
       {"label": "Salt the Cut", "block": 5},
       {"label": "Slop Ashore", "damage": 7},
     ],
@@ -1050,7 +1054,7 @@ export const eldritchFoes = {
     phase: "moon-hinge-unpinned",
     moves: [
       {"label": "Seat the Pin", "block": 12},
-      {"label": "Close the Harbor", "damage": 11, "conditional": {"kind": "guarded", "bonus": 8}},
+      {"label": "Close the Harbor", "damage": 11},
       {"label": "Swing Free", "damage": 4},
       {"label": "Rack the Slabs", "damage": 7},
     ],
@@ -1069,10 +1073,11 @@ export const eldritchFoes = {
   "moon-tide-loom": {
     name: "Tide Loom",
     hp: [55, 62],
+    powers: {"strengthOnReroll": 2},
     phase: "moon-loom-unspooled",
     moves: [
       {"label": "Shade One Face", "damage": 5, "status": {"id": "blind", "count": 1}},
-      {"label": "Count the Turn", "damage": 12, "conditional": {"kind": "rerolled", "bonus": 7}},
+      {"label": "Count the Turn", "damage": 12},
       {"label": "Let the Shuttle Fall", "damage": 4},
       {"label": "Brace the Ribs", "block": 6},
     ],
@@ -1082,7 +1087,7 @@ export const eldritchFoes = {
     hp: [62, 70],
     moves: [
       {"label": "Pass the Hollow Thread", "damage": 5, "status": {"id": "ghost", "count": 1}},
-      {"label": "Pull Every End", "damage": 13, "conditional": {"kind": "unused", "bonus": 8}},
+      {"label": "Pull Every End", "damage": 13},
       {"label": "Slack the Selvedge", "damage": 4},
       {"label": "Tie the Fringe", "block": 5},
     ],

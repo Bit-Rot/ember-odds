@@ -20,6 +20,8 @@ export const enemyPowers = {
   reattach:['Reattach','Returns after two enemy turns while another segment survives.'],
   illusion:['Illusion','Reappears on the next enemy turn while its summoner survives.'],
   ritual:['Ritual','Gains Strength at the end of its turn.'],
+  strengthOnReroll:['Strength on Reroll','Gains 2 Strength each time you reroll a die. This Strength lasts through its next turn.'],
+  loseStrength:['Lose Strength','Loses this much Strength at the end of its turn.','hex'],
   capHit:['Chitin','Caps each instance of damage or HP loss.'],
   skittish:['Skittish','Gains Block when first attacked each turn.'],
   slippery:['Slippery','The next HP losses are reduced to 1.'],
@@ -75,19 +77,6 @@ const effectIntentKinds = {
   clearSoar:null,
   detonate:'detonate', escape:'escape',
 };
-
-const pressureConditions = {
-  guarded: {text:'if this enemy keeps any Block', active:enemy => enemy.block > 0},
-  rerolled: {text:'if you rerolled a die this turn', active:(_,battle) => (battle?.rerollsUsed ?? 0) > 0},
-  unused: {text:'if you leave a loose die unused', active:(_,battle) => (battle?.dice.length ?? 0) > 0},
-};
-
-export function encounterPressure(move,enemy,battle) {
-  if (!move.conditional) return undefined;
-  const {kind,bonus} = move.conditional;
-  const {text,active} = pressureConditions[kind];
-  return {bonus, text:'+' + bonus + ' damage per hit ' + text, active:active(enemy,battle)};
-}
 
 export function intentDetails(move) {
   const groups = {};

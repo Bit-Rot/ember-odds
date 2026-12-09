@@ -233,8 +233,8 @@ function stat(label, value, glyph, color = '', description = label) {
 
 function powerStats(powers,guide,color) {
   return Object.entries(powers).filter(([key,amount]) => amount && guide[key]).map(([key,amount]) => {
-    const [label,description] = guide[key];
-    return stat(label,label + (amount === 1 ? '' : ' ' + amount),'spark',color,label + '. ' + description);
+    const [label,description,badgeColor = color] = guide[key];
+    return stat(label,label + (amount === 1 ? '' : ' ' + amount),'spark',badgeColor,label + '. ' + description);
   }).join('');
 }
 
@@ -255,8 +255,7 @@ function intentView(move) {
   const details = move.label ? intentDetails(move) : {};
   if (move.damage !== undefined) {
     const value = move.damage + (move.times ? '×' + move.times : '');
-    const label = 'Attack ' + move.damage + (move.times ? ' × ' + move.times : '') +
-      (move.pressure ? '. ' + move.pressure.text : '');
+    const label = 'Attack ' + move.damage + (move.times ? ' × ' + move.times : '');
     badges.push(['attack',label,'blade','harm',value]);
   }
   const kinds = enemyIntentKinds(move);

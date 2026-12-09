@@ -163,8 +163,7 @@ function battleObservation(game) {
         id:enemy.id, key:enemy.key, hp:enemy.hp, maxHp:enemy.maxHp, block:enemy.block, strength:enemy.strength,
         weak:enemy.weak, vulnerable:enemy.vulnerable, poison:enemy.poison, powers:enemy.powers,
         intent:{damage:move.damage, hits:move.times, kinds:[...enemyIntentKinds(move)], wait:move.wait,
-          ...(move.label ? {label:move.label, block:move.block, status:move.status, details:intentDetails(move),
-            pressure:move.pressure} : {})},
+          ...(move.label ? {label:move.label, block:move.block, status:move.status, details:intentDetails(move)} : {})},
       };
     }),
     hand:battle.hand.map(card => {
