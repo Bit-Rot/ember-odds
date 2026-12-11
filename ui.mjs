@@ -35,6 +35,8 @@ const galleryUpgrades = document.querySelector('#gallery-upgrades');
 const galleryCards = document.querySelector('#gallery-cards');
 const say = message => { document.querySelector('#announcer').textContent = message; };
 const disabled = condition => condition ? ' disabled' : '';
+const htmlEntities = {'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'};
+const escapeHtml = value => value.replace(/[&<>"]/g,char => htmlEntities[char]);
 
 function button(label, action, value = '', classes = 'button', locked = false, glyph = '', accessible = '') {
   return '<button type="button" class="' + classes + '" data-action="' + action +
@@ -288,7 +290,7 @@ function enemyUnit(enemy, animate) {
   const dead = enemy.hp <= 0;
   const targeted = battle.target === enemy.id;
   const spec = foes[enemy.key];
-  const name = spec.name + (battle.enemies.filter(foe => foe.key === enemy.key).length > 1 ? ' ' + (enemy.id + 1) : '');
+  const name = escapeHtml(spec.name) + (battle.enemies.filter(foe => foe.key === enemy.key).length > 1 ? ' ' + (enemy.id + 1) : '');
   const intent = intentView(enemyIntent(enemy,battle));
   return '<button class="unit enemy ' + enemy.key + (targeted ? ' targeted' : '') + (dead ? ' fallen' : '') +
     (animate && battle.hit.includes(enemy.id) ? ' hit' : '') + '" data-action="target" data-value="' + enemy.id +
@@ -472,7 +474,7 @@ function roomView(phase,animate) {
     case 'battle':
     case 'reward': return combatView(animate);
     case 'event':
-      return screen(game.event.name,offerList(game.event.options.map(([name, details, action]) =>
+      return screen(escapeHtml(game.event.name),offerList(game.event.options.map(([name, details, action]) =>
         offer(name,details,'spark','event',action,!game.canEvent(action)))),'','',game.event.text,'question');
     case 'shop': return shopView();
     case 'choice': {

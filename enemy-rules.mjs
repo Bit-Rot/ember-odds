@@ -20,7 +20,7 @@ export const enemyPowers = {
   reattach:['Reattach','Returns after two enemy turns while another segment survives.'],
   illusion:['Illusion','Reappears on the next enemy turn while its summoner survives.'],
   ritual:['Ritual','Gains Strength at the end of its turn.'],
-  strengthOnReroll:['Strength on Reroll','Gains 2 Strength each time you reroll a die. This Strength lasts through its next turn.'],
+  strengthOnReroll:['Strength on Reroll','Gains this much Strength each time you reroll a die. This Strength lasts through its next turn.'],
   loseStrength:['Lose Strength','Loses this much Strength at the end of its turn.','hex'],
   capHit:['Chitin','Caps each instance of damage or HP loss.'],
   skittish:['Skittish','Gains Block when first attacked each turn.'],

@@ -1,3 +1,4 @@
+// Generated from Ember Lite content/enemies.json by tools/build-enemies.mjs.
 // Original three-act catalogue. Damage and HP use the final, displayed units.
 export const eldritchFoes = {
   "parish-wicklimpet": {

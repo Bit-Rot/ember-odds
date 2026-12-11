@@ -19,7 +19,7 @@ Reloading or choosing **Reset run** in the game menu returns to character select
 - Treasure appears on turns 5, 21, and 37, three to five traversable steps from explored territory. Each wave offers a common relic 80%, 70%, or 60% of the time, respectively. The other rolls favor uncommon relics, with another rarity available when a tier is exhausted.
 - Bosses take turns 16, 32, and 48. Entering a boss fight clears unclaimed treasure and keeps your map position. The first two victories heal you fully and offer a rare card from three choices. The final boss ends the campaign.
 - The first four normal fights per act use the easy bag. Subsequent normal fights use the hard bag. Elites and event fights leave that count alone. See the [encounter design brief](docs/eldritch-design.md).
-- The Flooded Parish, Archive of Impossible Witnesses, and Shore of the Absent Moon each have their own encounter pools. The [Eldritch catalogue](docs/eldritch-encounters.md) covers all 115 foes and 90 fights, including boss phases, support units, and optional event fights.
+- The Flooded Parish, Archive of Impossible Witnesses, and Shore of the Absent Moon each have their own encounter pools. The [Eldritch catalogue](docs/eldritch-encounters.md) describes the original roster, including boss phases, support units, and optional event fights.
 - Each new foe uses its authored HP and attack values. Its intent reflects current buffs and debuffs, including the temporary Strength some enemies gain when you reroll.
 
 ## Rewards and shops
@@ -53,6 +53,13 @@ the affected unit, card, or die.
 Enemy status intents apply on the next player turn. **Cursed** can fizzle a cast, **Card Burn** costs 2 HP on play, and **Stunned** takes a die to unlock. **Frozen** turns the highest rolled dice into visible ones. **Blind** hides pips and spends the die and card immediately when the socket rule fails. **Die Burn** costs 2 HP when committed. **Ghost** gives that card copy Exhaust for the rest of combat, including after a reshuffle. Rerolls clear Frozen and retain other die statuses.
 
 Select or drag a loose die to commit it to a socket. Committed dice stay in the card through End Turn. Only loose dice can be rerolled. Countdown progress applies immediately, and the final die can overspend. A Stackable socket accepts any number of dice of the shown face. Open **Statuses** in combat for the descriptions.
+
+## Edit enemies and encounters
+
+Both games share the editable JSON in Ember Lite. Build the game module with
+Ember Lite's compiler and point its `--output` at this checkout’s
+`eldritch-catalogue.mjs`. Copy any new portraits into `assets`.
+[Enemy source and authoring commands](https://github.com/Bit-Rot/ember-lite#edit-enemies-and-encounters)
 
 ## Validate
 
