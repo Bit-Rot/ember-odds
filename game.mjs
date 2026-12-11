@@ -463,7 +463,7 @@ export class Game {
     battle.lost = 0;
     battle.notice = '';
     battle.line = cards[hand.key].name;
-    if (die.statuses.includes('dieBurn')) this.damagePlayer(2,{piercing:true});
+    if (die.statuses.includes('dieBurn')) this.damagePlayer(2);
     if (this.hp <= 0) {
       this.clearBattleIfDone();
       return true;

@@ -582,7 +582,7 @@ dialog::backdrop { background: #080708c4; backdrop-filter: blur(3px); }
 .icon-button { display: grid; place-items: center; width: 35px; height: 35px; border: 1px solid #825f49; border-radius: 5px; background: #322720; }
 #combat-rewards { width: min(94vw,450px); }
 #reward-heal { margin: 0 0 12px; color: #d7c5a6; }
-#card-reward .upgrade-toggle { margin-bottom: 10px; }
+#card-reward .upgrade-toggle, #inspect .upgrade-toggle { margin-bottom: 10px; }
 #reward-cards .preview-slots { flex-wrap: wrap; }
 @media (max-width: 440px) {
   #reward-cards .card-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }

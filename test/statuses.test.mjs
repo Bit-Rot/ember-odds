@@ -81,6 +81,20 @@ test('card Burn and die Burn trigger on use, and a stun payment spends only the 
   assert.equal(enemy.hp,246);
 });
 
+test('Block absorbs Die Burn, while Card Burn still bypasses Block', () => {
+  for (const [block,remainingBlock,hp] of [[1,0,47],[4,2,48]]) {
+    const {game,battle,index,card} = setup('strike');
+    battle.block = block;
+    card.statuses.push('cardBurn');
+    assert.ok(game.placeDie(game.addDie(4,['dieBurn']).id,index,0));
+    assert.equal(game.hp,hp);
+    assert.equal(battle.block,remainingBlock);
+    assert.ok(game.play(index));
+    assert.equal(game.hp,hp - 2);
+    assert.equal(battle.block,remainingBlock);
+  }
+});
+
 test('Blind fails immediately on a mismatched commit, spending the card and its locked dice', () => {
   const {game,battle,index,card,enemy} = setup('sine-wave');
   const first = game.addDie(2);

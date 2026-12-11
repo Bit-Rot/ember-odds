@@ -334,7 +334,77 @@ async function checkGallery(width,height) {
   await page.close();
 }
 
+async function openSpoils(kind) {
+  const seed = 'claim-' + kind + '-spoils';
+  const model = new Game(seededRandom(seed),'warrior');
+  const reachable = frontier(model.map);
+  const tile = model.map.tiles.find(entry => entry.kind === 'normal' && reachable.has(entry.id));
+  const page = await open(seed,390,844,'warrior');
+  await page.evaluate(async rewardKind => {
+    // Set up a completed fight so this check only exercises the reward controls.
+    const {Game} = await import(new URL('game.mjs',location.href).href);
+    const startBattle = Game.prototype.startBattle;
+    Game.prototype.startBattle = function(key) {
+      if (!startBattle.call(this,key)) return false;
+      this.battle.kind = rewardKind;
+      for (const enemy of this.battle.enemies) enemy.hp = 0;
+      this.clearBattleIfDone();
+      return true;
+    };
+  },kind);
+  await activate(page,action(page,'explore',tile.id));
+  assert.equal(await phase(page),'reward');
+  return page;
+}
+
 try {
+  {
+    const page = await open('deck-preview-upgrades',390,844,'warrior');
+    const showDeck = action(page,'inspect','deck');
+    await activate(page,showDeck);
+    const preview = page.locator('#inspect');
+    const toggle = preview.getByRole('checkbox',{name:'Show upgrades'});
+    const bump = preview.locator('[data-card-key="bump"]');
+    assert.equal(await toggle.isChecked(),false);
+    assert.match(await bump.locator('.card-text').innerText(),/Increase the die by 1/);
+    assert.equal(await bump.locator('sup').count(),0);
+    await activate(page,toggle);
+    assert.match(await bump.locator('.card-text').innerText(),/Increase the die by 2/);
+    assert.equal(await bump.locator('sup').innerText(),'+');
+    await activate(page,toggle);
+    assert.equal(await bump.locator('sup').count(),0);
+    await noHorizontalOverflow(page);
+    await activate(page,action(page,'close-inspect'));
+    await activate(page,showDeck);
+    assert.equal(await toggle.isChecked(),false);
+    assert.equal(await bump.locator('sup').count(),0);
+    await page.close();
+  }
+
+  {
+    const page = await openSpoils('elite');
+    const gold = action(page,'reward-gold');
+    const relic = action(page,'reward-relic');
+    const amount = Number((await gold.innerText()).match(/\d+/)[0]);
+    await activate(page,gold);
+    assert.equal(await gold.count(),0);
+    assert.equal(await page.locator('#hud-stats .gold b').innerText(),String(99 + amount));
+    await activate(page,relic);
+    assert.equal(await relic.count(),0);
+    assert.equal(await page.locator('#hud-stats [data-value="relic"] b').innerText(),'1');
+    await page.close();
+  }
+
+  {
+    const page = await openSpoils('boss');
+    const reward = action(page,'open-reward-cards');
+    await activate(page,reward);
+    await activate(page,page.locator('#card-reward [data-action="reward"]').first());
+    assert.equal(await reward.count(),0);
+    assert.equal(await page.locator('#hud-stats [data-value="deck"] b').innerText(),'11');
+    await page.close();
+  }
+
   {
     const page = await open('disabled-knight',390,844,null);
     const knight = action(page,'character','knight');
