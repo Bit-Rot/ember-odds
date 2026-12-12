@@ -56,9 +56,10 @@ Select or drag a loose die to commit it to a socket. Committed dice stay in the 
 
 ## Edit enemies and encounters
 
-Both games share the editable JSON in Ember Lite. Build the game module with
-Ember Lite's compiler and point its `--output` at this checkout’s
-`eldritch-catalogue.mjs`. Copy any new portraits into `assets`.
+This checkout publishes a [copy of the enemy JSON](content/enemies.json). Edit
+the source in Ember Lite, then run its compiler with `--mirror` and the path to
+this checkout to update the JSON and game module together. Copy any new
+portraits into `assets`.
 [Enemy source and authoring commands](https://github.com/Bit-Rot/ember-lite#edit-enemies-and-encounters)
 
 ## Validate

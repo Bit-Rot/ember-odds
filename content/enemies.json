@@ -1,0 +1,1886 @@
+{
+  "schemaVersion": 1,
+  "enemies": [
+    {
+      "id": "parish-wicklimpet",
+      "name": "Wicklimpet",
+      "hp": [20, 22],
+      "moves": [
+        { "id": "seal-the-wax", "label": "Seal the Wax", "block": 5 },
+        { "id": "peel-and-gouge", "label": "Peel and Gouge", "damage": 5 },
+        { "id": "drag-the-rim", "label": "Drag the Rim", "damage": 3 }
+      ]
+    },
+    {
+      "id": "parish-weirhare",
+      "name": "Weir Hare",
+      "hp": [20, 22],
+      "moves": [
+        { "id": "spring-from-the-step", "label": "Spring from the Step", "damage": 5 },
+        { "id": "fold-the-reed-legs", "label": "Fold the Reed Legs", "block": 2 },
+        { "id": "kick-up-gravel", "label": "Kick Up Gravel", "damage": 5 }
+      ]
+    },
+    {
+      "id": "parish-gutterkite",
+      "name": "Gutter Kite",
+      "hp": [18, 20],
+      "moves": [
+        { "id": "drip-on-a-die", "label": "Drip on a Die", "status": { "id": "frozen", "count": 1 } },
+        { "id": "cut-with-the-stave", "label": "Cut with the Stave", "damage": 5 },
+        { "id": "rake-the-gutter", "label": "Rake the Gutter", "damage": 3 }
+      ]
+    },
+    {
+      "id": "parish-spooltoad",
+      "name": "Spool Toad",
+      "hp": [21, 23],
+      "moves": [
+        { "id": "singed-bookmark", "label": "Singed Bookmark", "status": { "id": "cardBurn", "count": 1 } },
+        { "id": "flick-the-wick", "label": "Flick the Wick", "damage": 4 },
+        { "id": "bump-with-the-spool", "label": "Bump with the Spool", "damage": 3 }
+      ]
+    },
+    {
+      "id": "parish-latchnewt",
+      "name": "Latch Newt",
+      "hp": [15, 17],
+      "moves": [
+        { "id": "latch-the-neighbor", "label": "Latch the Neighbor", "effects": [["allyBlock", 4]] },
+        { "id": "tap-the-catch", "label": "Tap the Catch", "damage": 2 },
+        { "id": "snap-the-hinge", "label": "Snap the Hinge", "damage": 4 }
+      ]
+    },
+    {
+      "id": "parish-reedpin",
+      "name": "Reedpin",
+      "hp": [10, 12],
+      "moves": [
+        { "id": "nick-the-ankle", "label": "Nick the Ankle", "damage": 2 },
+        { "id": "drive-the-needle", "label": "Drive the Needle", "damage": 4 },
+        { "id": "scuff-the-step", "label": "Scuff the Step", "damage": 2 }
+      ]
+    },
+    {
+      "id": "parish-siltshoe",
+      "name": "Silt Shoe",
+      "hp": [24, 26],
+      "moves": [
+        { "id": "sweep-the-step", "label": "Sweep the Step", "damage": 3 },
+        { "id": "stomp-the-paving", "label": "Stomp the Paving", "damage": 4 },
+        { "id": "sink-the-heel", "label": "Sink the Heel", "block": 2 }
+      ]
+    },
+    {
+      "id": "parish-shuttermussel",
+      "name": "Shutter Mussel",
+      "hp": [29, 32],
+      "moves": [
+        { "id": "close-the-shutters", "label": "Close the Shutters", "block": 8 },
+        { "id": "ram-with-the-shutters", "label": "Ram with the Shutters", "damage": 6 },
+        { "id": "scrape-bare-stone", "label": "Scrape Bare Stone", "damage": 5 }
+      ]
+    },
+    {
+      "id": "parish-brinependulum",
+      "name": "Brine Pendulum",
+      "hp": [30, 33],
+      "powers": { "strengthOnReroll": 2 },
+      "moves": [
+        { "id": "mark-the-floor", "label": "Mark the Floor", "damage": 4 },
+        { "id": "trace-the-arc", "label": "Trace the Arc", "damage": 6 },
+        { "id": "hang-at-rest", "label": "Hang at Rest", "block": 3 }
+      ]
+    },
+    {
+      "id": "parish-awningray",
+      "name": "Awning Ray",
+      "hp": [28, 31],
+      "powers": { "soar": 1 },
+      "moves": [
+        { "id": "fold-the-ribs", "label": "Fold the Ribs", "damage": 2, "effects": [["clearSoar", 1]] },
+        { "id": "slam-the-tassel", "label": "Slam the Tassel", "damage": 7 },
+        { "id": "drag-along-the-steps", "label": "Drag Along the Steps", "damage": 4 }
+      ]
+    },
+    {
+      "id": "parish-pearlwen",
+      "name": "Pearl Wen",
+      "hp": [28, 30],
+      "powers": { "capHit": 5 },
+      "moves": [
+        { "id": "tap-with-a-stalk", "label": "Tap with a Stalk", "damage": 3 },
+        { "id": "close-a-pearl-seam", "label": "Close a Pearl Seam", "effects": [["heal", 2]] },
+        { "id": "roll-down-the-step", "label": "Roll Down the Step", "damage": 8 }
+      ]
+    },
+    {
+      "id": "parish-limeadder",
+      "name": "Lime Adder",
+      "hp": [28, 32],
+      "powers": { "curl": 5 },
+      "moves": [
+        { "id": "prick-through-lime", "label": "Prick Through Lime", "damage": 3 },
+        { "id": "strike-from-the-coil", "label": "Strike from the Coil", "damage": 7 },
+        { "id": "brush-with-the-tail", "label": "Brush with the Tail", "damage": 2 }
+      ]
+    },
+    {
+      "id": "parish-waxclerk",
+      "name": "Wax Clerk",
+      "hp": [16, 18],
+      "moves": [
+        { "id": "stamp-one-card-shut", "label": "Stamp One Card Shut", "status": { "id": "stunned", "count": 1 } },
+        { "id": "rap-the-knuckles", "label": "Rap the Knuckles", "damage": 2 },
+        { "id": "raise-the-tablet", "label": "Raise the Tablet", "block": 4 }
+      ]
+    },
+    {
+      "id": "parish-sluiceheel",
+      "name": "Sluice Heel",
+      "hp": [17, 19],
+      "moves": [
+        { "id": "jab-with-the-lever", "label": "Jab with the Lever", "damage": 4 },
+        { "id": "drop-the-iron-hoof", "label": "Drop the Iron Hoof", "damage": 7 },
+        { "id": "brace-the-sluice", "label": "Brace the Sluice", "block": 3 }
+      ]
+    },
+    {
+      "id": "parish-floatmender",
+      "name": "Float Mender",
+      "hp": [12, 14],
+      "moves": [
+        { "id": "tie-a-floating-screen", "label": "Tie a Floating Screen", "effects": [["allyBlock", 5]] },
+        { "id": "knot-the-split-cork", "label": "Knot the Split Cork", "effects": [["heal", 3]] },
+        { "id": "whip-the-patch-cord", "label": "Whip the Patch Cord", "damage": 3 }
+      ]
+    },
+    {
+      "id": "parish-quayknocker",
+      "name": "Quay Knocker",
+      "hp": [21, 24],
+      "moves": [
+        { "id": "rap-the-quay", "label": "Rap the Quay", "damage": 4 },
+        { "id": "swing-the-mooring-ring", "label": "Swing the Mooring Ring", "damage": 6 },
+        { "id": "trail-the-elbow", "label": "Trail the Elbow", "damage": 2 }
+      ]
+    },
+    {
+      "id": "parish-sieveeel",
+      "name": "Sieve Eel",
+      "hp": [18, 20],
+      "moves": [
+        { "id": "leave-a-ghost-die", "label": "Leave a Ghost Die", "status": { "id": "ghost", "count": 1 } },
+        { "id": "shear-through-the-mesh", "label": "Shear Through the Mesh", "damage": 5 },
+        { "id": "slash-the-sieve-wire", "label": "Slash the Sieve Wire", "damage": 4 }
+      ]
+    },
+    {
+      "id": "parish-nailheron",
+      "name": "Nail Heron",
+      "hp": [22, 24],
+      "moves": [
+        { "id": "skewer-the-paving", "label": "Skewer the Paving", "damage": 5 },
+        { "id": "snare-the-wrist", "label": "Snare the Wrist", "weak": 1 },
+        { "id": "drive-the-beak", "label": "Drive the Beak", "damage": 8 }
+      ]
+    },
+    {
+      "id": "parish-seedbasket",
+      "name": "Seed Basket",
+      "hp": [14, 16],
+      "moves": [
+        { "id": "ladle-a-growing-seed", "label": "Ladle a Growing Seed", "effects": [["allyStrength", 1]] },
+        { "id": "strike-with-wicker", "label": "Strike with Wicker", "damage": 2 },
+        { "id": "tip-the-ladle", "label": "Tip the Ladle", "damage": 2 }
+      ]
+    },
+    {
+      "id": "parish-pumprat",
+      "name": "Pump Rat",
+      "hp": [19, 21],
+      "moves": [
+        { "id": "test-the-pump-floor", "label": "Test the Pump Floor", "damage": 3 },
+        { "id": "work-both-handles", "label": "Work Both Handles", "damage": 3, "times": 2 },
+        { "id": "seat-the-pump-paw", "label": "Seat the Pump Paw", "block": 2 }
+      ]
+    },
+    {
+      "id": "parish-grudgegudgeon",
+      "name": "Grudge Gudgeon",
+      "hp": [29, 32],
+      "powers": { "imbalance": 1 },
+      "moves": [
+        { "id": "prod-from-the-tail", "label": "Prod from the Tail", "damage": 4 },
+        { "id": "pitch-the-whole-weight", "label": "Pitch the Whole Weight", "damage": 9 },
+        { "id": "bludgeon-with-the-bead", "label": "Bludgeon with the Bead", "damage": 4 }
+      ]
+    },
+    {
+      "id": "parish-gropingbollard",
+      "name": "Groping Bollard",
+      "hp": [34, 37],
+      "powers": { "thorns": 1 },
+      "moves": [
+        { "id": "draw-the-hooks-in", "label": "Draw the Hooks In", "block": 4 },
+        { "id": "snap-the-rope-arm", "label": "Snap the Rope Arm", "damage": 8 },
+        { "id": "sweep-the-hook-tips", "label": "Sweep the Hook Tips", "damage": 4 }
+      ]
+    },
+    {
+      "id": "parish-shoalrunner",
+      "name": "Shoal Runner",
+      "hp": [20, 22],
+      "moves": [
+        { "id": "fog-one-die", "label": "Fog One Die", "status": { "id": "blind", "count": 1 } },
+        { "id": "stamp-both-stilts", "label": "Stamp Both Stilts", "damage": 3, "times": 2 },
+        { "id": "plant-the-stilts", "label": "Plant the Stilts", "block": 3 }
+      ]
+    },
+    {
+      "id": "parish-belfryjaw",
+      "name": "Belfry Jaw",
+      "hp": [46, 50],
+      "moves": [
+        { "id": "hoist-the-two-clappers", "label": "Hoist the Two Clappers", "block": 5 },
+        { "id": "drop-both-clappers", "label": "Drop Both Clappers", "damage": 6, "times": 2 },
+        { "id": "scrape-the-belfry-wall", "label": "Scrape the Belfry Wall", "damage": 4 },
+        { "id": "clip-with-a-cheek", "label": "Clip with a Cheek", "damage": 3 }
+      ]
+    },
+    {
+      "id": "parish-mildewwheel",
+      "name": "Mildew Wheel",
+      "hp": [47, 52],
+      "powers": { "ritual": 1 },
+      "moves": [
+        { "id": "turn-the-prime-handle", "label": "Turn the Prime Handle", "damage": 2 },
+        { "id": "press-a-loaded-vane", "label": "Press a Loaded Vane", "damage": 5 },
+        { "id": "roll-over-the-tracks", "label": "Roll Over the Tracks", "damage": 8 },
+        { "id": "set-the-brake", "label": "Set the Brake", "block": 4 }
+      ]
+    },
+    {
+      "id": "parish-transeptcrane",
+      "name": "Transept Crane",
+      "hp": [35, 39],
+      "moves": [
+        { "id": "tug-the-lifting-chain", "label": "Tug the Lifting Chain", "damage": 3 },
+        { "id": "winch-the-keystone", "label": "Winch the Keystone", "block": 3 },
+        { "id": "drop-the-keystone", "label": "Drop the Keystone", "damage": 11 },
+        { "id": "skid-the-empty-beak", "label": "Skid the Empty Beak", "damage": 3 }
+      ]
+    },
+    {
+      "id": "parish-sashserver",
+      "name": "Sash Server",
+      "hp": [13, 15],
+      "moves": [
+        { "id": "tension-the-screen", "label": "Tension the Screen", "effects": [["allyBlock", 4]] },
+        { "id": "assist-the-winch", "label": "Assist the Winch", "effects": [["allyStrength", 2]] },
+        { "id": "snap-the-sash-end", "label": "Snap the Sash End", "damage": 2 },
+        { "id": "huddle-in-the-sash", "label": "Huddle in the Sash", "block": 3 }
+      ]
+    },
+    {
+      "id": "parish-culvertspindle",
+      "name": "Culvert Spindle",
+      "hp": [48, 53],
+      "moves": [
+        { "id": "nudge-the-flywheel", "label": "Nudge the Flywheel", "damage": 4 },
+        { "id": "ice-one-die", "label": "Ice One Die", "status": { "id": "frozen", "count": 1 } },
+        { "id": "screw-down-the-grate", "label": "Screw Down the Grate", "damage": 9 },
+        { "id": "turn-the-drain-screw-back", "label": "Turn the Drain Screw Back", "damage": 3 }
+      ]
+    },
+    {
+      "id": "parish-offertoryanvil",
+      "name": "Offertory Anvil",
+      "hp": [49, 54],
+      "powers": { "plating": 5 },
+      "moves": [
+        { "id": "set-the-offering-plates", "label": "Set the Offering Plates", "block": 4 },
+        { "id": "drop-the-basin", "label": "Drop the Basin", "damage": 10 },
+        { "id": "scald-one-card", "label": "Scald One Card", "damage": 2, "status": { "id": "cardBurn", "count": 1 } },
+        { "id": "drive-the-slate-edge", "label": "Drive the Slate Edge", "damage": 6 }
+      ]
+    },
+    {
+      "id": "parish-vestrybell",
+      "name": "Vestry Bell",
+      "hp": [36, 39],
+      "phase": "parish-vestryclapper",
+      "moves": [
+        { "id": "swing-the-bell-mouth-shut", "label": "Swing the Bell Mouth Shut", "block": 6 },
+        { "id": "lunge-behind-the-bell", "label": "Lunge Behind the Bell", "damage": 8 },
+        { "id": "groan-at-the-hinge", "label": "Groan at the Hinge", "damage": 3 },
+        { "id": "tuck-under-the-frame", "label": "Tuck Under the Frame", "block": 3 }
+      ]
+    },
+    {
+      "id": "parish-vestryclapper",
+      "name": "Vestry Clapper",
+      "hp": [37, 40],
+      "powers": { "imbalance": 1 },
+      "moves": [
+        { "id": "catch-on-the-beam", "label": "Catch on the Beam", "damage": 4 },
+        { "id": "toll-with-both-weights", "label": "Toll with Both Weights", "damage": 7, "times": 2 },
+        { "id": "hook-the-low-beam", "label": "Hook the Low Beam", "block": 3 },
+        { "id": "skim-the-flags", "label": "Skim the Flags", "damage": 5 }
+      ]
+    },
+    {
+      "id": "parish-porchcustodian",
+      "name": "Porch Custodian",
+      "hp": [66, 71],
+      "moves": [
+        { "id": "set-the-choir-hook", "label": "Set the Choir Hook", "summon": ["parish-nailchorus"] },
+        { "id": "tug-the-hanging-cords", "label": "Tug the Hanging Cords", "damage": 4, "weak": 1 },
+        { "id": "bring-down-the-porch", "label": "Bring Down the Porch", "damage": 12 },
+        { "id": "haul-the-arch-back", "label": "Haul the Arch Back", "damage": 5 }
+      ]
+    },
+    {
+      "id": "parish-nailchorus",
+      "name": "Nail Choir",
+      "hp": [11, 13],
+      "moves": [
+        { "id": "fan-a-nail-screen", "label": "Fan a Nail Screen", "effects": [["allyBlock", 4]] },
+        { "id": "rattle-the-nails", "label": "Rattle the Nails", "damage": 3 },
+        { "id": "graze-with-the-cord", "label": "Graze with the Cord", "damage": 2 }
+      ]
+    },
+    {
+      "id": "parish-votivecistern",
+      "name": "Votive Cistern",
+      "hp": [33, 35],
+      "phase": "parish-cisternwick",
+      "moves": [
+        { "id": "frost-the-intake", "label": "Frost the Intake", "status": { "id": "frozen", "count": 1 } },
+        { "id": "draw-the-brine", "label": "Draw the Brine", "damage": 7 },
+        { "id": "spill-across-the-steps", "label": "Spill across the Steps", "damage": 4 },
+        { "id": "shut-the-drain-gate", "label": "Shut the Drain Gate", "block": 4 }
+      ]
+    },
+    {
+      "id": "parish-cisternwick",
+      "name": "Cistern Wick",
+      "hp": [39, 43],
+      "moves": [
+        { "id": "heat-one-die", "label": "Heat One Die", "damage": 3, "status": { "id": "dieBurn", "count": 1 } },
+        { "id": "draw-the-flame", "label": "Draw the Flame", "damage": 11 },
+        { "id": "settle-under-copper", "label": "Settle under Copper", "block": 4 },
+        { "id": "spatter-hot-brine", "label": "Spatter Hot Brine", "damage": 5 }
+      ]
+    },
+    {
+      "id": "parish-puddleweft",
+      "name": "Puddle Weft",
+      "hp": [21, 24],
+      "moves": [
+        { "id": "thread-an-obstruction", "label": "Thread an Obstruction", "effects": [["taint", 1, "draw"]] },
+        { "id": "lash-the-dark-thread", "label": "Lash the Dark Thread", "damage": 5 },
+        { "id": "comb-the-puddle", "label": "Comb the Puddle", "damage": 3 }
+      ]
+    },
+    {
+      "id": "parish-mudboundlector",
+      "name": "Mudbound Lector",
+      "hp": [19, 22],
+      "moves": [
+        { "id": "open-the-slate-as-cover", "label": "Open the Slate as Cover", "effects": [["allyBlock", 4]] },
+        { "id": "read-a-crooked-blessing", "label": "Read a Crooked Blessing", "status": { "id": "cursed", "count": 1 } },
+        { "id": "clap-the-slate", "label": "Clap the Slate", "damage": 3 }
+      ]
+    },
+    {
+      "id": "parish-ironprocession",
+      "name": "Iron Procession",
+      "hp": [31, 34],
+      "moves": [
+        { "id": "plant-the-lead-poles", "label": "Plant the Lead Poles", "damage": 5 },
+        { "id": "charge-with-the-canopy", "label": "Charge with the Canopy", "damage": 9 },
+        { "id": "refit-the-bent-poles", "label": "Refit the Bent Poles", "effects": [["heal", 3]] }
+      ]
+    },
+    {
+      "id": "archive-index-hound",
+      "name": "Index Hound",
+      "hp": [30, 33],
+      "moves": [
+        { "id": "nip-the-tab", "label": "Nip the Tab", "damage": 4 },
+        { "id": "fold-the-spine", "label": "Fold the Spine", "block": 6 },
+        { "id": "snap-the-index", "label": "Snap the Index", "damage": 7 }
+      ]
+    },
+    {
+      "id": "archive-lacquer-flap",
+      "name": "Lacquer Flap",
+      "hp": [19, 21],
+      "moves": [
+        { "id": "clip-the-edge", "label": "Clip the Edge", "damage": 3 },
+        { "id": "close-the-cover", "label": "Close the Cover", "block": 4 },
+        { "id": "slam-the-hinge", "label": "Slam the Hinge", "damage": 6 }
+      ]
+    },
+    {
+      "id": "archive-candle-stenographer",
+      "name": "Candle Stenographer",
+      "hp": [13, 14],
+      "moves": [
+        { "id": "singe-a-word", "label": "Singe a Word", "status": { "id": "cardBurn", "count": 1 } },
+        { "id": "tap-the-wick", "label": "Tap the Wick", "damage": 2 },
+        { "id": "seal-the-wax", "label": "Seal the Wax", "block": 3 }
+      ]
+    },
+    {
+      "id": "archive-docket-walker",
+      "name": "Docket Walker",
+      "hp": [24, 26],
+      "moves": [
+        { "id": "take-the-floor", "label": "Take the Floor", "damage": 4 },
+        { "id": "stamp-the-date", "label": "Stamp the Date", "damage": 5 },
+        { "id": "fold-at-the-knees", "label": "Fold at the Knees", "block": 3 }
+      ]
+    },
+    {
+      "id": "archive-bead-sorter",
+      "name": "Bead Sorter",
+      "hp": [30, 33],
+      "moves": [
+        { "id": "set-one-aside", "label": "Set One Aside", "status": { "id": "frozen", "count": 1 } },
+        { "id": "tighten-the-string", "label": "Tighten the String", "damage": 7 },
+        { "id": "count-the-beads", "label": "Count the Beads", "damage": 4 }
+      ]
+    },
+    {
+      "id": "archive-brass-recusant",
+      "name": "Brass Recusant",
+      "hp": [31, 34],
+      "powers": { "skittish": 3 },
+      "moves": [
+        { "id": "turn-the-collar", "label": "Turn the Collar", "damage": 4 },
+        { "id": "lock-the-collar", "label": "Lock the Collar", "block": 4 },
+        { "id": "throw-the-clasp", "label": "Throw the Clasp", "damage": 7 }
+      ]
+    },
+    {
+      "id": "archive-blot-moth",
+      "name": "Blot Moth",
+      "hp": [12, 13],
+      "moves": [
+        { "id": "drip-in-the-stack", "label": "Drip in the Stack", "effects": [["taint", 1, "draw"]] },
+        { "id": "blot-the-spill", "label": "Blot the Spill", "block": 2 },
+        { "id": "brush-the-face", "label": "Brush the Face", "damage": 3 }
+      ]
+    },
+    {
+      "id": "archive-marginal-fist",
+      "name": "Marginal Fist",
+      "hp": [24, 26],
+      "moves": [
+        { "id": "knock-on-the-rule", "label": "Knock on the Rule", "damage": 3 },
+        { "id": "fine-the-spare", "label": "Fine the Spare", "damage": 5 },
+        { "id": "tuck-the-knuckles", "label": "Tuck the Knuckles", "block": 3 }
+      ]
+    },
+    {
+      "id": "archive-lattice-turnkey",
+      "name": "Lattice Turnkey",
+      "hp": [31, 34],
+      "moves": [
+        { "id": "set-the-teeth", "label": "Set the Teeth", "block": 10 },
+        { "id": "turn-the-lock", "label": "Turn the Lock", "damage": 8 },
+        { "id": "rattle-the-keys", "label": "Rattle the Keys", "damage": 5 }
+      ]
+    },
+    {
+      "id": "archive-clasp-registrar",
+      "name": "Clasp Registrar",
+      "hp": [16, 18],
+      "moves": [
+        { "id": "fasten-a-cover", "label": "Fasten a Cover", "effects": [["allyBlock", 5]] },
+        { "id": "pinch-the-fold", "label": "Pinch the Fold", "damage": 3 },
+        { "id": "reclasp-the-page", "label": "Reclasp the Page", "effects": [["allyBlock", 4]] }
+      ]
+    },
+    {
+      "id": "archive-cross-indexer",
+      "name": "Cross-Indexer",
+      "hp": [43, 47],
+      "powers": { "strengthOnReroll": 2 },
+      "moves": [
+        { "id": "charge-for-a-return", "label": "Charge for a Return", "damage": 3 },
+        { "id": "close-the-drawers", "label": "Close the Drawers", "block": 5 },
+        { "id": "reverse-the-drawers", "label": "Reverse the Drawers", "damage": 10 },
+        { "id": "tap-the-lever", "label": "Tap the Lever", "damage": 4 }
+      ]
+    },
+    {
+      "id": "archive-violet-bailiff",
+      "name": "Violet Bailiff",
+      "hp": [29, 31],
+      "moves": [
+        { "id": "serve-a-thin-copy", "label": "Serve a Thin Copy", "damage": 3, "effects": [["frail", 1]] },
+        { "id": "strike-the-carbon", "label": "Strike the Carbon", "damage": 7 },
+        { "id": "scuff-the-floor", "label": "Scuff the Floor", "damage": 4 }
+      ]
+    },
+    {
+      "id": "archive-foil-equity",
+      "name": "Foil Equity",
+      "hp": [15, 17],
+      "moves": [
+        { "id": "clip-a-corner", "label": "Clip a Corner", "damage": 3 },
+        { "id": "smooth-the-crease", "label": "Smooth the Crease", "effects": [["heal", 4]] },
+        { "id": "cut-from-the-sheet", "label": "Cut from the Sheet", "damage": 3 }
+      ]
+    },
+    {
+      "id": "archive-erratum-boar",
+      "name": "Erratum Boar",
+      "hp": [41, 44],
+      "powers": { "curl": 6 },
+      "moves": [
+        { "id": "clip-the-heels", "label": "Clip the Heels", "damage": 5 },
+        { "id": "roll-into-the-line", "label": "Roll into the Line", "block": 4 },
+        { "id": "gore-the-erratum", "label": "Gore the Erratum", "damage": 9 },
+        { "id": "scrape-the-tusk", "label": "Scrape the Tusk", "damage": 4 }
+      ]
+    },
+    {
+      "id": "archive-borrowed-neck",
+      "name": "Borrowed Neck",
+      "hp": [29, 32],
+      "moves": [
+        { "id": "lend-a-thumb", "label": "Lend a Thumb", "effects": [["allyStrength", 1]] },
+        { "id": "bend-the-neck", "label": "Bend the Neck", "damage": 3 },
+        { "id": "dry-the-thumb", "label": "Dry the Thumb", "block": 4 }
+      ]
+    },
+    {
+      "id": "archive-cleft-pen",
+      "name": "Cleft Pen",
+      "hp": [19, 21],
+      "powers": { "minion": 1 },
+      "leader": "archive-borrowed-neck",
+      "moves": [
+        { "id": "dot-twice", "label": "Dot Twice", "damage": 2, "times": 2 },
+        { "id": "score-both-lines", "label": "Score Both Lines", "damage": 3, "times": 2 },
+        { "id": "fold-the-nib", "label": "Fold the Nib", "block": 4 }
+      ]
+    },
+    {
+      "id": "archive-nines-press",
+      "name": "Nines Press",
+      "hp": [45, 48],
+      "powers": { "capHit": 8 },
+      "moves": [
+        { "id": "lower-the-plate", "label": "Lower the Plate", "block": 5 },
+        { "id": "print-the-nines", "label": "Print the Nines", "damage": 10 },
+        { "id": "lift-the-plate", "label": "Lift the Plate", "damage": 4 }
+      ]
+    },
+    {
+      "id": "archive-carry-slip",
+      "name": "Carry Slip",
+      "hp": [15, 17],
+      "moves": [
+        { "id": "file-a-last-copy", "label": "File a Last Copy", "status": { "id": "ghost", "count": 1 } },
+        { "id": "whip-the-eyelet", "label": "Whip the Eyelet", "damage": 4 },
+        { "id": "roll-into-a-spool", "label": "Roll into a Spool", "block": 2 }
+      ]
+    },
+    {
+      "id": "archive-wax-caliper",
+      "name": "Wax Caliper",
+      "hp": [32, 34],
+      "moves": [
+        { "id": "measure-the-palm", "label": "Measure the Palm", "damage": 5 },
+        { "id": "pin-a-card", "label": "Pin a Card", "status": { "id": "stunned", "count": 1 } },
+        { "id": "snap-the-jaws", "label": "Snap the Jaws", "damage": 8 }
+      ]
+    },
+    {
+      "id": "archive-redaction-screen",
+      "name": "Redaction Screen",
+      "hp": [33, 36],
+      "powers": { "soar": 1 },
+      "moves": [
+        { "id": "land-the-screen", "label": "Land the Screen", "effects": [["clearSoar", 1]] },
+        { "id": "strike-the-baseline", "label": "Strike the Baseline", "damage": 8 },
+        { "id": "brace-the-runners", "label": "Brace the Runners", "block": 5 },
+        { "id": "swipe-the-line", "label": "Swipe the Line", "damage": 4 }
+      ]
+    },
+    {
+      "id": "archive-diamond-drawer",
+      "name": "Diamond Drawer",
+      "hp": [15, 17],
+      "moves": [
+        { "id": "distribute-the-lead", "label": "Distribute the Lead", "effects": [["allyStrength", 1]] },
+        { "id": "swing-the-handle", "label": "Swing the Handle", "damage": 3 },
+        { "id": "prop-the-cabinet", "label": "Prop the Cabinet", "effects": [["allyBlock", 5]] }
+      ]
+    },
+    {
+      "id": "archive-verb-hanger",
+      "name": "Verb Hanger",
+      "hp": [30, 32],
+      "moves": [
+        { "id": "hang-a-false-verb", "label": "Hang a False Verb", "status": { "id": "cursed", "count": 1 } },
+        { "id": "swing-the-hook", "label": "Swing the Hook", "damage": 8 },
+        { "id": "rake-the-rail", "label": "Rake the Rail", "damage": 4 }
+      ]
+    },
+    {
+      "id": "archive-ear-vellum",
+      "name": "Ear Vellum",
+      "hp": [17, 19],
+      "moves": [
+        { "id": "flick-the-fold", "label": "Flick the Fold", "damage": 3 },
+        { "id": "muffle-a-die", "label": "Muffle a Die", "status": { "id": "blind", "count": 1 } },
+        { "id": "crease-the-rim", "label": "Crease the Rim", "damage": 4 }
+      ]
+    },
+    {
+      "id": "archive-sum-abacus",
+      "name": "Sum Abacus",
+      "hp": [46, 50],
+      "powers": { "imbalance": 1 },
+      "moves": [
+        { "id": "drop-two-columns", "label": "Drop Two Columns", "damage": 4, "times": 2 },
+        { "id": "gather-the-carry", "label": "Gather the Carry", "strength": 1 },
+        { "id": "drop-the-sum", "label": "Drop the Sum", "damage": 10 },
+        { "id": "reset-the-frame", "label": "Reset the Frame", "damage": 3 }
+      ]
+    },
+    {
+      "id": "archive-counterseal-ray",
+      "name": "Counterseal Ray",
+      "hp": [29, 32],
+      "moves": [
+        { "id": "heat-one-die", "label": "Heat One Die", "status": { "id": "dieBurn", "count": 1 } },
+        { "id": "charge-the-remainder", "label": "Charge the Remainder", "damage": 5 },
+        { "id": "swipe-the-seal", "label": "Swipe the Seal", "damage": 4 }
+      ]
+    },
+    {
+      "id": "archive-verdict-weight",
+      "name": "Verdict Weight",
+      "hp": [61, 66],
+      "moves": [
+        { "id": "brace-the-plinth", "label": "Brace the Plinth", "block": 9 },
+        { "id": "drop-the-verdict", "label": "Drop the Verdict", "damage": 14 },
+        { "id": "bow-the-scale", "label": "Bow the Scale", "damage": 3, "weak": 1 },
+        { "id": "lower-to-rest", "label": "Lower to Rest", "damage": 6 }
+      ]
+    },
+    {
+      "id": "archive-palimpsest-matron",
+      "name": "Palimpsest Matron",
+      "hp": [47, 52],
+      "moves": [
+        { "id": "write-over-a-line", "label": "Write over a Line", "damage": 2, "effects": [["taint", 1, "draw"]] },
+        { "id": "shear-the-top-line", "label": "Shear the Top Line", "damage": 9 },
+        { "id": "close-the-fan", "label": "Close the Fan", "block": 6 },
+        { "id": "open-both-shears", "label": "Open Both Shears", "damage": 4, "times": 2 }
+      ]
+    },
+    {
+      "id": "archive-forked-affiant",
+      "name": "Forked Affiant",
+      "hp": [54, 58],
+      "moves": [
+        { "id": "agree-on-one", "label": "Agree on One", "status": { "id": "frozen", "count": 1 } },
+        { "id": "answer-in-pairs", "label": "Answer in Pairs", "damage": 4, "times": 2 },
+        { "id": "demand-the-spare", "label": "Demand the Spare", "damage": 4 },
+        { "id": "press-the-copies", "label": "Press the Copies", "block": 6 }
+      ]
+    },
+    {
+      "id": "archive-gutter-loom",
+      "name": "Gutter Loom",
+      "hp": [59, 64],
+      "moves": [
+        { "id": "thread-a-card", "label": "Thread a Card", "damage": 4, "status": { "id": "stunned", "count": 1 } },
+        { "id": "drive-the-shuttle", "label": "Drive the Shuttle", "damage": 14 },
+        { "id": "splice-the-weft", "label": "Splice the Weft", "effects": [["heal", 4]] },
+        { "id": "tug-the-selvage", "label": "Tug the Selvage", "damage": 7 }
+      ]
+    },
+    {
+      "id": "archive-three-ply-auditor",
+      "name": "Three-Ply Auditor",
+      "hp": [49, 54],
+      "powers": { "capHit": 7 },
+      "moves": [
+        { "id": "set-the-first-rib", "label": "Set the First Rib", "block": 6 },
+        { "id": "strike-all-ribs", "label": "Strike All Ribs", "damage": 3, "times": 3 },
+        { "id": "mark-the-weak-rib", "label": "Mark the Weak Rib", "damage": 4, "effects": [["frail", 1]] },
+        { "id": "unlace-the-ribcage", "label": "Unlace the Ribcage", "damage": 3 }
+      ]
+    },
+    {
+      "id": "archive-sole-signatory",
+      "name": "Sole Signatory",
+      "hp": [47, 51],
+      "phase": "archive-signatory-in-duplicate",
+      "moves": [
+        { "id": "wax-the-signature", "label": "Wax the Signature", "block": 9 },
+        { "id": "stamp-full-weight", "label": "Stamp Full Weight", "damage": 12 },
+        { "id": "ink-the-thumb", "label": "Ink the Thumb", "damage": 5, "status": { "id": "frozen", "count": 1 } },
+        { "id": "open-the-hand", "label": "Open the Hand", "damage": 4 }
+      ]
+    },
+    {
+      "id": "archive-signatory-in-duplicate",
+      "name": "Signatory in Duplicate",
+      "hp": [42, 46],
+      "moves": [
+        { "id": "exchange-the-initials", "label": "Exchange the Initials", "status": { "id": "stunned", "count": 1 } },
+        { "id": "require-both-hands", "label": "Require Both Hands", "damage": 5, "times": 3 },
+        { "id": "show-the-thumbs", "label": "Show the Thumbs", "damage": 3 },
+        { "id": "spread-the-copies", "label": "Spread the Copies", "block": 7 }
+      ]
+    },
+    {
+      "id": "archive-chief-keeper",
+      "name": "Chief Keeper of the Unseen",
+      "hp": [42, 46],
+      "phase": "archive-shelf-behind",
+      "moves": [
+        { "id": "call-a-registrar", "label": "Call a Registrar", "block": 4, "summon": ["archive-clasp-registrar"] },
+        { "id": "lock-the-aisle", "label": "Lock the Aisle", "damage": 9 },
+        { "id": "drag-the-keys", "label": "Drag the Keys", "damage": 6, "status": { "id": "dieBurn", "count": 1 } },
+        { "id": "rehang-the-coat", "label": "Rehang the Coat", "block": 6 }
+      ]
+    },
+    {
+      "id": "archive-shelf-behind",
+      "name": "Shelf Behind the Keeper",
+      "hp": [39, 43],
+      "moves": [
+        { "id": "tip-the-shelf", "label": "Tip the Shelf", "damage": 4, "status": { "id": "blind", "count": 1 } },
+        { "id": "open-all-trays", "label": "Open All Trays", "damage": 5, "times": 3 },
+        { "id": "rake-the-shelves", "label": "Rake the Shelves", "damage": 5 },
+        { "id": "shut-the-back", "label": "Shut the Back", "block": 6 }
+      ]
+    },
+    {
+      "id": "archive-no-date-witness",
+      "name": "No-Date Witness",
+      "hp": [45, 49],
+      "powers": { "strengthOnReroll": 2 },
+      "phase": "archive-future-deposition",
+      "moves": [
+        { "id": "count-the-date", "label": "Count the Date", "damage": 5 },
+        { "id": "amend-the-margin", "label": "Amend the Margin", "effects": [["heal", 5]] },
+        { "id": "challenge-the-revision", "label": "Challenge the Revision", "damage": 11 },
+        { "id": "read-the-date-aloud", "label": "Read the Date Aloud", "damage": 4 }
+      ]
+    },
+    {
+      "id": "archive-future-deposition",
+      "name": "Future Deposition",
+      "hp": [46, 50],
+      "moves": [
+        { "id": "keep-the-difference", "label": "Keep the Difference", "block": 7 },
+        { "id": "file-a-ghost", "label": "File a Ghost", "damage": 4, "status": { "id": "ghost", "count": 1 } },
+        { "id": "collect-the-spare", "label": "Collect the Spare", "damage": 13 },
+        { "id": "unbind-this-date", "label": "Unbind This Date", "damage": 4 }
+      ]
+    },
+    {
+      "id": "archive-oath-kiln",
+      "name": "Oath Kiln",
+      "hp": [36, 40],
+      "powers": { "thorns": 2 },
+      "moves": [
+        { "id": "close-the-kiln", "label": "Close the Kiln", "block": 6 },
+        { "id": "fire-the-oath", "label": "Fire the Oath", "damage": 9 },
+        { "id": "vent-the-pot", "label": "Vent the Pot", "damage": 4 }
+      ]
+    },
+    {
+      "id": "archive-witness-chair",
+      "name": "Witness Chair",
+      "hp": [43, 47],
+      "moves": [
+        { "id": "offer-a-bad-seat", "label": "Offer a Bad Seat", "status": { "id": "cursed", "count": 1 } },
+        { "id": "close-on-the-witness", "label": "Close on the Witness", "damage": 8 },
+        { "id": "cross-the-armrests", "label": "Cross the Armrests", "block": 8 },
+        { "id": "rock-the-chair", "label": "Rock the Chair", "damage": 6 }
+      ]
+    },
+    {
+      "id": "moon-flint-keel",
+      "name": "Flint Keel",
+      "hp": [39, 43],
+      "moves": [
+        { "id": "lay-the-keel", "label": "Lay the Keel", "block": 6 },
+        { "id": "roll-the-hull", "label": "Roll the Hull", "damage": 10 },
+        { "id": "scrape-back", "label": "Scrape Back", "damage": 5 }
+      ]
+    },
+    {
+      "id": "moon-brine-valve",
+      "name": "Brine Valve",
+      "hp": [41, 46],
+      "moves": [
+        { "id": "vent-rime", "label": "Vent Rime", "damage": 5, "status": { "id": "frozen", "count": 1 } },
+        { "id": "pulse-brine", "label": "Pulse Brine", "damage": 6 },
+        { "id": "draw-the-dregs", "label": "Draw the Dregs", "damage": 7 },
+        { "id": "drain-away", "label": "Drain Away", "damage": 4 }
+      ]
+    },
+    {
+      "id": "moon-lacquer-dart",
+      "name": "Lacquer Dart",
+      "hp": [21, 23],
+      "moves": [
+        { "id": "slip-the-jet", "label": "Slip the Jet", "damage": 5 },
+        { "id": "drive-the-point", "label": "Drive the Point", "damage": 8 },
+        { "id": "glance-past", "label": "Glance Past", "damage": 3 }
+      ]
+    },
+    {
+      "id": "moon-wick-whelk",
+      "name": "Wick Whelk",
+      "hp": [17, 19],
+      "moves": [
+        { "id": "throw-the-mantle", "label": "Throw the Mantle", "effects": [["allyBlock", 6]] },
+        { "id": "spit-a-spark", "label": "Spit a Spark", "damage": 2, "status": { "id": "cardBurn", "count": 1 } },
+        { "id": "rake-the-wick", "label": "Rake the Wick", "damage": 4 }
+      ]
+    },
+    {
+      "id": "moon-foam-yoke",
+      "name": "Foam Yoke",
+      "hp": [20, 23],
+      "moves": [
+        { "id": "shoulder-the-breaker", "label": "Shoulder the Breaker", "damage": 7 },
+        { "id": "fold-the-bow", "label": "Fold the Bow", "block": 5 },
+        { "id": "buckle-outward", "label": "Buckle Outward", "damage": 5 }
+      ]
+    },
+    {
+      "id": "moon-salt-stilts",
+      "name": "Salt Stilts",
+      "hp": [18, 21],
+      "moves": [
+        { "id": "plant-the-tips", "label": "Plant the Tips", "block": 4 },
+        { "id": "vault-the-cup", "label": "Vault the Cup", "damage": 7 },
+        { "id": "tap-the-flats", "label": "Tap the Flats", "damage": 3 }
+      ]
+    },
+    {
+      "id": "moon-echo-mussel",
+      "name": "Echo Mussel",
+      "hp": [22, 25],
+      "moves": [
+        { "id": "close-the-gap", "label": "Close the Gap", "block": 5 },
+        { "id": "clap-the-valves", "label": "Clap the Valves", "damage": 8 },
+        { "id": "click-the-rim", "label": "Click the Rim", "damage": 4 }
+      ]
+    },
+    {
+      "id": "moon-glass-leecher",
+      "name": "Glass Leecher",
+      "hp": [14, 17],
+      "moves": [
+        { "id": "catch-the-bead", "label": "Catch the Bead", "damage": 4 },
+        { "id": "return-the-brine", "label": "Return the Brine", "effects": [["heal", 4]] },
+        { "id": "snap-the-ring", "label": "Snap the Ring", "damage": 5 }
+      ]
+    },
+    {
+      "id": "moon-fanback-skater",
+      "name": "Fanback Skater",
+      "hp": [22, 25],
+      "moves": [
+        { "id": "flick-the-spokes", "label": "Flick the Spokes", "damage": 2, "times": 3 },
+        { "id": "splay-the-fan", "label": "Splay the Fan", "block": 6 },
+        { "id": "cut-a-track", "label": "Cut a Track", "damage": 7 }
+      ]
+    },
+    {
+      "id": "moon-silt-chime",
+      "name": "Silt Chime",
+      "hp": [15, 18],
+      "moves": [
+        { "id": "catch-a-note", "label": "Catch a Note", "status": { "id": "stunned", "count": 1 } },
+        { "id": "clack-the-lip", "label": "Clack the Lip", "damage": 4 },
+        { "id": "shake-out-silt", "label": "Shake out Silt", "damage": 3 }
+      ]
+    },
+    {
+      "id": "moon-crust-gate",
+      "name": "Crust Gate",
+      "hp": [38, 42],
+      "moves": [
+        { "id": "crust-the-seam", "label": "Crust the Seam", "block": 9 },
+        { "id": "shut-the-gate", "label": "Shut the Gate", "damage": 8 },
+        { "id": "shed-the-crust", "label": "Shed the Crust", "damage": 5 },
+        { "id": "swing-the-lintel", "label": "Swing the Lintel", "damage": 9 }
+      ]
+    },
+    {
+      "id": "moon-tide-compass",
+      "name": "Tide Compass",
+      "hp": [55, 61],
+      "powers": { "strengthOnReroll": 2 },
+      "moves": [
+        { "id": "point-offshore", "label": "Point Offshore", "damage": 7 },
+        { "id": "cast-the-shadow", "label": "Cast the Shadow", "damage": 4, "status": { "id": "blind", "count": 1 } },
+        { "id": "follow-the-turn", "label": "Follow the Turn", "damage": 10 },
+        { "id": "take-the-bearing", "label": "Take the Bearing", "block": 7 }
+      ]
+    },
+    {
+      "id": "moon-pearl-grinder",
+      "name": "Pearl Grinder",
+      "hp": [37, 41],
+      "powers": { "capHit": 8 },
+      "moves": [
+        { "id": "seat-the-rollers", "label": "Seat the Rollers", "block": 4 },
+        { "id": "crush-in-triplicate", "label": "Crush in Triplicate", "damage": 3, "times": 3 },
+        { "id": "spill-the-grit", "label": "Spill the Grit", "damage": 5 }
+      ]
+    },
+    {
+      "id": "moon-wind-mantle",
+      "name": "Wind Mantle",
+      "hp": [38, 42],
+      "powers": { "soar": 1 },
+      "moves": [
+        { "id": "strain-the-tether", "label": "Strain the Tether", "damage": 4 },
+        { "id": "drop-the-weight", "label": "Drop the Weight", "effects": [["clearSoar", 1]] },
+        { "id": "sweep-the-flats", "label": "Sweep the Flats", "damage": 11 },
+        { "id": "drag-the-hem", "label": "Drag the Hem", "damage": 6 }
+      ]
+    },
+    {
+      "id": "moon-spindrift-lens",
+      "name": "Spindrift Lens",
+      "hp": [36, 40],
+      "moves": [
+        { "id": "focus-the-spray", "label": "Focus the Spray", "effects": [["taint", 1, "draw"]] },
+        { "id": "cant-the-glass", "label": "Cant the Glass", "damage": 7 },
+        { "id": "flash-the-rim", "label": "Flash the Rim", "damage": 9 },
+        { "id": "let-it-dim", "label": "Let It Dim", "damage": 4 }
+      ]
+    },
+    {
+      "id": "moon-knuckle-buoy",
+      "name": "Knuckle Buoy",
+      "hp": [38, 42],
+      "moves": [
+        { "id": "knock-the-float", "label": "Knock the Float", "damage": 5 },
+        { "id": "bleed-the-haze", "label": "Bleed the Haze", "damage": 4, "weak": 1 },
+        { "id": "round-the-fist", "label": "Round the Fist", "damage": 10 },
+        { "id": "curl-under", "label": "Curl Under", "block": 6 }
+      ]
+    },
+    {
+      "id": "moon-nacre-spindle",
+      "name": "Nacre Spindle",
+      "hp": [36, 41],
+      "powers": { "skittish": 4 },
+      "moves": [
+        { "id": "whip-the-thread", "label": "Whip the Thread", "damage": 7 },
+        { "id": "tick-the-disc", "label": "Tick the Disc", "damage": 4 },
+        { "id": "snap-the-line", "label": "Snap the Line", "damage": 9 },
+        { "id": "hide-in-the-flange", "label": "Hide in the Flange", "block": 5 }
+      ]
+    },
+    {
+      "id": "moon-hollow-sifter",
+      "name": "Hollow Sifter",
+      "hp": [31, 35],
+      "moves": [
+        { "id": "rake-the-strays", "label": "Rake the Strays", "damage": 5 },
+        { "id": "sift-black-salt", "label": "Sift Black Salt", "effects": [["allyStrength", 1]] },
+        { "id": "sweep-with-the-fork", "label": "Sweep with the Fork", "damage": 7 }
+      ]
+    },
+    {
+      "id": "moon-mica-sundial",
+      "name": "Mica Sundial",
+      "hp": [56, 62],
+      "powers": { "imbalance": 1 },
+      "moves": [
+        { "id": "cast-the-short-hand", "label": "Cast the Short Hand", "damage": 5 },
+        { "id": "cast-the-long-hand", "label": "Cast the Long Hand", "damage": 6 },
+        { "id": "strike-high-water", "label": "Strike High Water", "damage": 14 },
+        { "id": "set-the-foot", "label": "Set the Foot", "block": 8 },
+        { "id": "scratch-the-hour", "label": "Scratch the Hour", "damage": 7 }
+      ]
+    },
+    {
+      "id": "moon-throat-trawler",
+      "name": "Throat Trawler",
+      "hp": [37, 42],
+      "moves": [
+        { "id": "trail-the-cork", "label": "Trail the Cork", "damage": 3 },
+        { "id": "reel-in-the-net", "label": "Reel In the Net", "block": 7 },
+        { "id": "snag-the-weave", "label": "Snag the Weave", "damage": 6, "effects": [["frail", 1]] },
+        { "id": "haul-the-catch", "label": "Haul the Catch", "damage": 9 }
+      ]
+    },
+    {
+      "id": "moon-razor-crown",
+      "name": "Razor Crown",
+      "hp": [39, 43],
+      "powers": { "thorns": 2 },
+      "moves": [
+        { "id": "roll-rim-first", "label": "Roll Rim First", "damage": 5 },
+        { "id": "run-the-serration", "label": "Run the Serration", "damage": 9 },
+        { "id": "nest-the-teeth", "label": "Nest the Teeth", "block": 7 },
+        { "id": "tilt-the-ring", "label": "Tilt the Ring", "damage": 6 }
+      ]
+    },
+    {
+      "id": "moon-drowned-pendulum",
+      "name": "Drowned Pendulum",
+      "hp": [58, 64],
+      "moves": [
+        { "id": "wind-the-bob", "label": "Wind the Bob", "block": 7 },
+        { "id": "hollow-the-swing", "label": "Hollow the Swing", "damage": 5, "status": { "id": "ghost", "count": 1 } },
+        { "id": "cross-the-arc", "label": "Cross the Arc", "damage": 11 },
+        { "id": "swing-wide", "label": "Swing Wide", "damage": 5 }
+      ]
+    },
+    {
+      "id": "moon-hollow-pilot",
+      "name": "Hollow Pilot",
+      "hp": [38, 42],
+      "moves": [
+        { "id": "open-the-lantern", "label": "Open the Lantern", "summon": ["moon-needle-fry"] },
+        { "id": "swing-the-lantern", "label": "Swing the Lantern", "damage": 7 },
+        { "id": "send-the-wake", "label": "Send the Wake", "effects": [["allyBlock", 6]] },
+        { "id": "cut-the-channel", "label": "Cut the Channel", "damage": 10 }
+      ]
+    },
+    {
+      "id": "moon-needle-fry",
+      "name": "Needle Fry",
+      "hp": [15, 18],
+      "powers": { "minion": 1 },
+      "leader": "moon-hollow-pilot",
+      "moves": [
+        { "id": "prick-the-surface", "label": "Prick the Surface", "damage": 6 },
+        { "id": "brush-the-ember", "label": "Brush the Ember", "damage": 3, "status": { "id": "dieBurn", "count": 1 } },
+        { "id": "tuck-in-the-foam", "label": "Tuck in the Foam", "block": 4 }
+      ]
+    },
+    {
+      "id": "moon-basalt-winder",
+      "name": "Basalt Winder",
+      "hp": [78, 86],
+      "powers": { "plating": 8, "ritual": 1 },
+      "moves": [
+        { "id": "take-up-the-slack", "label": "Take Up the Slack", "damage": 5 },
+        { "id": "whip-both-ends", "label": "Whip Both Ends", "damage": 4, "times": 2 },
+        { "id": "brace-the-drum", "label": "Brace the Drum", "block": 6 },
+        { "id": "rip-the-mooring", "label": "Rip the Mooring", "damage": 11 },
+        { "id": "drag-the-rope", "label": "Drag the Rope", "damage": 6 }
+      ]
+    },
+    {
+      "id": "moon-foam-cantor",
+      "name": "Foam Cantor",
+      "hp": [54, 60],
+      "moves": [
+        { "id": "sound-the-anchor", "label": "Sound the Anchor", "effects": [["allyStrength", 2]] },
+        { "id": "break-the-crest", "label": "Break the Crest", "damage": 10 },
+        { "id": "gather-whitewater", "label": "Gather Whitewater", "effects": [["heal", 4]] },
+        { "id": "wash-the-pin", "label": "Wash the Pin", "damage": 9 }
+      ]
+    },
+    {
+      "id": "moon-bell-anchor",
+      "name": "Bell Anchor",
+      "hp": [23, 27],
+      "powers": { "minion": 1 },
+      "leader": "moon-foam-cantor",
+      "moves": [
+        { "id": "set-the-flukes", "label": "Set the Flukes", "block": 6 },
+        { "id": "swing-both-hooks", "label": "Swing Both Hooks", "damage": 4, "times": 2 },
+        { "id": "drag-a-hook", "label": "Drag a Hook", "damage": 6 },
+        { "id": "bed-the-flukes", "label": "Bed the Flukes", "block": 4 }
+      ]
+    },
+    {
+      "id": "moon-dry-undertow",
+      "name": "Dry Undertow",
+      "hp": [78, 89],
+      "moves": [
+        { "id": "draw-back-the-surf", "label": "Draw Back the Surf", "damage": 7 },
+        { "id": "rime-the-cut", "label": "Rime the Cut", "damage": 6, "status": { "id": "frozen", "count": 1 } },
+        { "id": "take-the-stragglers", "label": "Take the Stragglers", "damage": 15 },
+        { "id": "salt-the-cut", "label": "Salt the Cut", "block": 5 },
+        { "id": "slop-ashore", "label": "Slop Ashore", "damage": 7 }
+      ]
+    },
+    {
+      "id": "moon-scurf-auditor",
+      "name": "Scurf Auditor",
+      "hp": [48, 54],
+      "moves": [
+        { "id": "tap-the-surface", "label": "Tap the Surface", "damage": 4 },
+        { "id": "mark-the-fault", "label": "Mark the Fault", "effects": [["vulnerable", 1]] },
+        { "id": "score-the-fault", "label": "Score the Fault", "damage": 8 },
+        { "id": "brush-off-chalk", "label": "Brush off Chalk", "damage": 7 }
+      ]
+    },
+    {
+      "id": "moon-foam-gavel",
+      "name": "Foam Gavel",
+      "hp": [28, 34],
+      "moves": [
+        { "id": "set-the-measure", "label": "Set the Measure", "damage": 6 },
+        { "id": "raise-the-heads", "label": "Raise the Heads", "block": 5 },
+        { "id": "strike-both-marks", "label": "Strike Both Marks", "damage": 4, "times": 2 },
+        { "id": "pack-the-foam", "label": "Pack the Foam", "effects": [["heal", 3]] }
+      ]
+    },
+    {
+      "id": "moon-rind-harvester",
+      "name": "Rind Harvester",
+      "hp": [80, 91],
+      "moves": [
+        { "id": "scorch-a-wafer", "label": "Scorch a Wafer", "damage": 5, "status": { "id": "cardBurn", "count": 1 } },
+        { "id": "stack-the-omen", "label": "Stack the Omen", "block": 7, "status": { "id": "cursed", "count": 1 } },
+        { "id": "sweep-the-comb", "label": "Sweep the Comb", "damage": 14 },
+        { "id": "rake-the-grains", "label": "Rake the Grains", "damage": 7 }
+      ]
+    },
+    {
+      "id": "moon-harbor-hinge",
+      "name": "Harbor Hinge",
+      "hp": [52, 58],
+      "phase": "moon-hinge-unpinned",
+      "moves": [
+        { "id": "seat-the-pin", "label": "Seat the Pin", "block": 12 },
+        { "id": "close-the-harbor", "label": "Close the Harbor", "damage": 11 },
+        { "id": "swing-free", "label": "Swing Free", "damage": 4 },
+        { "id": "rack-the-slabs", "label": "Rack the Slabs", "damage": 7 }
+      ]
+    },
+    {
+      "id": "moon-hinge-unpinned",
+      "name": "Hinge Unpinned",
+      "hp": [61, 69],
+      "powers": { "imbalance": 1 },
+      "moves": [
+        { "id": "test-the-footing", "label": "Test the Footing", "damage": 6 },
+        { "id": "drop-the-breakwater", "label": "Drop the Breakwater", "damage": 19 },
+        { "id": "skid-in-the-wash", "label": "Skid in the Wash", "damage": 4 },
+        { "id": "set-the-heel", "label": "Set the Heel", "damage": 6 }
+      ]
+    },
+    {
+      "id": "moon-tide-loom",
+      "name": "Tide Loom",
+      "hp": [55, 62],
+      "powers": { "strengthOnReroll": 2 },
+      "phase": "moon-loom-unspooled",
+      "moves": [
+        { "id": "shade-one-face", "label": "Shade One Face", "damage": 5, "status": { "id": "blind", "count": 1 } },
+        { "id": "count-the-turn", "label": "Count the Turn", "damage": 12 },
+        { "id": "let-the-shuttle-fall", "label": "Let the Shuttle Fall", "damage": 4 },
+        { "id": "brace-the-ribs", "label": "Brace the Ribs", "block": 6 }
+      ]
+    },
+    {
+      "id": "moon-loom-unspooled",
+      "name": "Loom Unspooled",
+      "hp": [62, 70],
+      "moves": [
+        { "id": "pass-the-hollow-thread", "label": "Pass the Hollow Thread", "damage": 5, "status": { "id": "ghost", "count": 1 } },
+        { "id": "pull-every-end", "label": "Pull Every End", "damage": 13 },
+        { "id": "slack-the-selvedge", "label": "Slack the Selvedge", "damage": 4 },
+        { "id": "tie-the-fringe", "label": "Tie the Fringe", "block": 5 }
+      ]
+    },
+    {
+      "id": "moon-nightmark-bulkhead",
+      "name": "Nightmark Bulkhead",
+      "hp": [91, 102],
+      "moves": [
+        { "id": "open-the-slot", "label": "Open the Slot", "damage": 2, "summon": ["moon-rim-pilgrim"] },
+        { "id": "raise-the-bars", "label": "Raise the Bars", "damage": 7 },
+        { "id": "drop-the-three-bars", "label": "Drop the Three Bars", "damage": 5, "times": 3 },
+        { "id": "let-the-wash-through", "label": "Let the Wash Through", "damage": 3 }
+      ]
+    },
+    {
+      "id": "moon-rim-pilgrim",
+      "name": "Rim Pilgrim",
+      "hp": [24, 27],
+      "powers": { "minion": 1 },
+      "leader": "moon-nightmark-bulkhead",
+      "moves": [
+        { "id": "offer-the-wedge", "label": "Offer the Wedge", "effects": [["allyStrength", 1]] },
+        { "id": "seal-the-face", "label": "Seal the Face", "effects": [["allyBlock", 6]] },
+        { "id": "pack-the-seam", "label": "Pack the Seam", "effects": [["heal", 3]] },
+        { "id": "chip-the-rim", "label": "Chip the Rim", "damage": 3 }
+      ]
+    },
+    {
+      "id": "moon-rind-cup",
+      "name": "Rind Cup",
+      "hp": [56, 62],
+      "moves": [
+        { "id": "sling-red-brine", "label": "Sling Red Brine", "damage": 5, "status": { "id": "dieBurn", "count": 1 } },
+        { "id": "drink-the-dregs", "label": "Drink the Dregs", "effects": [["heal", 6]] },
+        { "id": "spill-the-cup", "label": "Spill the Cup", "damage": 12 },
+        { "id": "thicken-the-rind", "label": "Thicken the Rind", "block": 5 }
+      ]
+    },
+    {
+      "id": "moon-knot-diver",
+      "name": "Knot Diver",
+      "hp": [44, 50],
+      "moves": [
+        { "id": "cast-the-ill-knot", "label": "Cast the Ill Knot", "damage": 5, "status": { "id": "cursed", "count": 1 } },
+        { "id": "dive-with-the-hook", "label": "Dive with the Hook", "damage": 11 },
+        { "id": "drag-the-kelp", "label": "Drag the Kelp", "damage": 4, "weak": 1 },
+        { "id": "cinch-the-hood", "label": "Cinch the Hood", "block": 7 }
+      ]
+    }
+  ],
+  "encounters": [
+    {
+      "id": "parish-candlewater",
+      "name": "Candlewater",
+      "act": 1,
+      "tier": "easy",
+      "enemies": ["parish-wicklimpet"]
+    },
+    {
+      "id": "parish-hare-step",
+      "name": "The Hare Step",
+      "act": 1,
+      "tier": "easy",
+      "enemies": ["parish-weirhare"]
+    },
+    {
+      "id": "parish-dripping-eaves",
+      "name": "Dripping Eaves",
+      "act": 1,
+      "tier": "easy",
+      "enemies": ["parish-gutterkite"]
+    },
+    {
+      "id": "parish-threading-bench",
+      "name": "Threading Bench",
+      "act": 1,
+      "tier": "easy",
+      "enemies": ["parish-spooltoad"]
+    },
+    {
+      "id": "parish-latched-crossing",
+      "name": "Latched Crossing",
+      "act": 1,
+      "tier": "easy",
+      "enemies": ["parish-latchnewt", "parish-reedpin"]
+    },
+    {
+      "id": "parish-lost-clog",
+      "name": "The Lost Clog",
+      "act": 1,
+      "tier": "easy",
+      "enemies": ["parish-siltshoe"]
+    },
+    {
+      "id": "parish-locked-windows",
+      "name": "Locked Windows",
+      "act": 1,
+      "tier": "hard",
+      "enemies": ["parish-shuttermussel"]
+    },
+    {
+      "id": "parish-plumb-line",
+      "name": "The Plumb Line",
+      "act": 1,
+      "tier": "hard",
+      "enemies": ["parish-brinependulum"]
+    },
+    {
+      "id": "parish-awning-fall",
+      "name": "Awning Fall",
+      "act": 1,
+      "tier": "hard",
+      "enemies": ["parish-awningray"]
+    },
+    {
+      "id": "parish-pearl-in-the-font",
+      "name": "Pearl in the Font",
+      "act": 1,
+      "tier": "hard",
+      "enemies": ["parish-pearlwen"]
+    },
+    {
+      "id": "parish-lime-runoff",
+      "name": "Lime Runoff",
+      "act": 1,
+      "tier": "hard",
+      "enemies": ["parish-limeadder"]
+    },
+    {
+      "id": "parish-seal-and-sluice",
+      "name": "Seal and Sluice",
+      "act": 1,
+      "tier": "hard",
+      "enemies": ["parish-waxclerk", "parish-sluiceheel"]
+    },
+    {
+      "id": "parish-cork-mooring",
+      "name": "Cork Mooring",
+      "act": 1,
+      "tier": "hard",
+      "enemies": ["parish-floatmender", "parish-quayknocker"]
+    },
+    {
+      "id": "parish-bait-screen",
+      "name": "Bait Screen",
+      "act": 1,
+      "tier": "hard",
+      "enemies": ["parish-sieveeel", "parish-latchnewt"]
+    },
+    {
+      "id": "parish-twine-perch",
+      "name": "Twine Perch",
+      "act": 1,
+      "tier": "hard",
+      "enemies": ["parish-nailheron", "parish-reedpin"]
+    },
+    {
+      "id": "parish-feeding-pump",
+      "name": "The Feeding Pump",
+      "act": 1,
+      "tier": "hard",
+      "enemies": ["parish-seedbasket", "parish-pumprat"]
+    },
+    {
+      "id": "parish-balance-stone",
+      "name": "Balance Stone",
+      "act": 1,
+      "tier": "hard",
+      "enemies": ["parish-grudgegudgeon"]
+    },
+    {
+      "id": "parish-hooked-quay",
+      "name": "Hooked Quay",
+      "act": 1,
+      "tier": "hard",
+      "enemies": ["parish-gropingbollard"]
+    },
+    {
+      "id": "parish-blind-wading",
+      "name": "Blind Wading",
+      "act": 1,
+      "tier": "hard",
+      "enemies": ["parish-shoalrunner", "parish-reedpin"]
+    },
+    {
+      "id": "parish-floating-rig",
+      "name": "The Floating Rig",
+      "act": 1,
+      "tier": "hard",
+      "enemies": ["parish-floatmender", "parish-gutterkite", "parish-reedpin"]
+    },
+    {
+      "id": "parish-clapper-hall",
+      "name": "Clapper Hall",
+      "act": 1,
+      "tier": "elite",
+      "enemies": ["parish-belfryjaw"]
+    },
+    {
+      "id": "parish-rising-mill",
+      "name": "The Rising Mill",
+      "act": 1,
+      "tier": "elite",
+      "enemies": ["parish-mildewwheel"]
+    },
+    {
+      "id": "parish-stone-on-the-hook",
+      "name": "Stone on the Hook",
+      "act": 1,
+      "tier": "elite",
+      "enemies": ["parish-transeptcrane", "parish-sashserver"]
+    },
+    {
+      "id": "parish-cold-drain",
+      "name": "The Cold Drain",
+      "act": 1,
+      "tier": "elite",
+      "enemies": ["parish-culvertspindle"]
+    },
+    {
+      "id": "parish-heavy-offering",
+      "name": "The Heavy Offering",
+      "act": 1,
+      "tier": "elite",
+      "enemies": ["parish-offertoryanvil"]
+    },
+    {
+      "id": "parish-two-tolls",
+      "name": "The Two Tolls",
+      "act": 1,
+      "tier": "boss",
+      "enemies": ["parish-vestrybell"]
+    },
+    {
+      "id": "parish-hanging-porch",
+      "name": "The Hanging Porch",
+      "act": 1,
+      "tier": "boss",
+      "enemies": ["parish-porchcustodian"]
+    },
+    {
+      "id": "parish-drinking-light",
+      "name": "Drinking Light",
+      "act": 1,
+      "tier": "boss",
+      "enemies": ["parish-votivecistern"]
+    },
+    {
+      "id": "parish-recover-the-cloth",
+      "name": "Recover the Cloth",
+      "act": 1,
+      "tier": "event",
+      "enemies": ["parish-puddleweft"]
+    },
+    {
+      "id": "parish-escort-the-litter",
+      "name": "Escort the Litter",
+      "act": 1,
+      "tier": "event",
+      "enemies": ["parish-mudboundlector", "parish-ironprocession"]
+    },
+    {
+      "id": "archive-first-index",
+      "name": "First Index",
+      "act": 2,
+      "tier": "easy",
+      "enemies": ["archive-index-hound"]
+    },
+    {
+      "id": "archive-hot-cover",
+      "name": "Hot Cover",
+      "act": 2,
+      "tier": "easy",
+      "enemies": ["archive-lacquer-flap", "archive-candle-stenographer"]
+    },
+    {
+      "id": "archive-dated-stair",
+      "name": "Dated Stair",
+      "act": 2,
+      "tier": "easy",
+      "enemies": ["archive-docket-walker", "archive-candle-stenographer"]
+    },
+    {
+      "id": "archive-one-in-the-ring",
+      "name": "One in the Ring",
+      "act": 2,
+      "tier": "easy",
+      "enemies": ["archive-bead-sorter"]
+    },
+    {
+      "id": "archive-collar-hearing",
+      "name": "Collar Hearing",
+      "act": 2,
+      "tier": "easy",
+      "enemies": ["archive-brass-recusant"]
+    },
+    {
+      "id": "archive-wet-margin",
+      "name": "Wet Margin",
+      "act": 2,
+      "tier": "easy",
+      "enemies": ["archive-marginal-fist", "archive-blot-moth"]
+    },
+    {
+      "id": "archive-two-fasteners",
+      "name": "Two Fasteners",
+      "act": 2,
+      "tier": "hard",
+      "enemies": ["archive-lattice-turnkey", "archive-clasp-registrar"]
+    },
+    {
+      "id": "archive-return-window",
+      "name": "Return Window",
+      "act": 2,
+      "tier": "hard",
+      "enemies": ["archive-cross-indexer"]
+    },
+    {
+      "id": "archive-carbon-appeal",
+      "name": "Carbon Appeal",
+      "act": 2,
+      "tier": "hard",
+      "enemies": ["archive-violet-bailiff", "archive-foil-equity"]
+    },
+    {
+      "id": "archive-tusk-in-the-line",
+      "name": "Tusk in the Line",
+      "act": 2,
+      "tier": "hard",
+      "enemies": ["archive-erratum-boar"]
+    },
+    {
+      "id": "archive-missing-predicate",
+      "name": "Missing Predicate",
+      "act": 2,
+      "tier": "hard",
+      "enemies": ["archive-borrowed-neck", "archive-cleft-pen"]
+    },
+    {
+      "id": "archive-print-run",
+      "name": "Print Run",
+      "act": 2,
+      "tier": "hard",
+      "enemies": ["archive-nines-press"]
+    },
+    {
+      "id": "archive-one-last-copy",
+      "name": "One Last Copy",
+      "act": 2,
+      "tier": "hard",
+      "enemies": ["archive-wax-caliper", "archive-carry-slip"]
+    },
+    {
+      "id": "archive-filing-altitude",
+      "name": "Filing Altitude",
+      "act": 2,
+      "tier": "hard",
+      "enemies": ["archive-redaction-screen", "archive-diamond-drawer"]
+    },
+    {
+      "id": "archive-answer-in-one-take",
+      "name": "Answer in One Take",
+      "act": 2,
+      "tier": "hard",
+      "enemies": ["archive-verb-hanger", "archive-ear-vellum"]
+    },
+    {
+      "id": "archive-carry-across",
+      "name": "Carry Across",
+      "act": 2,
+      "tier": "hard",
+      "enemies": ["archive-sum-abacus"]
+    },
+    {
+      "id": "archive-spent-in-full",
+      "name": "Spent in Full",
+      "act": 2,
+      "tier": "hard",
+      "enemies": ["archive-counterseal-ray", "archive-docket-walker"]
+    },
+    {
+      "id": "archive-junior-counter",
+      "name": "Junior Counter",
+      "act": 2,
+      "tier": "hard",
+      "enemies": ["archive-ear-vellum", "archive-lacquer-flap", "archive-clasp-registrar"]
+    },
+    {
+      "id": "archive-sealed-spare",
+      "name": "Sealed Spare",
+      "act": 2,
+      "tier": "hard",
+      "enemies": ["archive-lattice-turnkey", "archive-carry-slip"]
+    },
+    {
+      "id": "archive-thumbprint-account",
+      "name": "Thumbprint Account",
+      "act": 2,
+      "tier": "hard",
+      "enemies": ["archive-borrowed-neck", "archive-counterseal-ray"]
+    },
+    {
+      "id": "archive-issued-verdict",
+      "name": "Issued Verdict",
+      "act": 2,
+      "tier": "elite",
+      "enemies": ["archive-verdict-weight"]
+    },
+    {
+      "id": "archive-overwritten-gallery",
+      "name": "Overwritten Gallery",
+      "act": 2,
+      "tier": "elite",
+      "enemies": ["archive-palimpsest-matron", "archive-clasp-registrar"]
+    },
+    {
+      "id": "archive-dual-attestation",
+      "name": "Dual Attestation",
+      "act": 2,
+      "tier": "elite",
+      "enemies": ["archive-forked-affiant", "archive-diamond-drawer"]
+    },
+    {
+      "id": "archive-weft-hearing",
+      "name": "Weft Hearing",
+      "act": 2,
+      "tier": "elite",
+      "enemies": ["archive-gutter-loom"]
+    },
+    {
+      "id": "archive-three-rib-review",
+      "name": "Three-Rib Review",
+      "act": 2,
+      "tier": "elite",
+      "enemies": ["archive-three-ply-auditor", "archive-carry-slip"]
+    },
+    {
+      "id": "archive-writ-of-two-hands",
+      "name": "Writ of Two Hands",
+      "act": 2,
+      "tier": "boss",
+      "enemies": ["archive-sole-signatory"]
+    },
+    {
+      "id": "archive-aisle-that-closes",
+      "name": "Aisle That Closes",
+      "act": 2,
+      "tier": "boss",
+      "enemies": ["archive-chief-keeper"]
+    },
+    {
+      "id": "archive-deposition-tomorrow",
+      "name": "Deposition Tomorrow",
+      "act": 2,
+      "tier": "boss",
+      "enemies": ["archive-no-date-witness"]
+    },
+    {
+      "id": "archive-oath-fired",
+      "name": "Oath Fired",
+      "act": 2,
+      "tier": "event",
+      "enemies": ["archive-oath-kiln"]
+    },
+    {
+      "id": "archive-seat-by-choice",
+      "name": "Seat by Choice",
+      "act": 2,
+      "tier": "event",
+      "enemies": ["archive-witness-chair", "archive-counterseal-ray"]
+    },
+    {
+      "id": "moon-rolled-pitch",
+      "name": "Rolled Pitch",
+      "act": 3,
+      "tier": "easy",
+      "enemies": ["moon-flint-keel"]
+    },
+    {
+      "id": "moon-stoppered-tide",
+      "name": "Stoppered Tide",
+      "act": 3,
+      "tier": "easy",
+      "enemies": ["moon-brine-valve"]
+    },
+    {
+      "id": "moon-wick-in-the-wake",
+      "name": "Wick in the Wake",
+      "act": 3,
+      "tier": "easy",
+      "enemies": ["moon-lacquer-dart", "moon-wick-whelk"]
+    },
+    {
+      "id": "moon-two-tide-marks",
+      "name": "Two Tide Marks",
+      "act": 3,
+      "tier": "easy",
+      "enemies": ["moon-foam-yoke", "moon-salt-stilts"]
+    },
+    {
+      "id": "moon-brine-on-loan",
+      "name": "Brine on Loan",
+      "act": 3,
+      "tier": "easy",
+      "enemies": ["moon-echo-mussel", "moon-glass-leecher"]
+    },
+    {
+      "id": "moon-note-in-the-tracks",
+      "name": "A Note in the Tracks",
+      "act": 3,
+      "tier": "easy",
+      "enemies": ["moon-fanback-skater", "moon-silt-chime"]
+    },
+    {
+      "id": "moon-fortified-sill",
+      "name": "Fortified Sill",
+      "act": 3,
+      "tier": "hard",
+      "enemies": ["moon-crust-gate", "moon-wick-whelk"]
+    },
+    {
+      "id": "moon-false-bearing",
+      "name": "False Bearing",
+      "act": 3,
+      "tier": "hard",
+      "enemies": ["moon-tide-compass"]
+    },
+    {
+      "id": "moon-millrace",
+      "name": "The Millrace",
+      "act": 3,
+      "tier": "hard",
+      "enemies": ["moon-pearl-grinder", "moon-lacquer-dart"]
+    },
+    {
+      "id": "moon-weight-on-the-wind",
+      "name": "Weight on the Wind",
+      "act": 3,
+      "tier": "hard",
+      "enemies": ["moon-wind-mantle", "moon-salt-stilts"]
+    },
+    {
+      "id": "moon-lens-squall",
+      "name": "Lens Squall",
+      "act": 3,
+      "tier": "hard",
+      "enemies": ["moon-spindrift-lens", "moon-foam-yoke"]
+    },
+    {
+      "id": "moon-dead-clapper",
+      "name": "Dead Clapper",
+      "act": 3,
+      "tier": "hard",
+      "enemies": ["moon-knuckle-buoy", "moon-silt-chime"]
+    },
+    {
+      "id": "moon-fast-line",
+      "name": "Fast Line",
+      "act": 3,
+      "tier": "hard",
+      "enemies": ["moon-nacre-spindle", "moon-echo-mussel"]
+    },
+    {
+      "id": "moon-salt-in-the-runners",
+      "name": "Salt in the Runners",
+      "act": 3,
+      "tier": "hard",
+      "enemies": ["moon-hollow-sifter", "moon-fanback-skater"]
+    },
+    {
+      "id": "moon-wrong-high-water",
+      "name": "Wrong High Water",
+      "act": 3,
+      "tier": "hard",
+      "enemies": ["moon-mica-sundial"]
+    },
+    {
+      "id": "moon-torn-mesh",
+      "name": "Torn Mesh",
+      "act": 3,
+      "tier": "hard",
+      "enemies": ["moon-throat-trawler", "moon-foam-yoke"]
+    },
+    {
+      "id": "moon-edge-and-bead",
+      "name": "Edge and Bead",
+      "act": 3,
+      "tier": "hard",
+      "enemies": ["moon-razor-crown", "moon-glass-leecher"]
+    },
+    {
+      "id": "moon-empty-arc",
+      "name": "Empty Arc",
+      "act": 3,
+      "tier": "hard",
+      "enemies": ["moon-drowned-pendulum"]
+    },
+    {
+      "id": "moon-lantern-channel",
+      "name": "Lantern Channel",
+      "act": 3,
+      "tier": "hard",
+      "enemies": ["moon-hollow-pilot", "moon-silt-chime"]
+    },
+    {
+      "id": "moon-whitewater-triad",
+      "name": "Whitewater Triad",
+      "act": 3,
+      "tier": "hard",
+      "enemies": ["moon-wick-whelk", "moon-glass-leecher", "moon-fanback-skater"]
+    },
+    {
+      "id": "moon-drum-on-the-flats",
+      "name": "Drum on the Flats",
+      "act": 3,
+      "tier": "elite",
+      "enemies": ["moon-basalt-winder"]
+    },
+    {
+      "id": "moon-the-anchored-chorus",
+      "name": "The Anchored Chorus",
+      "act": 3,
+      "tier": "elite",
+      "enemies": ["moon-foam-cantor", "moon-bell-anchor"]
+    },
+    {
+      "id": "moon-the-dry-draw",
+      "name": "The Dry Draw",
+      "act": 3,
+      "tier": "elite",
+      "enemies": ["moon-dry-undertow"]
+    },
+    {
+      "id": "moon-the-chalk-and-hammer",
+      "name": "Chalk and Hammer",
+      "act": 3,
+      "tier": "elite",
+      "enemies": ["moon-scurf-auditor", "moon-foam-gavel"]
+    },
+    {
+      "id": "moon-the-spoiled-cut",
+      "name": "The Spoiled Cut",
+      "act": 3,
+      "tier": "elite",
+      "enemies": ["moon-rind-harvester"]
+    },
+    {
+      "id": "moon-the-harbor-closes",
+      "name": "The Harbor Closes",
+      "act": 3,
+      "tier": "boss",
+      "enemies": ["moon-harbor-hinge"]
+    },
+    {
+      "id": "moon-tide-by-another-clock",
+      "name": "Tide by Another Clock",
+      "act": 3,
+      "tier": "boss",
+      "enemies": ["moon-tide-loom"]
+    },
+    {
+      "id": "moon-three-bars-across-the-sea",
+      "name": "Three Bars Across the Sea",
+      "act": 3,
+      "tier": "boss",
+      "enemies": ["moon-nightmark-bulkhead"]
+    },
+    {
+      "id": "moon-the-cup-wager",
+      "name": "The Cup Wager",
+      "act": 3,
+      "tier": "event",
+      "enemies": ["moon-rind-cup"]
+    },
+    {
+      "id": "moon-trial-of-the-ill-knot",
+      "name": "Trial of the Ill Knot",
+      "act": 3,
+      "tier": "event",
+      "enemies": ["moon-knot-diver", "moon-salt-stilts"]
+    }
+  ]
+}
